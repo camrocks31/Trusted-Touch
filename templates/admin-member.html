@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set mb = member %}
+{% block title %}Admin · {{ mb.username }}{% endblock %}
+{% block main %}
+<div class="admin-wrap" style="max-width:900px">
+{% include "partials/admin-gate.html" %}
+<div data-admin-body hidden>
+<a class="small" href="{{ url('/admin/') }}">← All members</a>
+<div class="who" style="margin:16px 0 8px"><img src="{{ mb.avatar_url }}" alt="" width="72" height="72" style="border-radius:50%"><div><h1 style="font-size:30px;margin:0">{{ mb.username }}</h1><span class="muted">{{ mb.role | capitalize }}{% if mb.get("pronouns") %} · {{ mb.pronouns }}{% endif %} · {{ mb.city_obj.name }}</span> <span class="status status-{{ mb.account.status }}">{{ mb.account.status | capitalize }}</span></div></div>
+
+{% set landing = "/admin/" if mb.role == "admin" else "/dashboard/" %}
+<div class="admin-actions" style="margin:18px 0 28px">
+{% if mb.role != "admin" %}<a class="btn btn-sm" href="#" data-impersonate="{{ mb.slug }}" data-landing="{{ landing }}">Impersonate (read-only)</a>{% endif %}
+{% if mb.role == "pro" %}<a class="btn btn-sm btn-ghost" href="{{ url('/pros/' ~ mb.slug ~ '/') }}">Public profile</a>{% elif mb.role == "peer" %}<a class="btn btn-sm btn-ghost" href="{{ url('/peers/' ~ mb.slug ~ '/') }}">Public profile</a>{% endif %}
+<button class="btn btn-sm btn-quiet" type="button" data-proto>Edit profile</button>
+<button class="btn btn-sm btn-quiet" type="button" data-proto>Resend ID check</button>
+<button class="btn btn-sm btn-quiet" type="button" data-proto>Reset course attempts</button>
+<button class="btn btn-sm btn-quiet" type="button" data-proto>Send password reset</button>
+{% if mb.account.status == "suspended" %}<button class="btn btn-sm btn-quiet" type="button" data-proto>Lift suspension</button>{% else %}<button class="btn btn-sm btn-quiet" type="button" style="color:var(--danger);border-color:var(--danger)" data-proto>Suspend</button>{% endif %}
+</div>
+<p class="small muted" data-proto-msg hidden>Prototype: no changes are saved. Each of these actions is written to the audit log in the real product.</p>
+
+<div class="grid-2">
+<div class="rule-group"><h2>Account</h2><dl class="kv">
+<dt>Real name</dt><dd>{{ mb.name }}</dd>
+<dt>Username</dt><dd>{{ mb.username }}</dd>
+<dt>Email</dt><dd>{{ mb.account.email }}</dd>
+<dt>Joined</dt><dd>{{ mb.account.joined }}</dd>
+<dt>Last active</dt><dd>{{ mb.account.last_active }}</dd>
+</dl></div>
+<div class="rule-group"><h2>Trust and safety</h2><dl class="kv">
+<dt>ID check</dt><dd>{% if mb.account.verified %}Passed{% else %}<b>Waiting</b>{% endif %}</dd>
+<dt>Course</dt><dd>{% if mb.account.trained %}Passed {{ mb.account.trained }}{% else %}<b>Not started</b>{% endif %}</dd>
+<dt>Reports about them</dt><dd>{{ mb.account.reports }}{% if mb.account.reports %} · <a href="{{ url('/admin/reports/') }}">see reports</a>{% endif %}</dd>
+{% if mb.role == "peer" %}<dt>Photo visibility</dt><dd>{{ "Everyone" if mb.photo == "everyone" else "Members only" }}</dd>{% endif %}
+{% if mb.role == "pro" %}<dt>Reply rate</dt><dd>{{ mb.reply_rate }}%</dd><dt>Sessions</dt><dd>{{ mb.sessions }}</dd>{% endif %}
+</dl></div>
+</div>
+
+<div class="rule-group" style="margin-top:16px"><h2>Recent admin activity on this account</h2>
+{% set ev = data.reports.audit | selectattr("member","equalto",mb.slug) | list %}
+{% if ev %}<ul>{% for e in ev %}<li>{{ e.when }} · {{ e.what }}</li>{% endfor %}</ul>{% else %}<p class="muted" style="margin:0">None.</p>{% endif %}
+</div>
+<p class="small muted" style="margin-top:18px">Impersonation shows the site exactly as this member sees it. It is read-only, it hides private messages unless a report is open, and every session is logged with your name.</p>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+document.querySelectorAll('[data-proto]').forEach(function(b){b.addEventListener('click',function(){document.querySelector('[data-proto-msg]').hidden=false;});});
+</script>{% endblock %}

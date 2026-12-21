@@ -21,7 +21,7 @@
 <a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/" aria-current="page">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
 <div class="header-actions">
 <span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
-<span class="signed-in" hidden><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
 </div>
 </div>
 </header>
@@ -49,14 +49,38 @@
 
 <section class="section section-alt">
 <div class="wrap">
-<div class="section-head"><h2>23 Cuddle Peers near Langley</h2><p class="muted">Names and reviews show once you join. Peers who keep their photo members-only appear blurred here.</p></div>
+<div class="section-head"><h2>9 Cuddle Peers near you</h2><p class="muted so-only">Peers who keep their photo members-only show a lock until you join. Everyone shows a username, never a real name.</p></div>
 <div class="peer-grid">
-<div class="peer-card"><div class="photo" style="background:#F6D9D0">Face photo</div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">Movie nights, big on hugs.</div><div class="small muted">Langley · 2 km</div><span class="badge">Photo verified</span></div></div>
-<div class="peer-card"><div class="photo" style="background:#E6F2F0">Face photo</div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">Quiet, calm, loves tea.</div><div class="small muted">Surrey · 8 km</div><span class="badge">Photo verified</span></div></div>
-<div class="peer-card"><div class="photo locked" style="background:#DCE7E5"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">New to this, coffee first.</div><div class="small muted">Langley · 4 km</div><span class="badge">Verified</span></div></div>
-<div class="peer-card"><div class="photo locked" style="background:#EEE3DE"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">Walks and couch time.</div><div class="small muted">Abbotsford · 19 km</div><span class="badge">Verified</span></div></div>
+<a class="peer-card" href="/Trusted-Touch/peers/alex-p/" data-city="langley-bc">
+<img class="photo " src="/Trusted-Touch/assets/img/avatars/alex-p.svg" alt="" loading="lazy">
+<div class="info"><b>MovieNightAlex</b><div class="small">Movie nights, big on hugs.</div><div class="small muted">Langley · 2 km</div><span class="badge">Photo verified</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/mei-c/" data-city="surrey-bc">
+<img class="photo " src="/Trusted-Touch/assets/img/avatars/mei-c.svg" alt="" loading="lazy">
+<div class="info"><b>TeaAndQuiet</b><div class="small">Quiet, calm, loves tea.</div><div class="small muted">Surrey · 8 km</div><span class="badge">Photo verified</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/jordan-s/" data-city="langley-bc">
+<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/jordan-s.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#F4E3C1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
+<div class="info"><b>CoffeeFirstJ</b><div class="small">New to this, coffee first.</div><div class="small muted">Langley · 4 km</div><span class="badge badge-plain">Photo: members only</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/hana-y/" data-city="abbotsford-bc">
+<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/hana-y.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#E6F2F0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
+<div class="info"><b>LongWalksHana</b><div class="small">Walks and couch time.</div><div class="small muted">Abbotsford · 19 km</div><span class="badge badge-plain">Photo: members only</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/sam-k/" data-city="vancouver-bc">
+<img class="photo " src="/Trusted-Touch/assets/img/avatars/sam-k.svg" alt="" loading="lazy">
+<div class="info"><b>PuzzleSam</b><div class="small">Software dev who forgets to touch grass. Puzzles, documentaries, a good hug.</div><div class="small muted">Vancouver · 3 km</div><span class="badge">Photo verified</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/leilani-k/" data-city="burnaby-bc">
+<img class="photo " src="/Trusted-Touch/assets/img/avatars/leilani-k.svg" alt="" loading="lazy">
+<div class="info"><b>UkuleleLei</b><div class="small">Beach walks, ukulele, and the occasional nap.</div><div class="small muted">Burnaby · 7 km</div><span class="badge">Photo verified</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/oluwaseun-a/" data-city="surrey-bc">
+<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/oluwaseun-a.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#E6F2F0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
+<div class="info"><b>SundayFootySeun</b><div class="small">Football on Sundays, cooking every other day. Big hugger, small talker.</div><div class="small muted">Surrey · 10 km</div><span class="badge badge-plain">Photo: members only</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/ravi-s/" data-city="vancouver-bc">
+<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/ravi-s.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#F4E3C1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
+<div class="info"><b>NewInTownRavi</b><div class="small">Recently moved here. Looking for friendly, calm company while I find my feet.</div><div class="small muted">Vancouver · 5 km</div><span class="badge badge-plain">Photo: members only</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/bea-r/" data-city="langley-bc">
+<img class="photo " src="/Trusted-Touch/assets/img/avatars/bea-r.svg" alt="" loading="lazy">
+<div class="info"><b>PlantHoarderBea</b><div class="small">Art school dropout, plant hoarder, great listener.</div><div class="small muted">Langley · 6 km</div><span class="badge">Photo verified</span></div>
+</a></div>
+<div class="so-only"><div class="cta-band" style="margin-top:28px"><div><h2>Join free to see every photo and say hi</h2><p style="margin:6px 0 0">About 10 minutes, including the ID check and consent course.</p></div><a class="btn" href="/Trusted-Touch/join/?role=peer">Join as a Cuddle Peer</a></div>
 </div>
-<div class="cta-band" style="margin-top:28px"><div><h2>Join free to see names and say hi</h2><p style="margin:6px 0 0">About 10 minutes, including the ID check and consent course.</p></div><a class="btn" href="/Trusted-Touch/join/?role=peer">Join as a Cuddle Peer</a></div>
 </div>
 </section>
 
@@ -76,7 +100,7 @@
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
-<div><h2>Trusted Touch</h2><ul><li><a href="/Trusted-Touch/how-it-works/">How it works</a></li><li><a href="/Trusted-Touch/for-clients/">Book a Cuddle Pro</a></li><li><a href="/Trusted-Touch/safety/">Safety</a></li><li><a href="/Trusted-Touch/code-of-conduct/">Code of conduct</a></li><li><a href="/Trusted-Touch/pricing/">Pricing</a></li><li><a href="/Trusted-Touch/help/">Help</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/Trusted-Touch/how-it-works/platonic-touch/">What is platonic touch?</a></li><li><a href="/Trusted-Touch/how-it-works/consent/">Consent, explained</a></li><li><a href="/Trusted-Touch/how-it-works/first-session/">Your first session</a></li><li><a href="/Trusted-Touch/how-it-works/cuddle-therapy/">Cuddling vs cuddle therapy</a></li></ul></div><div><h2>For Pros</h2><ul><li><a href="/Trusted-Touch/for-pros/">List yourself free</a></li><li><a href="/Trusted-Touch/for-pros/switching/">Switching from another site</a></li><li><a href="/Trusted-Touch/for-pros/pricing/">Pro pricing</a></li><li><a href="/Trusted-Touch/for-pros/training/">Training standard</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/Trusted-Touch/about/">About</a></li><li><a href="/Trusted-Touch/press/">Press</a></li><li><a href="/Trusted-Touch/contact/">Contact</a></li><li><a href="/Trusted-Touch/terms/">Terms</a></li><li><a href="/Trusted-Touch/privacy/">Privacy</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/Trusted-Touch/professional-cuddlers/abbotsford-bc/">Abbotsford, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/langley-bc/">Langley, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/surrey-bc/">Surrey, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/vancouver-bc/">Vancouver, BC</a></li></ul></div>
+<div><h2>Trusted Touch</h2><ul><li><a href="/Trusted-Touch/how-it-works/">How it works</a></li><li><a href="/Trusted-Touch/for-clients/">Book a Cuddle Pro</a></li><li><a href="/Trusted-Touch/safety/">Safety</a></li><li><a href="/Trusted-Touch/code-of-conduct/">Code of conduct</a></li><li><a href="/Trusted-Touch/pricing/">Pricing</a></li><li><a href="/Trusted-Touch/help/">Help</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/Trusted-Touch/how-it-works/platonic-touch/">What is platonic touch?</a></li><li><a href="/Trusted-Touch/how-it-works/consent/">Consent, explained</a></li><li><a href="/Trusted-Touch/how-it-works/first-session/">Your first session</a></li><li><a href="/Trusted-Touch/how-it-works/cuddle-therapy/">Cuddling vs cuddle therapy</a></li></ul></div><div><h2>For Pros</h2><ul><li><a href="/Trusted-Touch/for-pros/">List yourself free</a></li><li><a href="/Trusted-Touch/for-pros/switching/">Switching from another site</a></li><li><a href="/Trusted-Touch/for-pros/pricing/">Pro pricing</a></li><li><a href="/Trusted-Touch/for-pros/training/">Training standard</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/Trusted-Touch/about/">About</a></li><li><a href="/Trusted-Touch/press/">Press</a></li><li><a href="/Trusted-Touch/contact/">Contact</a></li><li><a href="/Trusted-Touch/terms/">Terms</a></li><li><a href="/Trusted-Touch/privacy/">Privacy</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/Trusted-Touch/professional-cuddlers/vancouver-bc/">Vancouver, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/burnaby-bc/">Burnaby, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/coquitlam-bc/">Coquitlam, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/surrey-bc/">Surrey, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/langley-bc/">Langley, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/abbotsford-bc/">Abbotsford, BC</a></li></ul></div>
 </div>
 <p class="footer-note">Trusted Touch is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
 </div>

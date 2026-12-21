@@ -1,0 +1,6 @@
+<div class="note" data-admin-gate>This area is for admins. <a href="{{ url('/signin/') }}">Sign in as the God admin</a> to see it. (Prototype: in the real product this page would not load at all for other accounts.)</div>
+<script>
+(function(){var ok=(window.localStorage&&localStorage.getItem('tt_demo_role')==='admin'&&!localStorage.getItem('tt_impersonating'));
+document.currentScript.previousElementSibling.hidden=ok;
+document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('[data-admin-body]');if(b)b.hidden=!ok;});})();
+</script>

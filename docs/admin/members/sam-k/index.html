@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · PuzzleSam · Trusted Touch</title>
+<meta name="description" content="Find verified, consent-trained Cuddle Pros and Cuddle Peers. Always platonic.">
+<link rel="icon" href="/Trusted-Touch/assets/img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Trusted-Touch/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto-bar">Prototype · sample data · sign-in is pretend</div>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="/Trusted-Touch/"><img src="/Trusted-Touch/assets/img/mark.png" alt="" width="34" height="34"><span>Trusted Touch</span></a>
+<nav class="main-nav" aria-label="Main">
+<a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
+<div class="header-actions">
+<span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+</div>
+</div>
+</header>
+<nav class="tabbar" aria-label="App">
+<a href="/Trusted-Touch/find/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</a>
+<a href="/Trusted-Touch/peers/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M12 17c.8-1.6 2.3-2.5 4-2.5 2.5 0 5 1.5 6 4.5"/></svg>Peers</a>
+<a href="/Trusted-Touch/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M8 10h8M8 14h5"/></svg>How it works</a>
+<a class="signed-out" href="/Trusted-Touch/join/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Join free</a>
+<a class="signed-in" hidden data-home href="/Trusted-Touch/dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
+</nav><main id="main"><div class="admin-wrap" style="max-width:900px">
+<div class="note" data-admin-gate>This area is for admins. <a href="/Trusted-Touch/signin/">Sign in as the God admin</a> to see it. (Prototype: in the real product this page would not load at all for other accounts.)</div>
+<script>
+(function(){var ok=(window.localStorage&&localStorage.getItem('tt_demo_role')==='admin'&&!localStorage.getItem('tt_impersonating'));
+document.currentScript.previousElementSibling.hidden=ok;
+document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('[data-admin-body]');if(b)b.hidden=!ok;});})();
+</script><div data-admin-body hidden>
+<a class="small" href="/Trusted-Touch/admin/">← All members</a>
+<div class="who" style="margin:16px 0 8px"><img src="/Trusted-Touch/assets/img/avatars/sam-k.svg" alt="" width="72" height="72" style="border-radius:50%"><div><h1 style="font-size:30px;margin:0">PuzzleSam</h1><span class="muted">Peer · he/him · Vancouver</span> <span class="status status-active">Active</span></div></div>
+
+<div class="admin-actions" style="margin:18px 0 28px">
+<a class="btn btn-sm" href="#" data-impersonate="sam-k" data-landing="/dashboard/">Impersonate (read-only)</a><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/peers/sam-k/">Public profile</a><button class="btn btn-sm btn-quiet" type="button" data-proto>Edit profile</button>
+<button class="btn btn-sm btn-quiet" type="button" data-proto>Resend ID check</button>
+<button class="btn btn-sm btn-quiet" type="button" data-proto>Reset course attempts</button>
+<button class="btn btn-sm btn-quiet" type="button" data-proto>Send password reset</button>
+<button class="btn btn-sm btn-quiet" type="button" style="color:var(--danger);border-color:var(--danger)" data-proto>Suspend</button></div>
+<p class="small muted" data-proto-msg hidden>Prototype: no changes are saved. Each of these actions is written to the audit log in the real product.</p>
+
+<div class="grid-2">
+<div class="rule-group"><h2>Account</h2><dl class="kv">
+<dt>Real name</dt><dd>Sam K.</dd>
+<dt>Username</dt><dd>PuzzleSam</dd>
+<dt>Email</dt><dd>sam.k@example.com</dd>
+<dt>Joined</dt><dd>2026-11-08</dd>
+<dt>Last active</dt><dd>today</dd>
+</dl></div>
+<div class="rule-group"><h2>Trust and safety</h2><dl class="kv">
+<dt>ID check</dt><dd>Passed</dd>
+<dt>Course</dt><dd>Passed 2026-11-08</dd>
+<dt>Reports about them</dt><dd>0</dd>
+<dt>Photo visibility</dt><dd>Everyone</dd></dl></div>
+</div>
+
+<div class="rule-group" style="margin-top:16px"><h2>Recent admin activity on this account</h2>
+<p class="muted" style="margin:0">None.</p></div>
+<p class="small muted" style="margin-top:18px">Impersonation shows the site exactly as this member sees it. It is read-only, it hides private messages unless a report is open, and every session is logged with your name.</p>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div><h2>Trusted Touch</h2><ul><li><a href="/Trusted-Touch/how-it-works/">How it works</a></li><li><a href="/Trusted-Touch/for-clients/">Book a Cuddle Pro</a></li><li><a href="/Trusted-Touch/safety/">Safety</a></li><li><a href="/Trusted-Touch/code-of-conduct/">Code of conduct</a></li><li><a href="/Trusted-Touch/pricing/">Pricing</a></li><li><a href="/Trusted-Touch/help/">Help</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/Trusted-Touch/how-it-works/platonic-touch/">What is platonic touch?</a></li><li><a href="/Trusted-Touch/how-it-works/consent/">Consent, explained</a></li><li><a href="/Trusted-Touch/how-it-works/first-session/">Your first session</a></li><li><a href="/Trusted-Touch/how-it-works/cuddle-therapy/">Cuddling vs cuddle therapy</a></li></ul></div><div><h2>For Pros</h2><ul><li><a href="/Trusted-Touch/for-pros/">List yourself free</a></li><li><a href="/Trusted-Touch/for-pros/switching/">Switching from another site</a></li><li><a href="/Trusted-Touch/for-pros/pricing/">Pro pricing</a></li><li><a href="/Trusted-Touch/for-pros/training/">Training standard</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/Trusted-Touch/about/">About</a></li><li><a href="/Trusted-Touch/press/">Press</a></li><li><a href="/Trusted-Touch/contact/">Contact</a></li><li><a href="/Trusted-Touch/terms/">Terms</a></li><li><a href="/Trusted-Touch/privacy/">Privacy</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/Trusted-Touch/professional-cuddlers/vancouver-bc/">Vancouver, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/burnaby-bc/">Burnaby, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/coquitlam-bc/">Coquitlam, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/surrey-bc/">Surrey, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/langley-bc/">Langley, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/abbotsford-bc/">Abbotsford, BC</a></li></ul></div>
+</div>
+<p class="footer-note">Trusted Touch is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
+</div>
+</footer><script>window.TT_BASE = "/Trusted-Touch";</script>
+<script src="/Trusted-Touch/assets/js/site.js"></script>
+<script>
+document.querySelectorAll('[data-proto]').forEach(function(b){b.addEventListener('click',function(){document.querySelector('[data-proto-msg]').hidden=false;});});
+</script></body>
+</html>

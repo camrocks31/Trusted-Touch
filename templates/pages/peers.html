@@ -21,14 +21,13 @@
 
 <section class="section section-alt">
 <div class="wrap">
-<div class="section-head"><h2>23 Cuddle Peers near Langley</h2><p class="muted">Names and reviews show once you join. Peers who keep their photo members-only appear blurred here.</p></div>
+{% set listed = data.peers | selectattr("listed") | list %}
+<div class="section-head"><h2>{{ listed|length }} Cuddle Peers near you</h2><p class="muted so-only">Peers who keep their photo members-only show a lock until you join. Everyone shows a username, never a real name.</p></div>
 <div class="peer-grid">
-<div class="peer-card"><div class="photo" style="background:#F6D9D0">Face photo</div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">Movie nights, big on hugs.</div><div class="small muted">Langley · 2 km</div><span class="badge">Photo verified</span></div></div>
-<div class="peer-card"><div class="photo" style="background:#E6F2F0">Face photo</div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">Quiet, calm, loves tea.</div><div class="small muted">Surrey · 8 km</div><span class="badge">Photo verified</span></div></div>
-<div class="peer-card"><div class="photo locked" style="background:#DCE7E5">{{ m.icon("lock") }}<span>Members only</span></div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">New to this, coffee first.</div><div class="small muted">Langley · 4 km</div><span class="badge">Verified</span></div></div>
-<div class="peer-card"><div class="photo locked" style="background:#EEE3DE">{{ m.icon("lock") }}<span>Members only</span></div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">Walks and couch time.</div><div class="small muted">Abbotsford · 19 km</div><span class="badge">Verified</span></div></div>
+{% for p in listed %}{{ m.peer_card(p) }}{% endfor %}
 </div>
-<div class="cta-band" style="margin-top:28px"><div><h2>Join free to see names and say hi</h2><p style="margin:6px 0 0">About 10 minutes, including the ID check and consent course.</p></div><a class="btn" href="{{ url('/join/') }}?role=peer">Join as a Cuddle Peer</a></div>
+<div class="so-only"><div class="cta-band" style="margin-top:28px"><div><h2>Join free to see every photo and say hi</h2><p style="margin:6px 0 0">About 10 minutes, including the ID check and consent course.</p></div><a class="btn" href="{{ url('/join/') }}?role=peer">Join as a Cuddle Peer</a></div>
+</div>
 </div>
 </section>
 

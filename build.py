@@ -14,10 +14,30 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "docs"
 BASE = "" if "--local" in sys.argv else "/Trusted-Touch"
 
-data = {p.stem: yaml.safe_load(p.read_text()) for p in sorted((ROOT / "data").glob("*.yml"))}
+sys.path.insert(0, str(ROOT))
+import avatar  # noqa: E402
+
+
+class NoDates(yaml.SafeLoader):
+    """YAML loader that keeps dates as plain strings."""
+
+
+NoDates.yaml_implicit_resolvers = {k: [r for r in v if r[0] != "tag:yaml.org,2002:timestamp"]
+                                   for k, v in yaml.SafeLoader.yaml_implicit_resolvers.items()}
+
+data = {p.stem: yaml.load(p.read_text(), Loader=NoDates) for p in sorted((ROOT / "data").glob("*.yml"))}
 cities = {c["slug"]: c for c in data["cities"]}
-for p in data["pros"]:
-    p["city_obj"] = cities[p["city"]]
+for m in data["members"]:
+    m["city_obj"] = cities[m["city"]]
+    m["comfort"] = [{"name": c[0], "ok": c[1]} for c in m.get("comfort", [])]
+    m["avatar_url"] = BASE + f"/assets/img/avatars/{m['slug']}.svg"
+    m["listed"] = m["account"]["status"] == "active" and m["account"]["verified"]
+data["pros"] = [m for m in data["members"] if m["role"] == "pro"]
+data["peers"] = [m for m in data["members"] if m["role"] == "peer"]
+data["pros_public"] = [{k: p[k] for k in ("slug", "username", "reply", "rates")} for p in data["pros"] if p["listed"]]
+for c in data["cities"]:
+    c["pros"] = [p for p in data["pros"] if p["city"] == c["slug"] and p["listed"]]
+    c["peers"] = [p for p in data["peers"] if p["city"] == c["slug"] and p["listed"]]
 
 env = Environment(loader=FileSystemLoader(ROOT / "templates"), undefined=StrictUndefined,
                   trim_blocks=True, lstrip_blocks=True, autoescape=True)
@@ -57,14 +77,23 @@ for f in pages:
 # Generated pages from data
 for p in data["pros"]:
     render("pro.html", f"/pros/{p['slug']}/", pro=p)
+for p in data["peers"]:
+    render("peer.html", f"/peers/{p['slug']}/", peer=p)
+for m in data["members"]:
+    render("admin-member.html", f"/admin/members/{m['slug']}/", member=m)
 for c in data["cities"]:
-    render("city.html", f"/professional-cuddlers/{c['slug']}/", city=c,
-           pros=[p for p in data["pros"] if p["city"] == c["slug"]])
+    render("city.html", f"/professional-cuddlers/{c['slug']}/", city=c, pros=c["pros"])
 render("404.html", "/404.html")
 
 # Assets, plus the question bank and courses as JSON for the quiz
 shutil.copytree(ROOT / "assets", OUT / "assets")
+(OUT / "assets" / "img" / "avatars").mkdir(parents=True, exist_ok=True)
+for m in data["members"]:
+    (OUT / "assets" / "img" / "avatars" / f"{m['slug']}.svg").write_text(avatar.svg(m["avatar"]))
 (OUT / "assets" / "data").mkdir(exist_ok=True)
+(OUT / "assets" / "data" / "members.json").write_text(json.dumps(
+    [{k: m.get(k) for k in ("slug", "username", "name", "first", "role", "avatar_url", "reply_rate")} | {"city": m["city_obj"]["name"], "status": m["account"]["status"]}
+     for m in data["members"]], ensure_ascii=False))
 for name in ("questions", "courses", "rules"):
     (OUT / "assets" / "data" / f"{name}.json").write_text(json.dumps(data[name], ensure_ascii=False))
 (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")

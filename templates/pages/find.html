@@ -6,12 +6,12 @@
 <p class="lead">Every Pro is ID-verified and consent-trained. Only Pros active in the last 30 days are shown.</p>
 <div class="filters" data-group="city" role="group" aria-label="City">
 <button class="chip" type="button" aria-pressed="true" data-city="all">All cities</button>
-{% for c in data.cities if c.has_pros %}<button class="chip" type="button" aria-pressed="false" data-city="{{ c.slug }}">{{ c.name }}</button>{% endfor %}
+{% for c in data.cities if c.pros %}<button class="chip" type="button" aria-pressed="false" data-city="{{ c.slug }}">{{ c.name }}</button>{% endfor %}
 <a class="chip" href="{{ url('/peers/') }}">Cuddle Peers instead →</a>
 </div>
-<p class="count" data-count><b>{{ data.pros|length }} Cuddle Pros</b> near you</p>
+{% set listed = data.pros | selectattr("listed") | list %}<p class="count" data-count><b>{{ listed|length }} Cuddle Pros</b> near you</p>
 <div class="results narrow">
-{% for p in data.pros %}<div data-city="{{ p.city }}">{{ m.pro_card(p) }}</div>{% endfor %}
+{% for p in listed %}<div data-city="{{ p.city }}">{{ m.pro_card(p) }}</div>{% endfor %}
 </div>
 <p class="small muted" style="margin-top:24px">Results are sorted by reply speed, then distance. Profiles without a reply in 48 hours drop out of search until they answer.</p>
 {% endblock %}

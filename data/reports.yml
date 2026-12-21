@@ -1,0 +1,32 @@
+# FICTIONAL sample safety reports and admin audit events for the prototype admin area.
+reports:
+  - id: R-1042
+    about: greta-n
+    from: sam-k
+    opened: 2026-12-18
+    status: open
+    category: Boundary
+    summary: Moved to spooning without asking after being told "side by side only".
+    action: Account suspended pending review
+  - id: R-1039
+    about: greta-n
+    from: mei-c
+    opened: 2026-12-11
+    status: open
+    category: Off-app contact
+    summary: Kept asking for a personal phone number before the first meet.
+    action: Warning sent
+  - id: R-1031
+    about: daniel-o
+    from: patricia-g
+    opened: 2026-11-29
+    status: resolved
+    category: Lateness
+    summary: Started 25 minutes late without a message in the app.
+    action: Reminder sent about the lateness policy. Closed.
+
+audit:
+  - { when: "2026-12-21 14:02", who: admin, what: "Approved ID check", member: priya-k }
+  - { when: "2026-12-20 09:15", who: admin, what: "Suspended account (report R-1042)", member: greta-n }
+  - { when: "2026-12-19 16:40", who: admin, what: "Impersonated (read-only) to check a stuck course", member: wes-h }
+  - { when: "2026-12-18 11:05", who: admin, what: "Reset course attempts", member: wes-h }

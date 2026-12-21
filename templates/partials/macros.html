@@ -3,13 +3,20 @@
 {% macro sofa() %}<svg viewBox="0 0 340 300" fill="none" stroke="#1F2A37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="206" width="260" height="64" rx="24" fill="#E6F2F0"/><rect x="28" y="168" width="44" height="102" rx="18" fill="#E6F2F0"/><rect x="268" y="168" width="44" height="102" rx="18" fill="#E6F2F0"/><path d="M84 214c0-46 20-82 46-82s46 36 46 82z" fill="#1D6F6A"/><circle cx="130" cy="94" r="28" fill="#F4B860"/><path d="M168 214c0-44 20-78 46-78s46 34 46 78z" fill="#F6D9D0"/><circle cx="214" cy="98" r="27" fill="#F4B860"/><path d="M150 150c22-14 50-16 78-2" stroke="#1D6F6A" stroke-width="14"/><path d="M150 150c22-14 50-16 78-2" stroke-width="3" fill="none"/></svg>{% endmacro %}
 
 {% macro pro_card(p) %}<a class="pro-card" href="{{ url('/pros/' ~ p.slug ~ '/') }}">
-<div class="photo" style="background:{{ p.tint }}">Photo</div>
+<img class="photo" src="{{ p.avatar_url }}" alt="" width="96" height="118" loading="lazy">
 <div class="body">
-<div class="top"><span class="name">{{ p.name }}</span><span class="price">${{ p.rates.m60 }}<small>/hr</small></span></div>
-<div class="small muted">{{ p.area }} · {{ p.km }} km · {{ p.reply }}</div>
+<div class="top"><span class="name">{{ p.username }}</span><span class="price">${{ p.rates.m60 }}<small>/hr</small></span></div>
+<div class="small muted">{{ p.city_obj.name }} · {{ p.km }} km · {{ p.reply }}</div>
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">{% if p.reviews > 0 %}★ {{ p.rating }} · {{ p.sessions }} sessions · {{ p.repeat }}% come back{% else %}<span class="muted">No reviews yet</span>{% endif %}</div>
 </div>
+</a>{% endmacro %}
+
+{% macro peer_photo(p, cls="") %}{% if p.photo == "everyone" %}<img class="photo {{ cls }}" src="{{ p.avatar_url }}" alt="" loading="lazy">{% else %}<img class="photo si-only {{ cls }}" src="{{ p.avatar_url }}" alt="" loading="lazy"><div class="photo locked so-only {{ cls }}" style="background:{{ p.avatar.bg }}">{{ icon("lock") }}<span>Members only</span></div>{% endif %}{% endmacro %}
+
+{% macro peer_card(p) %}<a class="peer-card" href="{{ url('/peers/' ~ p.slug ~ '/') }}" data-city="{{ p.city }}">
+{{ peer_photo(p) }}
+<div class="info"><b>{{ p.username }}</b><div class="small">{{ p.bio }}</div><div class="small muted">{{ p.city_obj.name }} · {{ p.km }} km</div>{% if p.photo == "everyone" %}<span class="badge">Photo verified</span>{% else %}<span class="badge badge-plain">Photo: members only</span>{% endif %}</div>
 </a>{% endmacro %}
 
 {% macro rules_full(skip_peer=False) %}<div class="rules-list">

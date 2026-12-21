@@ -6,7 +6,7 @@
 </nav>
 <div class="header-actions">
 <span class="signed-out"><a class="link-plain" href="{{ url('/signin/') }}">Sign in</a><a class="btn btn-sm" href="{{ url('/join/') }}">Join free</a></span>
-<span class="signed-in" hidden><a class="link-plain" data-home href="{{ url('/dashboard/') }}">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="{{ url('/admin/') }}"><span class="admin-badge">Admin</span></a><a class="link-plain" data-home href="{{ url('/dashboard/') }}">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
 </div>
 </div>
 </header>

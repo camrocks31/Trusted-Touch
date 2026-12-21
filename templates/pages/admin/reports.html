@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin · Reports{% endblock %}
+{% block main %}
+<div class="admin-wrap" style="max-width:900px">
+{% include "partials/admin-gate.html" %}
+<div data-admin-body hidden>
+<a class="small" href="{{ url('/admin/') }}">← Admin</a>
+<h1 style="font-size:32px;margin-top:12px">Safety reports</h1>
+<p class="muted">Reports never appear in public reviews. Members see only that a report was received.</p>
+{% set byslug = {} %}{% for x in data.members %}{% set _ = byslug.update({x.slug: x}) %}{% endfor %}
+<div class="rules-list">
+{% for r in data.reports.reports %}{% set a = byslug[r.about] %}{% set f = byslug[r["from"]] %}
+<section class="rule-group">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0">{{ r.id }} · {{ r.category }}</h2><span class="status {{ 'status-pending' if r.status=='open' else 'status-active' }}">{{ r.status | capitalize }}</span></div>
+<p style="margin:10px 0">{{ r.summary }}</p>
+<dl class="kv"><dt>About</dt><dd><a href="{{ url('/admin/members/' ~ a.slug ~ '/') }}">{{ a.username }}</a> ({{ a.role }})</dd><dt>Reported by</dt><dd><a href="{{ url('/admin/members/' ~ f.slug ~ '/') }}">{{ f.username }}</a></dd><dt>Opened</dt><dd>{{ r.opened }}</dd><dt>Action so far</dt><dd>{{ r.action }}</dd></dl>
+</section>
+{% endfor %}
+</div>
+<h2 style="margin-top:36px;font-size:22px">Audit log</h2>
+<div class="table-scroll"><table><thead><tr><th>When</th><th>Admin</th><th>Action</th><th>Member</th></tr></thead><tbody>
+{% for e in data.reports.audit %}<tr><td>{{ e.when }}</td><td>{{ e.who }}</td><td>{{ e.what }}</td><td><a href="{{ url('/admin/members/' ~ e.member ~ '/') }}">{{ byslug[e.member].username }}</a></td></tr>{% endfor %}
+</tbody></table></div>
+</div>
+</div>
+{% endblock %}

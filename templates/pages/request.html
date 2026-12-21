@@ -4,7 +4,7 @@
 {% block main %}
 <div class="app">
 <a class="small" href="{{ url('/find/') }}" data-back>← Back</a>
-<h1 style="font-size:30px;margin-top:12px">Request with <span data-pro-name>Nadia</span></h1>
+<h1 style="font-size:30px;margin-top:12px">Request with <span data-pro-name>QuietCouchNadia</span></h1>
 <p class="muted" data-pro-reply>Usually replies in ~3 h</p>
 <form data-request>
 <h2 style="font-size:17px">Day</h2>
@@ -31,14 +31,14 @@
 <a class="btn btn-block" style="margin-top:18px" href="{{ url('/session/') }}">Preview session day (check-in)</a>
 </div>
 </div>
-<script type="application/json" id="pros-json">{{ data.pros | tojson }}</script>
+<script type="application/json" id="pros-json">{{ data.pros_public | tojson }}</script>
 {% endblock %}
 {% block scripts %}<script>
 (function(){
   var pros=JSON.parse(document.getElementById('pros-json').textContent);
   var slug=new URLSearchParams(location.search).get('pro')||'nadia-r';
   var p=pros.find(function(x){return x.slug===slug;})||pros[0];
-  document.querySelectorAll('[data-pro-name],[data-pro-first]').forEach(function(e){e.textContent=p.first;});
+  document.querySelectorAll('[data-pro-name],[data-pro-first]').forEach(function(e){e.textContent=p.username;});
   document.querySelector('[data-pro-reply]').textContent=p.reply.charAt(0).toUpperCase()+p.reply.slice(1);
   document.querySelector('[data-back]').href=TT.base+'/pros/'+p.slug+'/';
   var L=[[60,p.rates.m60],[90,p.rates.m90],[120,p.rates.m120]];

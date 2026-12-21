@@ -21,7 +21,7 @@
 <a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
 <div class="header-actions">
 <span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
-<span class="signed-in" hidden><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
 </div>
 </div>
 </header>
@@ -32,44 +32,55 @@
 <a class="signed-out" href="/Trusted-Touch/join/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Join free</a>
 <a class="signed-in" hidden data-home href="/Trusted-Touch/dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
 </nav><main id="main"><div class="app" style="max-width:720px">
-<div data-signed-out-note class="note">You're not signed in. <a href="/Trusted-Touch/signin/">Sign in as a demo member</a> to see this page as a client, Peer or Pro.</div>
+<div data-signed-out-note class="note">You're not signed in. <a href="/Trusted-Touch/signin/">Sign in as a demo member</a> to see this page as a client, Peer, Pro or admin.</div>
+
+<div class="who" data-me hidden style="margin-bottom:12px"><img data-me-img src="" alt="" width="56" height="56" style="border-radius:50%"><div><p class="muted" style="margin:0">Signed in as a <span data-role-name>client</span></p><h1 style="font-size:30px;margin:0" data-me-name>…</h1></div></div>
 
 <section data-view="pro" hidden>
-<p class="muted" style="margin:0">Saturday, Jan 10</p>
-<h1 style="font-size:32px">Hi Nadia</h1>
-<div class="stats"><div class="stat"><b>2</b><span>new requests</span></div><div class="stat"><b>96%</b><span>reply rate</span></div><div class="stat"><b>$0</b><span>fees this month</span></div></div>
+<div class="stats"><div class="stat"><b>2</b><span>new requests</span></div><div class="stat"><b data-reply-rate>96%</b><span>reply rate</span></div><div class="stat"><b>$0</b><span>fees this month</span></div></div>
 <h2 style="font-size:20px">Requests</h2>
 <div class="panel request" style="border:1px solid var(--line)">
-<div><b>Sam K.</b> <span class="badge">First session</span><div class="small muted">Sat, Jan 17 · 2:00 pm · 90 min · $130</div></div>
+<div><b>chris_d</b> <span class="badge">First session</span><div class="small muted">Sat, Jan 17 · 2:00 pm · 90 min</div></div>
 <div class="quote small">“First time trying this. Could we chat a bit first?”</div>
-<div class="actions"><button class="btn btn-sm" type="button" onclick="this.closest('.request').innerHTML='<b>Accepted.</b> Sam has been told. (Prototype)'">Accept</button><button class="btn btn-sm btn-ghost" type="button">New time</button><button class="btn btn-sm btn-quiet" type="button">Decline</button></div>
+<form class="actions" onsubmit="event.preventDefault();this.closest('.request').innerHTML='<b>Accepted.</b> chris_d has been told. (Prototype)'"><button class="btn btn-sm" type="submit">Accept</button><button class="btn btn-sm btn-ghost" type="button">New time</button><button class="btn btn-sm btn-quiet" type="button">Decline</button></form>
 <div class="small muted">Reply within 46 h to keep your active listing.</div>
 </div>
 <h2 style="font-size:20px;margin-top:28px">Today</h2>
-<div class="panel" style="border:1px solid var(--line);display:flex;align-items:center;gap:14px"><b style="font-size:18px">6:00 pm</b><div style="flex:1"><b>Jordan L. · 60 min</b><div class="small muted">Repeat client · 4th session</div></div><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/session/">Check in</a></div>
-<p style="margin-top:24px"><a href="/Trusted-Touch/pros/nadia-r/">View my public profile →</a></p>
+<div class="panel" style="border:1px solid var(--line);display:flex;align-items:center;gap:14px"><b style="font-size:18px">6:00 pm</b><div style="flex:1"><b>lin_z · 60 min</b><div class="small muted">Repeat client · 4th session</div></div><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/session/">Check in</a></div>
+<p style="margin-top:24px"><a data-public-profile href="#">View my public profile →</a></p>
 </section>
 
 <section data-view="member" hidden>
-<h1 style="font-size:32px">Hi there</h1>
-<p class="muted">Signed in as a demo <span data-role-name>client</span>. Verified and trained.</p>
 <h2 style="font-size:20px">Upcoming</h2>
-<div class="panel" style="border:1px solid var(--line);display:flex;align-items:center;gap:14px"><b style="font-size:18px">Sat 2:00 pm</b><div style="flex:1"><b>Nadia R. · 90 min</b><div class="small muted">Waiting for Nadia to accept</div></div></div>
+<div class="panel" style="border:1px solid var(--line);display:flex;align-items:center;gap:14px"><b style="font-size:18px">Sat 2:00 pm</b><div style="flex:1"><b>QuietCouchNadia · 90 min</b><div class="small muted">Waiting for a reply</div></div></div>
 <div class="grid-2" style="margin-top:24px"><a class="btn" href="/Trusted-Touch/find/">Find a Cuddle Pro</a><a class="btn btn-ghost" href="/Trusted-Touch/peers/">Browse Cuddle Peers</a></div>
+</section>
+
+<section data-view="admin" hidden>
+<p>You're the admin. <a class="btn btn-sm" href="/Trusted-Touch/admin/">Open the admin area</a></p>
 </section>
 </div>
 </main>
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
-<div><h2>Trusted Touch</h2><ul><li><a href="/Trusted-Touch/how-it-works/">How it works</a></li><li><a href="/Trusted-Touch/for-clients/">Book a Cuddle Pro</a></li><li><a href="/Trusted-Touch/safety/">Safety</a></li><li><a href="/Trusted-Touch/code-of-conduct/">Code of conduct</a></li><li><a href="/Trusted-Touch/pricing/">Pricing</a></li><li><a href="/Trusted-Touch/help/">Help</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/Trusted-Touch/how-it-works/platonic-touch/">What is platonic touch?</a></li><li><a href="/Trusted-Touch/how-it-works/consent/">Consent, explained</a></li><li><a href="/Trusted-Touch/how-it-works/first-session/">Your first session</a></li><li><a href="/Trusted-Touch/how-it-works/cuddle-therapy/">Cuddling vs cuddle therapy</a></li></ul></div><div><h2>For Pros</h2><ul><li><a href="/Trusted-Touch/for-pros/">List yourself free</a></li><li><a href="/Trusted-Touch/for-pros/switching/">Switching from another site</a></li><li><a href="/Trusted-Touch/for-pros/pricing/">Pro pricing</a></li><li><a href="/Trusted-Touch/for-pros/training/">Training standard</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/Trusted-Touch/about/">About</a></li><li><a href="/Trusted-Touch/press/">Press</a></li><li><a href="/Trusted-Touch/contact/">Contact</a></li><li><a href="/Trusted-Touch/terms/">Terms</a></li><li><a href="/Trusted-Touch/privacy/">Privacy</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/Trusted-Touch/professional-cuddlers/abbotsford-bc/">Abbotsford, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/langley-bc/">Langley, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/surrey-bc/">Surrey, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/vancouver-bc/">Vancouver, BC</a></li></ul></div>
+<div><h2>Trusted Touch</h2><ul><li><a href="/Trusted-Touch/how-it-works/">How it works</a></li><li><a href="/Trusted-Touch/for-clients/">Book a Cuddle Pro</a></li><li><a href="/Trusted-Touch/safety/">Safety</a></li><li><a href="/Trusted-Touch/code-of-conduct/">Code of conduct</a></li><li><a href="/Trusted-Touch/pricing/">Pricing</a></li><li><a href="/Trusted-Touch/help/">Help</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/Trusted-Touch/how-it-works/platonic-touch/">What is platonic touch?</a></li><li><a href="/Trusted-Touch/how-it-works/consent/">Consent, explained</a></li><li><a href="/Trusted-Touch/how-it-works/first-session/">Your first session</a></li><li><a href="/Trusted-Touch/how-it-works/cuddle-therapy/">Cuddling vs cuddle therapy</a></li></ul></div><div><h2>For Pros</h2><ul><li><a href="/Trusted-Touch/for-pros/">List yourself free</a></li><li><a href="/Trusted-Touch/for-pros/switching/">Switching from another site</a></li><li><a href="/Trusted-Touch/for-pros/pricing/">Pro pricing</a></li><li><a href="/Trusted-Touch/for-pros/training/">Training standard</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/Trusted-Touch/about/">About</a></li><li><a href="/Trusted-Touch/press/">Press</a></li><li><a href="/Trusted-Touch/contact/">Contact</a></li><li><a href="/Trusted-Touch/terms/">Terms</a></li><li><a href="/Trusted-Touch/privacy/">Privacy</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/Trusted-Touch/professional-cuddlers/vancouver-bc/">Vancouver, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/burnaby-bc/">Burnaby, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/coquitlam-bc/">Coquitlam, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/surrey-bc/">Surrey, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/langley-bc/">Langley, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/abbotsford-bc/">Abbotsford, BC</a></li></ul></div>
 </div>
 <p class="footer-note">Trusted Touch is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
 </div>
 </footer><script>window.TT_BASE = "/Trusted-Touch";</script>
 <script src="/Trusted-Touch/assets/js/site.js"></script>
 <script>
-(function(){var r=TT.role();document.querySelector('[data-signed-out-note]').hidden=!!r;
-document.querySelector('[data-view="pro"]').hidden=r!=='pro';document.querySelector('[data-view="member"]').hidden=!r||r==='pro';})();
+(function(){
+  var r=TT.role(); document.querySelector('[data-signed-out-note]').hidden=!!r; if(!r) return;
+  TT.loadMembers().then(function(list){
+    var me=list.find(function(x){return x.slug===TT.viewing();}); var eff=TT.effectiveRole(list);
+    if(me){var w=document.querySelector('[data-me]');w.hidden=false;document.querySelector('[data-me-img]').src=me.avatar_url;document.querySelector('[data-me-name]').textContent=me.username;
+      if(me.reply_rate!=null)document.querySelector('[data-reply-rate]').textContent=me.reply_rate+'%';var pp=document.querySelector('[data-public-profile]'); if(pp) pp.href=TT.base+(me.role==='peer'?'/peers/':'/pros/')+me.slug+'/';}
+    document.querySelector('[data-view="pro"]').hidden=eff!=='pro';
+    document.querySelector('[data-view="member"]').hidden=!(eff==='client'||eff==='peer');
+    document.querySelector('[data-view="admin"]').hidden=eff!=='admin';
+  });
+})();
 </script></body>
 </html>

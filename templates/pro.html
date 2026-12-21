@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 {% set p = pro %}
-{% block title %}{{ p.name }}, Cuddle Pro in {{ p.city_obj.name }}{% endblock %}
+{% block title %}{{ p.username }}, Cuddle Pro in {{ p.city_obj.name }}{% endblock %}
 {% block main %}
+{% if not p.listed %}<div class="wrap page"><h1>This profile isn't available</h1><p class="lead">It may be waiting on an ID check, or paused.</p><p><a class="btn" href="{{ url('/find/') }}">Browse others</a></p></div>{% else %}
 <div class="wrap profile">
-<div><div class="photo" style="background:{{ p.tint }}">Face photo</div></div>
+<div><img class="photo" src="{{ p.avatar_url }}" alt="Portrait of {{ p.username }}"></div>
 <div>
 <a class="small" href="{{ url('/find/') }}">← Back to results</a>
 <div class="eyebrow" style="margin-top:16px">Cuddle Pro</div>
-<h1>{{ p.name }}</h1>
-<p class="muted">{{ p.city_obj.name }}, {{ p.city_obj.province }} · {{ p.reply }}</p>
+<h1>{{ p.username }}</h1>
+<p class="muted">{{ p.pronouns }} · {{ p.city_obj.name }}, {{ p.city_obj.province }} · {{ p.reply }}</p>
 <div class="badges"><span class="badge">ID verified</span><span class="badge">Consent-trained</span><span class="badge">Photo verified</span></div>
 {% if p.reviews > 0 %}<div class="stats"><div class="stat"><b>{{ p.sessions }}</b><span>sessions</span></div><div class="stat"><b>{{ p.repeat }}%</b><span>come back</span></div><div class="stat"><b>★ {{ p.rating }}</b><span>{{ p.reviews }} reviews</span></div></div>
 {% else %}<p class="note">New on Trusted Touch. Verified and trained, no reviews yet.</p>{% endif %}
@@ -20,7 +21,8 @@
 <h2 style="font-size:20px">Where</h2>
 <p>{{ p.where | join(" · ") }}</p>
 {% if p.get("review") %}<h2 style="font-size:20px">From a completed session</h2><div class="quote">“{{ p.review.text }}” <span class="muted">· {{ p.review.when }}</span></div>{% endif %}
-<div class="sticky-cta"><div><b style="font-size:18px">from ${{ p.rates.m60 }}</b><div class="small muted">paid to {{ p.first }} directly</div></div><a class="btn" style="flex:1" href="{{ url('/request/') }}?pro={{ p.slug }}" data-needs-account>Request a session</a></div>
+<div class="sticky-cta"><div><b style="font-size:18px">from ${{ p.rates.m60 }}</b><div class="small muted">paid directly to the Pro</div></div><a class="btn" style="flex:1" href="{{ url('/request/') }}?pro={{ p.slug }}" data-needs-account>Request a session</a></div>
 </div>
 </div>
+{% endif %}
 {% endblock %}

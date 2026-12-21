@@ -21,7 +21,7 @@
 <a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
 <div class="header-actions">
 <span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
-<span class="signed-in" hidden><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
 </div>
 </div>
 </header>
@@ -35,33 +35,81 @@
 <p class="lead">Every Pro is ID-verified and consent-trained. Only Pros active in the last 30 days are shown.</p>
 <div class="filters" data-group="city" role="group" aria-label="City">
 <button class="chip" type="button" aria-pressed="true" data-city="all">All cities</button>
-<button class="chip" type="button" aria-pressed="false" data-city="abbotsford-bc">Abbotsford</button><button class="chip" type="button" aria-pressed="false" data-city="langley-bc">Langley</button><button class="chip" type="button" aria-pressed="false" data-city="surrey-bc">Surrey</button><a class="chip" href="/Trusted-Touch/peers/">Cuddle Peers instead →</a>
+<button class="chip" type="button" aria-pressed="false" data-city="vancouver-bc">Vancouver</button><button class="chip" type="button" aria-pressed="false" data-city="burnaby-bc">Burnaby</button><button class="chip" type="button" aria-pressed="false" data-city="coquitlam-bc">Coquitlam</button><button class="chip" type="button" aria-pressed="false" data-city="surrey-bc">Surrey</button><button class="chip" type="button" aria-pressed="false" data-city="langley-bc">Langley</button><button class="chip" type="button" aria-pressed="false" data-city="abbotsford-bc">Abbotsford</button><a class="chip" href="/Trusted-Touch/peers/">Cuddle Peers instead →</a>
 </div>
-<p class="count" data-count><b>3 Cuddle Pros</b> near you</p>
+<p class="count" data-count><b>9 Cuddle Pros</b> near you</p>
 <div class="results narrow">
 <div data-city="langley-bc"><a class="pro-card" href="/Trusted-Touch/pros/nadia-r/">
-<div class="photo" style="background:#F6D9D0">Photo</div>
+<img class="photo" src="/Trusted-Touch/assets/img/avatars/nadia-r.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
-<div class="top"><span class="name">Nadia R.</span><span class="price">$90<small>/hr</small></span></div>
+<div class="top"><span class="name">QuietCouchNadia</span><span class="price">$90<small>/hr</small></span></div>
 <div class="small muted">Langley · 3 km · replies in ~3 h</div>
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">★ 4.9 · 48 sessions · 62% come back</div>
 </div>
 </a></div><div data-city="surrey-bc"><a class="pro-card" href="/Trusted-Touch/pros/marcus-t/">
-<div class="photo" style="background:#E6F2F0">Photo</div>
+<img class="photo" src="/Trusted-Touch/assets/img/avatars/marcus-t.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
-<div class="top"><span class="name">Marcus T.</span><span class="price">$80<small>/hr</small></span></div>
+<div class="top"><span class="name">BoardGameMarcus</span><span class="price">$80<small>/hr</small></span></div>
 <div class="small muted">Surrey · 9 km · replies in ~1 day</div>
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">★ 4.8 · 21 sessions · 48% come back</div>
 </div>
 </a></div><div data-city="abbotsford-bc"><a class="pro-card" href="/Trusted-Touch/pros/priya-k/">
-<div class="photo" style="background:#F7F5F2">Photo</div>
+<img class="photo" src="/Trusted-Touch/assets/img/avatars/priya-k.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
-<div class="top"><span class="name">Priya K.</span><span class="price">$95<small>/hr</small></span></div>
+<div class="top"><span class="name">SlowSundayPriya</span><span class="price">$95<small>/hr</small></span></div>
 <div class="small muted">Abbotsford · 21 km · new this month</div>
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small"><span class="muted">No reviews yet</span></div>
+</div>
+</a></div><div data-city="vancouver-bc"><a class="pro-card" href="/Trusted-Touch/pros/tomas-v/">
+<img class="photo" src="/Trusted-Touch/assets/img/avatars/tomas-v.svg" alt="" width="96" height="118" loading="lazy">
+<div class="body">
+<div class="top"><span class="name">WeightedBlanketTomas</span><span class="price">$110<small>/hr</small></span></div>
+<div class="small muted">Vancouver · 2 km · replies in ~2 h</div>
+<div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
+<div class="small">★ 5.0 · 112 sessions · 71% come back</div>
+</div>
+</a></div><div data-city="burnaby-bc"><a class="pro-card" href="/Trusted-Touch/pros/aiyana-w/">
+<img class="photo" src="/Trusted-Touch/assets/img/avatars/aiyana-w.svg" alt="" width="96" height="118" loading="lazy">
+<div class="body">
+<div class="top"><span class="name">MorningTeaAiyana</span><span class="price">$100<small>/hr</small></span></div>
+<div class="small muted">Burnaby · 6 km · replies in ~5 h</div>
+<div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
+<div class="small">★ 4.9 · 37 sessions · 58% come back</div>
+</div>
+</a></div><div data-city="vancouver-bc"><a class="pro-card" href="/Trusted-Touch/pros/jun-l/">
+<img class="photo" src="/Trusted-Touch/assets/img/avatars/jun-l.svg" alt="" width="96" height="118" loading="lazy">
+<div class="body">
+<div class="top"><span class="name">BackToBackJun</span><span class="price">$95<small>/hr</small></span></div>
+<div class="small muted">Vancouver · 4 km · replies in ~4 h</div>
+<div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
+<div class="small">★ 4.8 · 29 sessions · 55% come back</div>
+</div>
+</a></div><div data-city="coquitlam-bc"><a class="pro-card" href="/Trusted-Touch/pros/daniel-o/">
+<img class="photo" src="/Trusted-Touch/assets/img/avatars/daniel-o.svg" alt="" width="96" height="118" loading="lazy">
+<div class="body">
+<div class="top"><span class="name">BearHugDan</span><span class="price">$85<small>/hr</small></span></div>
+<div class="small muted">Coquitlam · 14 km · replies in ~6 h</div>
+<div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
+<div class="small">★ 4.7 · 52 sessions · 60% come back</div>
+</div>
+</a></div><div data-city="surrey-bc"><a class="pro-card" href="/Trusted-Touch/pros/sofia-m/">
+<img class="photo" src="/Trusted-Touch/assets/img/avatars/sofia-m.svg" alt="" width="96" height="118" loading="lazy">
+<div class="body">
+<div class="top"><span class="name">PorchSwingSofia</span><span class="price">$100<small>/hr</small></span></div>
+<div class="small muted">Surrey · 11 km · replies in ~1 h</div>
+<div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
+<div class="small">★ 4.9 · 76 sessions · 67% come back</div>
+</div>
+</a></div><div data-city="langley-bc"><a class="pro-card" href="/Trusted-Touch/pros/ruth-a/">
+<img class="photo" src="/Trusted-Touch/assets/img/avatars/ruth-a.svg" alt="" width="96" height="118" loading="lazy">
+<div class="body">
+<div class="top"><span class="name">KnittingRuth</span><span class="price">$85<small>/hr</small></span></div>
+<div class="small muted">Langley · 5 km · replies in ~1 day</div>
+<div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
+<div class="small">★ 5.0 · 18 sessions · 72% come back</div>
 </div>
 </a></div></div>
 <p class="small muted" style="margin-top:24px">Results are sorted by reply speed, then distance. Profiles without a reply in 48 hours drop out of search until they answer.</p>
@@ -69,7 +117,7 @@
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
-<div><h2>Trusted Touch</h2><ul><li><a href="/Trusted-Touch/how-it-works/">How it works</a></li><li><a href="/Trusted-Touch/for-clients/">Book a Cuddle Pro</a></li><li><a href="/Trusted-Touch/safety/">Safety</a></li><li><a href="/Trusted-Touch/code-of-conduct/">Code of conduct</a></li><li><a href="/Trusted-Touch/pricing/">Pricing</a></li><li><a href="/Trusted-Touch/help/">Help</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/Trusted-Touch/how-it-works/platonic-touch/">What is platonic touch?</a></li><li><a href="/Trusted-Touch/how-it-works/consent/">Consent, explained</a></li><li><a href="/Trusted-Touch/how-it-works/first-session/">Your first session</a></li><li><a href="/Trusted-Touch/how-it-works/cuddle-therapy/">Cuddling vs cuddle therapy</a></li></ul></div><div><h2>For Pros</h2><ul><li><a href="/Trusted-Touch/for-pros/">List yourself free</a></li><li><a href="/Trusted-Touch/for-pros/switching/">Switching from another site</a></li><li><a href="/Trusted-Touch/for-pros/pricing/">Pro pricing</a></li><li><a href="/Trusted-Touch/for-pros/training/">Training standard</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/Trusted-Touch/about/">About</a></li><li><a href="/Trusted-Touch/press/">Press</a></li><li><a href="/Trusted-Touch/contact/">Contact</a></li><li><a href="/Trusted-Touch/terms/">Terms</a></li><li><a href="/Trusted-Touch/privacy/">Privacy</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/Trusted-Touch/professional-cuddlers/abbotsford-bc/">Abbotsford, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/langley-bc/">Langley, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/surrey-bc/">Surrey, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/vancouver-bc/">Vancouver, BC</a></li></ul></div>
+<div><h2>Trusted Touch</h2><ul><li><a href="/Trusted-Touch/how-it-works/">How it works</a></li><li><a href="/Trusted-Touch/for-clients/">Book a Cuddle Pro</a></li><li><a href="/Trusted-Touch/safety/">Safety</a></li><li><a href="/Trusted-Touch/code-of-conduct/">Code of conduct</a></li><li><a href="/Trusted-Touch/pricing/">Pricing</a></li><li><a href="/Trusted-Touch/help/">Help</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/Trusted-Touch/how-it-works/platonic-touch/">What is platonic touch?</a></li><li><a href="/Trusted-Touch/how-it-works/consent/">Consent, explained</a></li><li><a href="/Trusted-Touch/how-it-works/first-session/">Your first session</a></li><li><a href="/Trusted-Touch/how-it-works/cuddle-therapy/">Cuddling vs cuddle therapy</a></li></ul></div><div><h2>For Pros</h2><ul><li><a href="/Trusted-Touch/for-pros/">List yourself free</a></li><li><a href="/Trusted-Touch/for-pros/switching/">Switching from another site</a></li><li><a href="/Trusted-Touch/for-pros/pricing/">Pro pricing</a></li><li><a href="/Trusted-Touch/for-pros/training/">Training standard</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/Trusted-Touch/about/">About</a></li><li><a href="/Trusted-Touch/press/">Press</a></li><li><a href="/Trusted-Touch/contact/">Contact</a></li><li><a href="/Trusted-Touch/terms/">Terms</a></li><li><a href="/Trusted-Touch/privacy/">Privacy</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/Trusted-Touch/professional-cuddlers/vancouver-bc/">Vancouver, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/burnaby-bc/">Burnaby, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/coquitlam-bc/">Coquitlam, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/surrey-bc/">Surrey, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/langley-bc/">Langley, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/abbotsford-bc/">Abbotsford, BC</a></li></ul></div>
 </div>
 <p class="footer-note">Trusted Touch is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
 </div>

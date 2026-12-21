@@ -1,17 +1,8 @@
 # Cities. City pages, Find filters and footer links all read from here.
-- province: BC
-  has_pros: true
-  slug: abbotsford-bc
-  name: Abbotsford
-- province: BC
-  has_pros: true
-  slug: langley-bc
-  name: Langley
-- province: BC
-  has_pros: true
-  slug: surrey-bc
-  name: Surrey
-- province: BC
-  has_pros: false
-  slug: vancouver-bc
-  name: Vancouver
+# Whether a city has Pros is worked out from data/members.yml.
+- { slug: vancouver-bc, name: Vancouver, province: BC }
+- { slug: burnaby-bc, name: Burnaby, province: BC }
+- { slug: coquitlam-bc, name: Coquitlam, province: BC }
+- { slug: surrey-bc, name: Surrey, province: BC }
+- { slug: langley-bc, name: Langley, province: BC }
+- { slug: abbotsford-bc, name: Abbotsford, province: BC }
