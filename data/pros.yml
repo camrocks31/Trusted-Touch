@@ -1,0 +1,97 @@
+# Sample Pro profiles (fake data for the prototype).
+# Order = search order (reply speed, then distance).
+- first: Nadia
+  city: langley-bc
+  area: Langley
+  km: 3
+  reply: replies in ~3 h
+  sessions: 48
+  repeat: 62
+  rating: 4.9
+  reviews: 31
+  tint: '#F6D9D0'
+  rates:
+    m60: 90
+    m90: 130
+    m120: 170
+  where:
+  - Home studio
+  - Public first meet
+  comfort:
+  - name: Side by side
+    ok: true
+  - name: Holding hands
+    ok: true
+  - name: Hugs
+    ok: true
+  - name: Spooning
+    ok: false
+  bio: Calm, quiet sessions with lots of talking first. I work from a bright home
+    studio with a big couch and plenty of tea.
+  review:
+    text: Felt safe from the first message. She checked in on every change.
+    when: Nov
+  slug: nadia-r
+  name: Nadia R.
+- first: Marcus
+  city: surrey-bc
+  area: Surrey
+  km: 9
+  reply: replies in ~1 day
+  sessions: 21
+  repeat: 48
+  rating: 4.8
+  reviews: 14
+  tint: '#E6F2F0'
+  rates:
+    m60: 80
+    m90: 115
+    m120: 150
+  where:
+  - Home studio
+  comfort:
+  - name: Side by side
+    ok: true
+  - name: Hugs
+    ok: true
+  - name: Holding hands
+    ok: false
+  - name: Spooning
+    ok: false
+  bio: Big on conversation and a relaxed pace. Board games are welcome if you'd like
+    to ease in.
+  review:
+    text: Easy to talk to, and he explained everything before we started.
+    when: Oct
+  slug: marcus-t
+  name: Marcus T.
+- first: Priya
+  city: abbotsford-bc
+  area: Abbotsford
+  km: 21
+  reply: new this month
+  sessions: 0
+  repeat: 0
+  rating: 0
+  reviews: 0
+  tint: '#F7F5F2'
+  rates:
+    m60: 95
+    m90: 135
+    m120: 175
+  where:
+  - Home studio
+  - Your place
+  comfort:
+  - name: Side by side
+    ok: true
+  - name: Holding hands
+    ok: true
+  - name: Hugs
+    ok: true
+  - name: Spooning
+    ok: true
+  bio: New to Trusted Touch. Gentle, unhurried sessions, with as much or as little
+    talking as you like.
+  slug: priya-k
+  name: Priya K.

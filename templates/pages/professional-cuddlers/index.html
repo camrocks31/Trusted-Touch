@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Professional cuddlers by city{% endblock %}
+{% block content %}
+<h1>Professional cuddlers by city</h1>
+<p class="lead">Every Cuddle Pro is ID-verified and consent-trained. Pick your city.</p>
+<div class="grid-3" style="margin-top:24px">
+{% for c in data.cities %}{% set n = data.pros | selectattr("city", "equalto", c.slug) | list | length %}<a class="card" style="text-decoration:none;color:inherit" href="{{ url('/professional-cuddlers/' ~ c.slug ~ '/') }}"><h3 style="margin-top:0">{{ c.name }}, {{ c.province }}</h3><p class="muted">{% if n %}{{ n }} Cuddle Pro{{ "s" if n > 1 }}{% else %}No Pros yet{% endif %}</p></a>{% endfor %}
+</div>
+{% endblock %}

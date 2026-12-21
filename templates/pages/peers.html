@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Cuddle Peers: free, platonic cuddle companions{% endblock %}
+{% block description %}Looking for a cuddle companion? Meet verified, consent-trained Cuddle Peers near you for free, platonic meetups.{% endblock %}
+{% block main %}
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow">Find a cuddle companion</div>
+<h1>Meet verified Cuddle Peers near you. Free.</h1>
+<p class="lead">Cuddle Peers are members who meet for mutual, platonic cuddling. Nobody pays and nobody is serving the other. Every member is ID-verified and has passed the consent course.</p>
+<div class="grid-2" style="margin-bottom:20px">
+<div class="card split-card tint" style="padding:18px"><b>Cuddle Peer</b><span class="small">Free and mutual. Both people verified and trained.</span></div>
+<div class="card split-card" style="padding:18px"><b>Cuddle Pro</b><span class="small">Paid. A trained professional runs the session. <a href="{{ url('/find/') }}">Find a Pro</a></span></div>
+</div>
+<a class="btn" href="{{ url('/join/') }}?role=peer">Join as a Cuddle Peer</a>
+</div>
+<div class="hero-art">{{ m.sofa() }}</div>
+</div>
+</section>
+
+<section class="section section-alt">
+<div class="wrap">
+<div class="section-head"><h2>23 Cuddle Peers near Langley</h2><p class="muted">Names and reviews show once you join. Peers who keep their photo members-only appear blurred here.</p></div>
+<div class="peer-grid">
+<div class="peer-card"><div class="photo" style="background:#F6D9D0">Face photo</div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">Movie nights, big on hugs.</div><div class="small muted">Langley · 2 km</div><span class="badge">Photo verified</span></div></div>
+<div class="peer-card"><div class="photo" style="background:#E6F2F0">Face photo</div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">Quiet, calm, loves tea.</div><div class="small muted">Surrey · 8 km</div><span class="badge">Photo verified</span></div></div>
+<div class="peer-card"><div class="photo locked" style="background:#DCE7E5">{{ m.icon("lock") }}<span>Members only</span></div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">New to this, coffee first.</div><div class="small muted">Langley · 4 km</div><span class="badge">Verified</span></div></div>
+<div class="peer-card"><div class="photo locked" style="background:#EEE3DE">{{ m.icon("lock") }}<span>Members only</span></div><div class="info"><div class="blurname" aria-label="Name hidden until you join"></div><div class="small">Walks and couch time.</div><div class="small muted">Abbotsford · 19 km</div><span class="badge">Verified</span></div></div>
+</div>
+<div class="cta-band" style="margin-top:28px"><div><h2>Join free to see names and say hi</h2><p style="margin:6px 0 0">About 10 minutes, including the ID check and consent course.</p></div><a class="btn" href="{{ url('/join/') }}?role=peer">Join as a Cuddle Peer</a></div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<div class="section-head"><h2>How Peer meetups work</h2></div>
+<ol class="steps">
+<li><h3>Say hi</h3><p>Send a request in the app. Every request gets an answer: Accept, Suggest another time, or Not interested.</p></li>
+<li><h3>Meet in public first</h3><p>Coffee or a walk before any cuddling, so you can both decide if it feels right. Check-in turns on automatically.</p></li>
+<li><h3>Agree limits, then relax</h3><p>Both of you say your limits out loud, using your comfort lists as the starting point. Either of you can stop at any time.</p></li>
+</ol>
+<div class="rule-group" style="margin-top:28px"><h2>Extra rules for Cuddle Peers</h2>{{ m.rules_group("peers") }}</div>
+</div>
+</section>
+{% endblock %}

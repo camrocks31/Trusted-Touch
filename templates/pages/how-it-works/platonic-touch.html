@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}What is platonic touch?{% endblock %}
+{% block description %}Platonic touch is touch for comfort and connection, with no sexual intent. Here's what it looks like, what to wear, and where touch can go.{% endblock %}
+{% block content %}
+<div class="narrow prose">
+<div class="eyebrow">How it works</div>
+<h1>What is platonic touch?</h1>
+<p class="lead">Platonic touch is touch for comfort and connection, with no sexual intent from either person. Think of the way close friends or family might sit together on a couch.</p>
+<p class="small muted">This page is also the first module of the Trusted Touch course.</p>
+
+<h2>What it looks like</h2>
+<div class="illus-row">
+<div class="illus">{{ m.figure("side") }}Side by side</div>
+<div class="illus">{{ m.figure("shoulder") }}Arm around the shoulder</div>
+<div class="illus">{{ m.figure("hug") }}A standing hug</div>
+<div class="illus">{{ m.figure("hands") }}Holding hands</div>
+</div>
+<p>Spooning, resting a head on a shoulder and sitting back to back are also common. Every one of them starts with a question and a clear yes.</p>
+
+<h2>What it is, and isn't</h2>
+{{ m.rules_group("platonic") }}
+
+<h2>What to wear</h2>
+{{ m.rules_group("clothing") }}
+
+<h2>Where touch can go</h2>
+{{ m.rules_group("touch") }}
+
+<h2>If arousal happens</h2>
+{{ m.rules_group("arousal") }}
+
+<div class="note">These rules come from the <a href="{{ url('/code-of-conduct/') }}">code of conduct</a>, which every member agrees to before their first booking.</div>
+<p><a class="btn" href="{{ url('/how-it-works/consent/') }}">Next: consent, explained</a></p>
+</div>
+{% endblock %}

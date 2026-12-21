@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Code of conduct{% endblock %}
+{% block content %}
+<div class="narrow">
+<h1>Code of conduct</h1>
+<p class="lead">Every member agrees to this before their first booking, and again whenever it changes. The course, the quiz and the booking confirmation all use this same text.</p>
+<p class="small muted">Version: {{ data.rules.version }}</p>
+{{ m.rules_full() }}
+</div>
+{% endblock %}

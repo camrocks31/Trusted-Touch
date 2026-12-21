@@ -1,0 +1,33 @@
+main:
+  - { title: Find a Pro, url: /find/ }
+  - { title: Cuddle Peers, url: /peers/ }
+  - { title: How it works, url: /how-it-works/ }
+  - { title: For Pros, url: /for-pros/ }
+
+footer:
+  - title: Trusted Touch
+    links:
+      - { title: How it works, url: /how-it-works/ }
+      - { title: Safety, url: /safety/ }
+      - { title: Code of conduct, url: /code-of-conduct/ }
+      - { title: Pricing, url: /pricing/ }
+      - { title: Help, url: /help/ }
+  - title: Learn
+    links:
+      - { title: "What is platonic touch?", url: /how-it-works/platonic-touch/ }
+      - { title: "Consent, explained", url: /how-it-works/consent/ }
+      - { title: Your first session, url: /how-it-works/first-session/ }
+      - { title: Cuddling vs cuddle therapy, url: /how-it-works/cuddle-therapy/ }
+  - title: For Pros
+    links:
+      - { title: List yourself free, url: /for-pros/ }
+      - { title: Switching from another site, url: /for-pros/switching/ }
+      - { title: Pro pricing, url: /for-pros/pricing/ }
+      - { title: Training standard, url: /for-pros/training/ }
+  - title: Company
+    links:
+      - { title: About, url: /about/ }
+      - { title: Press, url: /press/ }
+      - { title: Contact, url: /contact/ }
+      - { title: Terms, url: /terms/ }
+      - { title: Privacy, url: /privacy/ }

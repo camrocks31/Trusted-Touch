@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Professional cuddlers in {{ city.name }}, {{ city.province }}{% endblock %}
+{% block description %}Verified, consent-trained professional cuddlers in {{ city.name }}, {{ city.province }}. Always platonic.{% endblock %}
+{% block content %}
+<div class="eyebrow">{{ city.name }}, {{ city.province }}</div>
+<h1>Professional cuddlers in {{ city.name }}</h1>
+<p class="lead">Every Cuddle Pro in {{ city.name }} is ID-verified and has passed the Trusted Touch consent course. Sessions are always platonic.</p>
+{% if pros %}
+<p class="count"><b>{{ pros|length }} Cuddle Pro{{ "s" if pros|length > 1 }}</b> listed in {{ city.name }}</p>
+<div class="results narrow">{% for p in pros %}{{ m.pro_card(p) }}{% endfor %}</div>
+<p style="margin-top:20px"><a href="{{ url('/find/') }}">See Pros in nearby cities →</a></p>
+{% else %}
+<div class="note narrow"><b>No Cuddle Pros in {{ city.name }} yet.</b> <a href="{{ url('/find/') }}">See Pros nearby</a>, or <a href="{{ url('/for-pros/') }}">list yourself free</a> and be the first.</div>
+{% endif %}
+<div style="margin-top:40px">{{ m.trust_cards() }}</div>
+{% endblock %}

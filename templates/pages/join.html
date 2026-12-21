@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Join free{% endblock %}
+{% block main %}
+<div class="app">
+<div class="eyebrow">Step 1 of 3 · about 8–10 minutes in all</div>
+<div class="progress"><span class="done"></span><span></span><span></span></div>
+<h1 style="font-size:32px">Join Trusted Touch</h1>
+<p class="muted">Account, then an ID check, then a short consent course. This is a prototype: nothing you type is stored.</p>
+<form data-demo-auth data-next="onboarding">
+<fieldset style="border:0;padding:0;margin:0 0 20px"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">I want to</legend>
+<div class="role-pick">
+<label><input type="radio" name="role" value="client" checked><span><b>Book Cuddle Pros</b><br><span class="muted">Paid sessions with trained professionals</span></span></label>
+<label><input type="radio" name="role" value="peer"><span><b>Meet Cuddle Peers</b><br><span class="muted">Free, mutual, platonic meetups</span></span></label>
+<label><input type="radio" name="role" value="pro"><span><b>List myself as a Cuddle Pro</b><br><span class="muted">Free listing, keep 100% of your rate</span></span></label>
+</div></fieldset>
+<div class="form-row"><label for="j-email">Email or phone</label><input class="field" id="j-email" autocomplete="email"></div>
+<div class="form-row"><label for="j-pass">Password</label><input class="field" id="j-pass" type="password" autocomplete="new-password"></div>
+<div class="form-row"><label for="j-dob">Date of birth <span class="muted">(19+)</span></label><input class="field" id="j-dob" type="date"></div>
+<div class="panel" style="background:var(--surface-alt);margin-bottom:20px"><b>Next: verify your ID</b><p class="small muted" style="margin:6px 0 0">Scan a government ID and take a selfie. Only a Verified badge is shown on your profile. Your ID stays private. (Skipped in this prototype.)</p></div>
+<button class="btn btn-block" type="submit">Continue</button>
+<p class="small muted" style="text-align:center;margin-top:14px">Already a member? <a href="{{ url('/signin/') }}">Sign in</a></p>
+</form>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){var r=new URLSearchParams(location.search).get('role');if(r){var i=document.querySelector('input[name=role][value="'+r+'"]');if(i)i.checked=true;}})();
+</script>{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Your first session: what to expect{% endblock %}
+{% block content %}
+<div class="narrow prose">
+<div class="eyebrow">How it works</div>
+<h1>Your first session: what to expect</h1>
+<p class="lead">A first session with a Cuddle Pro has three parts: a talk, the cuddle, and a wind-down. Nothing happens that you haven't agreed to.</p>
+
+<h2>Before you go</h2>
+{{ m.rules_confirm() }}
+<ul>
+<li>Turn on check-in and choose your trusted contact</li>
+<li>Know the address and how to message the Pro in the app</li>
+</ul>
+
+<h2>The first 5–10 minutes: talk</h2>
+<p>The Pro recaps the rules, asks what you'd like and what you'd rather avoid, and explains how to pause or stop. Their comfort list and yours are the starting point.</p>
+
+<h2>The cuddle</h2>
+<p>You might start side by side and see how it feels. Any new position or touch gets a question first. Check-ins are normal and don't mean anything is wrong.</p>
+
+<h2>The last few minutes: wind down</h2>
+<p>You'll sit up, chat for a minute and check out in the app. If you'd like to stay longer, the Pro can offer an extra 30 minutes in the app.</p>
+
+<h2>Paying</h2>
+<p>You pay the Pro directly, as their profile says. Your first booking with a Pro also carries a booking fee. <a href="{{ url('/pricing/') }}">See pricing</a>.</p>
+
+<h2>Afterwards</h2>
+<p>Leave an honest review. If anything felt wrong, even something small, report it in the app. Reports go to the safety team, not to the public.</p>
+<p><a class="btn" href="{{ url('/find/') }}">Find a Cuddle Pro</a></p>
+</div>
+{% endblock %}

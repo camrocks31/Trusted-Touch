@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Consent, explained{% endblock %}
+{% block content %}
+<div class="narrow prose">
+<div class="eyebrow">How it works</div>
+<h1>Consent, explained</h1>
+<p class="lead">Consent on Trusted Touch is simple: ask first, wait for a clear yes, and stop the moment either person wants to.</p>
+
+<h2>The rules</h2>
+{{ m.rules_group("consent") }}
+
+<h2>What asking sounds like</h2>
+<ul>
+<li>"Can I put my arm around you?"</li>
+<li>"Would you like to try spooning, or stay like this?"</li>
+<li>"Is this still good?"</li>
+</ul>
+<p>Short, specific questions work best. They name the touch, so the answer is about one thing.</p>
+
+<h2>What a yes sounds like, and what it doesn't</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Counts as yes</th><th>Counts as no</th></tr></thead>
+<tbody>
+<tr><td>"Yes." "Sure, I'd like that."</td><td>"I guess." "Maybe." A shrug.</td></tr>
+<tr><td>"Yes, but not too tight."</td><td>Silence, or a long pause.</td></tr>
+<tr><td>A yes that's still true when you check in later</td><td>A yes given earlier, before something changed</td></tr>
+</tbody></table></div>
+
+<h2>Saying no kindly</h2>
+<p>You never owe a reason. "Not today, thanks" or "I'd rather stay like this" is enough. Hearing a no gracefully matters just as much: "Of course" and move on.</p>
+
+<h2>Where you'll see consent on Trusted Touch</h2>
+<ul>
+<li>On the homepage rules, and in the course everyone passes before booking</li>
+<li>On every profile, as a comfort list: what's fine, and what to ask about first</li>
+<li>On the booking confirmation, as a reminder to agree boundaries in the first 5 minutes</li>
+<li>At check-in, as a prompt before you start</li>
+<li>In the review afterwards: "Did they ask before changing anything?"</li>
+</ul>
+<p><a class="btn" href="{{ url('/how-it-works/first-session/') }}">Next: your first session</a></p>
+</div>
+{% endblock %}

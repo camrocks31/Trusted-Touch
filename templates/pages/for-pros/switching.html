@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Switching from another site{% endblock %}
+{% block content %}
+<div class="narrow prose">
+<div class="eyebrow">For Cuddle Pros</div>
+<h1>Switching from another site</h1>
+<p class="lead">Bring the bio and rates you already use. Most of your profile fills itself in.</p>
+<ol class="steps" style="grid-template-columns:1fr;margin-top:24px">
+<li><h3>Paste your bio</h3><p>Paste the bio you use elsewhere. We pull out your rates and session lengths for you to check.</p></li>
+<li><h3>Check your rates and details</h3><p>Confirm 60, 90 and 120-minute rates, your city, where you work and your availability. Preview the card clients will see.</p></li>
+<li><h3>Verify and train</h3><p>Scan your ID, add a face photo matched to your selfie, and take the Pro course. Outside certificates show on your profile.</p></li>
+<li><h3>Go live</h3><p>Your profile shows in search right away. Reply to requests within 48 hours to stay listed as active.</p></li>
+</ol>
+<p style="margin-top:24px"><a class="btn" href="{{ url('/join/') }}?role=pro">Create my Pro profile</a></p>
+</div>
+{% endblock %}

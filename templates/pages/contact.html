@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<div class="narrow">
+<h1>Contact</h1>
+<p class="lead">For safety concerns about a session, use Report in the app. It reaches the safety team fastest.</p>
+<form onsubmit="event.preventDefault();this.querySelector('[data-sent]').hidden=false;">
+<div class="form-row"><label for="c-name">Name</label><input class="field" id="c-name" autocomplete="name"></div>
+<div class="form-row"><label for="c-email">Email</label><input class="field" id="c-email" type="email" autocomplete="email"></div>
+<div class="form-row"><label for="c-msg">Message</label><textarea class="field" id="c-msg"></textarea></div>
+<button class="btn" type="submit">Send</button>
+<p class="note" data-sent hidden>Prototype only: nothing was sent.</p>
+</form>
+<div class="todo">[Support email and response time to be decided.]</div>
+</div>
+{% endblock %}

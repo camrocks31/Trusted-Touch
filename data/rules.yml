@@ -1,0 +1,117 @@
+# Single source of truth for the code of conduct.
+# Draft rules for review. Every page, the course and the quiz read from here.
+# headline: shown in the homepage "rules" section
+# confirm: repeated on the booking confirmation screen
+
+version: "Draft 0.1"
+
+headline:
+  - id: platonic
+    title: Always platonic
+    text: Touch is for comfort and connection. Nothing sexual, from anyone, ever.
+    icon: heart
+  - id: ask-first
+    title: Ask first
+    text: Every new touch or position starts with a question and a clear yes.
+    icon: chat
+  - id: stop
+    title: Stop means stop
+    text: Either person can pause or end at any time. No reason needed.
+    icon: hand
+
+groups:
+  - id: platonic
+    title: What platonic touch is
+    rules:
+      - id: platonic-intent
+        text: Touch is for comfort and connection, with no sexual intent from either person.
+      - id: platonic-not
+        text: A session is not a date, not therapy, not a massage and not a sexual service.
+
+  - id: clothing
+    title: What to wear
+    confirm: true
+    summary: Fully clothed, torso, chest and upper legs covered, opaque fabric.
+    rules:
+      - id: clothing-covered
+        text: Stay fully clothed the whole time, with torso, chest and upper legs covered.
+      - id: clothing-not
+        text: No swimwear, no underwear worn as outerwear, nothing see-through or revealing.
+      - id: clothing-change
+        text: Loungewear is welcome. You can bring it and change when you arrive.
+
+  - id: touch
+    title: Where touch can go
+    confirm: true
+    summary: Never genitals, buttocks or chest. No kissing. Hands stay outside clothing.
+    rules:
+      - id: touch-never
+        text: Never touch genitals, buttocks, chest or breasts.
+      - id: touch-kiss
+        text: No kissing and no exchange of saliva.
+      - id: touch-outside
+        text: Hands stay outside clothing.
+      - id: touch-ask
+        text: Even allowed areas need a yes first.
+
+  - id: consent
+    title: Consent
+    rules:
+      - id: consent-ask
+        text: Ask before any new touch or position, and wait for a clear, spoken yes.
+      - id: consent-silence
+        text: Silence, hesitation or "I guess" means no.
+      - id: consent-stop
+        text: Either person can pause or stop at any time, without giving a reason.
+      - id: consent-checkin
+        text: Check in during the session. "Is this still good?" is always a fair question.
+
+  - id: arousal
+    title: Arousal
+    rules:
+      - id: arousal-happens
+        text: Arousal can happen to anyone and isn't shameful.
+      - id: arousal-pause
+        text: If it happens, pause or change position. It is never acted on or remarked on.
+      - id: arousal-end
+        text: If it keeps happening, either person can end the session.
+
+  - id: sobriety
+    title: Hygiene and sobriety
+    confirm: true
+    summary: No alcohol or drugs. Shower first. Reschedule if you're sick.
+    rules:
+      - id: sober
+        text: No alcohol or drugs before or during a session.
+      - id: hygiene
+        text: Shower, wear clean clothes, brush your teeth and skip strong scents.
+      - id: sick
+        text: If you're sick, reschedule. There's no penalty.
+
+  - id: privacy
+    title: Privacy
+    rules:
+      - id: no-recording
+        text: No photos, recording or filming.
+      - id: in-app
+        text: Keep messages and calls in the app. Personal phone numbers stay private.
+
+  - id: breaches
+    title: When a rule is broken
+    rules:
+      - id: breach-end
+        text: The session ends on the spot.
+      - id: breach-report
+        text: Report it in the app. Both accounts are reviewed.
+      - id: breach-outcome
+        text: Outcomes range from a warning to suspension or a permanent ban.
+
+  - id: peers
+    title: Extra rules for Cuddle Peers
+    rules:
+      - id: peer-money
+        text: No money, gifts or favours, ever.
+      - id: peer-public
+        text: First meet in a public place before any cuddling.
+      - id: peer-not-dating
+        text: Peer meetups are not dates. If it starts to feel like one, name it, steer back or end it.

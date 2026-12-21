@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Help and FAQ{% endblock %}
+{% block content %}
+<div class="narrow">
+<h1>Help and FAQ</h1>
+<p class="lead">Quick answers. Can't find yours? <a href="{{ url('/contact/') }}">Contact us</a>.</p>
+{% for s in data.faq %}<h2 style="margin-top:32px">{{ s.section }}</h2>
+{% for i in s["items"] %}<details><summary>{{ i.q }}</summary><p>{{ i.a }}</p></details>{% endfor %}
+{% endfor %}
+</div>
+{% endblock %}

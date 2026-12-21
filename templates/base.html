@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block title %}{% endblock %} · Trusted Touch</title>
+<meta name="description" content="{% block description %}Find verified, consent-trained Cuddle Pros and Cuddle Peers. Always platonic.{% endblock %}">
+<link rel="icon" href="{{ url('/assets/img/mark.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url('/assets/css/site.css') }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto-bar">Prototype · sample data · sign-in is pretend</div>
+{% include "partials/header.html" %}
+<main id="main">{% block main %}<div class="wrap page">{% block content %}{% endblock %}</div>{% endblock %}</main>
+{% include "partials/footer.html" %}
+<script>window.TT_BASE = "{{ base }}";</script>
+<script src="{{ url('/assets/js/site.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}List yourself free as a Cuddle Pro{% endblock %}
+{% block main %}
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow">For Cuddle Pros</div>
+<h1>List free. Keep 100% of your rate.</h1>
+<p class="lead">Clients pay you directly. Every client is ID-verified and consent-trained before they can book you.</p>
+<div class="table-scroll" style="max-width:460px"><table>
+<tbody>
+<tr><td>Commission</td><td><b>0%</b></td></tr>
+<tr><td>Listing fee at launch</td><td><b>$0</b></td></tr>
+<tr><td>How clients pay you</td><td><b>Directly</b></td></tr>
+<tr><td>Setup time</td><td><b>About 10 minutes, plus the course</b></td></tr>
+</tbody></table></div>
+<a class="btn" href="{{ url('/join/') }}?role=pro">Create my Pro profile</a>
+</div>
+<div class="hero-art">{{ m.sofa() }}</div>
+</div>
+</section>
+<section class="section section-alt">
+<div class="wrap">
+<div class="section-head"><h2>Built around the problems you already know</h2></div>
+<div class="grid-3">
+<div class="card"><h3>Clients who know the rules</h3><p>Every client passes the same consent course you do, including what to wear and where touch can go, before they can send you a request.</p></div>
+<div class="card"><h3>No ghosting</h3><p>Every request ends in Accept, Suggest another time or Decline. Reply rates show on profiles, on both sides.</p></div>
+<div class="card"><h3>Your safety, built in</h3><p>In-app chat keeps your number private. Check-in and a trusted contact cover every booking.</p></div>
+</div>
+<p style="margin-top:24px"><a href="{{ url('/for-pros/switching/') }}">Switching from another site? →</a> &nbsp;·&nbsp; <a href="{{ url('/for-pros/training/') }}">The training standard →</a> &nbsp;·&nbsp; <a href="{{ url('/for-pros/pricing/') }}">Pro pricing →</a></p>
+</div>
+</section>
+{% endblock %}

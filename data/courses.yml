@@ -1,0 +1,27 @@
+# Each course is a recipe: which modules, how many questions to draw, pass mark.
+modules:
+  core: { title: "Core: platonic touch, consent and safety", minutes: 5 }
+  client: { title: "Booking a Pro", minutes: 3 }
+  peer: { title: "Peer meetups", minutes: 5 }
+  pro: { title: "Running a practice", minutes: 150 }
+
+courses:
+  client:
+    title: Client course
+    who: People booking Cuddle Pros
+    steps:
+      - { module: core, draw: 5, pass: 5 }
+      - { module: client, draw: 3, pass: 3 }
+  peer:
+    title: Cuddle Peer course
+    who: Members meeting other Peers for free
+    steps:
+      - { module: core, draw: 5, pass: 5 }
+      - { module: peer, draw: 4, pass: 4 }
+  pro:
+    title: Cuddle Pro course
+    who: Paid, listed professionals
+    live_review: true
+    steps:
+      - { module: core, draw: 5, pass: 5 }
+      - { module: pro, draw: 5, pass: 5 }  # target 10 once the pool has 30 questions

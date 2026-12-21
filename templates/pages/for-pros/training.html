@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}The training standard{% endblock %}
+{% block content %}
+<div class="narrow prose">
+<div class="eyebrow">For Cuddle Pros</div>
+<h1>The training standard</h1>
+<p class="lead">Everyone on Trusted Touch takes the same core course, then a course for their role. A badge means the same thing on every profile.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Course</th><th>Who</th><th>Modules</th><th>Quiz</th></tr></thead>
+<tbody>
+{% for key, c in data.courses.courses.items() %}<tr><td><b>{{ c.title }}</b></td><td>{{ c.who }}</td><td>{% for s in c.steps %}{{ data.courses.modules[s.module].title }}{% if not loop.last %} + {% endif %}{% endfor %}{% if c.get("live_review") %} + live review{% endif %}</td><td>{% for s in c.steps %}{{ s.pass }}/{{ s.draw }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+<h2>What the Pro course covers</h2>
+<ul>
+<li>Your role and its limits: platonic, not therapy, no health claims</li>
+<li>Screening requests, and declining without explaining yourself</li>
+<li>The opening agreement, at the start of every session</li>
+<li>Positions, check-ins and timekeeping</li>
+<li>When something goes wrong: arousal, boundary pushing, emotional release, dependency</li>
+<li>Your safety: check-in, studio setup, working at a client's place</li>
+<li>A 20-minute live review on video</li>
+</ul>
+<p>Certified elsewhere? Your certificate shows on your profile. The core course is still required, so every Trusted Touch badge means the same thing.</p>
+</div>
+{% endblock %}

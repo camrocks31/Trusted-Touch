@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Safety and trust{% endblock %}
+{% block content %}
+<h1>Safety and trust</h1>
+<p class="lead">Everyone is verified, everyone is trained, and every session has a safety net. Here's what happens before, during and after.</p>
+<div style="margin:28px 0">{{ m.trust_cards() }}</div>
+
+<div class="grid-2" style="margin-top:12px">
+<div class="card"><h3>Before: verification</h3><ul>
+<li>Government ID and a selfie for every member</li>
+<li>Profile photos matched to that selfie, so no stock photos or pictures of plates</li>
+<li>Everyone passes a consent course and quiz before booking or being booked</li>
+<li>Messages and calls stay in the app. Phone numbers stay private.</li>
+</ul></div>
+<div class="card"><h3>During: check-in</h3><ul>
+<li>Tap Check in when the session starts and Check out when it ends</li>
+<li>Choose a trusted contact. If you haven't checked out 30 minutes after the end time, they get a text with your session details.</li>
+<li>Need more time? Extend by 30 minutes in the app, and the alert moves with it.</li>
+<li>Check-in is not an emergency service. In an emergency, call 911.</li>
+</ul></div>
+<div class="card"><h3>After: reviews and reports</h3><ul>
+<li>Reviews come only from checked-out sessions, so they can't be faked</li>
+<li>Reports go to the safety team, not the public</li>
+<li>Both accounts are reviewed. Outcomes range from a warning to a permanent ban.</li>
+</ul></div>
+<div class="card"><h3>Always: the rules</h3><ul>
+<li>Platonic, every time</li>
+<li>Fully clothed, with clear touch limits</li>
+<li>Ask first, stop means stop</li>
+</ul><p><a href="{{ url('/code-of-conduct/') }}">Read the code of conduct →</a></p></div>
+</div>
+<div class="todo">To decide: background checks for Pros, and how report reviews are staffed and timed.</div>
+{% endblock %}

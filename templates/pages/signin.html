@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block main %}
+<div class="app">
+<h1 style="font-size:32px">Sign in</h1>
+<p class="muted">Prototype: pick who you want to see the site as. No password needed.</p>
+<form data-demo-auth>
+<fieldset style="border:0;padding:0;margin:0 0 20px"><legend class="skip">Sign in as</legend>
+<div class="role-pick">
+<label><input type="radio" name="role" value="client" checked><span><b>Demo client</b><br><span class="muted">Books Cuddle Pros</span></span></label>
+<label><input type="radio" name="role" value="peer"><span><b>Demo Cuddle Peer</b><br><span class="muted">Free Peer meetups</span></span></label>
+<label><input type="radio" name="role" value="pro"><span><b>Demo Cuddle Pro (Nadia R.)</b><br><span class="muted">Opens the Pro dashboard</span></span></label>
+</div></fieldset>
+<button class="btn btn-block" type="submit">Sign in</button>
+</form>
+<p class="small muted" style="margin-top:16px">Single sign-on will replace this screen in the real product.</p>
+</div>
+{% endblock %}

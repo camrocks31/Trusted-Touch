@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}How it works{% endblock %}
+{% block content %}
+<h1>How Trusted Touch works</h1>
+<p class="lead">Platonic touch, clear consent, verified people and a safety net for every session. Here's each part in short, with a link to the full page.</p>
+
+<div class="hub-grid">
+<div class="card"><div class="icon-circle">{{ m.icon("heart") }}</div><h3>Platonic touch</h3><p>Touch for comfort and connection, with no sexual intent from either person. Fully clothed, no kissing, and the chest, buttocks and genitals are always off-limits.</p><a class="more" href="{{ url('/how-it-works/platonic-touch/') }}">What is platonic touch? →</a></div>
+<div class="card"><div class="icon-circle">{{ m.icon("chat") }}</div><h3>Consent</h3><p>Ask before any new touch, wait for a clear yes, and either person can stop at any time. "I guess" means no.</p><a class="more" href="{{ url('/how-it-works/consent/') }}">Consent, explained →</a></div>
+<div class="card"><div class="icon-circle">{{ m.icon("clock") }}</div><h3>Your first session</h3><p>Talk first, agree boundaries, then cuddle with check-ins along the way. Check out in the app and leave a review.</p><a class="more" href="{{ url('/how-it-works/first-session/') }}">What to expect →</a></div>
+<div class="card"><div class="icon-circle">{{ m.icon("shield") }}</div><h3>Safety</h3><p>ID checks, a required course, in-app chat that keeps phone numbers private, and check-in with a trusted contact.</p><a class="more" href="{{ url('/safety/') }}">Safety and trust →</a></div>
+<div class="card"><div class="icon-circle">{{ m.icon("id") }}</div><h3>Pro or Peer</h3><p>Cuddle Pros are trained professionals you pay directly. Cuddle Peers meet each other for free, as equals.</p><a class="more" href="{{ url('/peers/') }}">About Cuddle Peers →</a></div>
+<div class="card"><div class="icon-circle">{{ m.icon("cap") }}</div><h3>Pricing</h3><p>Pros set their own rates and keep 100%. Clients pay a booking fee on their first booking. Peers pay nothing.</p><a class="more" href="{{ url('/pricing/') }}">Pricing →</a></div>
+</div>
+
+<div class="note" style="margin-top:32px">Searching for "cuddle therapy"? Trusted Touch sessions are platonic and are not therapy. <a href="{{ url('/how-it-works/cuddle-therapy/') }}">Here's the difference</a>.</div>
+{% endblock %}

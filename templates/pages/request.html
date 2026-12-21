@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Request a session{% endblock %}
+{% block main %}
+<div class="app">
+<a class="small" href="{{ url('/find/') }}" data-back>← Back</a>
+<h1 style="font-size:30px;margin-top:12px">Request with <span data-pro-name>Nadia</span></h1>
+<p class="muted" data-pro-reply>Usually replies in ~3 h</p>
+<form data-request>
+<h2 style="font-size:17px">Day</h2>
+<div class="day-grid" data-group="day">
+{% for d in [("Wed","7"),("Thu","8"),("Fri","9"),("Sat","10"),("Sun","11")] %}<button class="chip" type="button" aria-pressed="{{ 'true' if d[0]=='Sat' else 'false' }}"><span class="small">{{ d[0] }}</span><b>{{ d[1] }}</b></button>{% endfor %}
+</div>
+<h2 style="font-size:17px;margin-top:22px">Start time</h2>
+<div class="chip-row" data-group="time">
+{% for t in ["11:00 am","2:00 pm","4:30 pm","7:00 pm"] %}<button class="chip" type="button" aria-pressed="{{ 'true' if t=='2:00 pm' else 'false' }}">{{ t }}</button>{% endfor %}
+</div>
+<h2 style="font-size:17px;margin-top:22px">Length</h2>
+<div class="len-grid" data-group="len" data-lengths></div>
+<div class="form-row" style="margin-top:22px"><label for="r-msg">Say hello <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="field" id="r-msg">First time trying this. Could we chat a bit first?</textarea></div>
+<div class="panel" style="border:1px solid var(--line);margin:18px 0">
+<div class="summary-row"><span class="muted">Paid to <span data-pro-first>Nadia</span> in person</span><b data-total>$130</b></div>
+<div class="summary-row"><span class="muted">Booking fee (first booking)</span><b>[to be decided]</b></div>
+</div>
+<button class="btn btn-block" type="submit">Send request</button>
+<p class="small muted" style="text-align:center;margin-top:10px">Nothing is charged until the Pro accepts.</p>
+</form>
+<div data-sent hidden>
+<div class="feedback right" style="margin:16px 0">Request sent. You'll get a message when <span data-pro-first>Nadia</span> replies.</div>
+<div class="rule-group"><h2>Before you go</h2>{{ m.rules_confirm() }}<p class="small muted" style="margin:0">Agree boundaries in the first 5 minutes. Turn on check-in before you start.</p></div>
+<a class="btn btn-block" style="margin-top:18px" href="{{ url('/session/') }}">Preview session day (check-in)</a>
+</div>
+</div>
+<script type="application/json" id="pros-json">{{ data.pros | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  var pros=JSON.parse(document.getElementById('pros-json').textContent);
+  var slug=new URLSearchParams(location.search).get('pro')||'nadia-r';
+  var p=pros.find(function(x){return x.slug===slug;})||pros[0];
+  document.querySelectorAll('[data-pro-name],[data-pro-first]').forEach(function(e){e.textContent=p.first;});
+  document.querySelector('[data-pro-reply]').textContent=p.reply.charAt(0).toUpperCase()+p.reply.slice(1);
+  document.querySelector('[data-back]').href=TT.base+'/pros/'+p.slug+'/';
+  var L=[[60,p.rates.m60],[90,p.rates.m90],[120,p.rates.m120]];
+  document.querySelector('[data-lengths]').innerHTML=L.map(function(l){return '<button class="chip" type="button" aria-pressed="'+(l[0]===90)+'" data-price="'+l[1]+'"><span class="small">'+l[0]+' min</span><b>$'+l[1]+'</b></button>';}).join('');
+  document.querySelector('[data-total]').textContent='$'+p.rates.m90;
+  document.querySelector('[data-request]').addEventListener('submit',function(e){e.preventDefault();this.hidden=true;document.querySelector('[data-sent]').hidden=false;window.scrollTo(0,0);});
+})();
+</script>{% endblock %}

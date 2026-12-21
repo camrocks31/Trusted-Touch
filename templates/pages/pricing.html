@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Pricing{% endblock %}
+{% block content %}
+<h1>Pricing</h1>
+<p class="lead">Pros set their own rates and keep 100%. You pay the Pro directly. Peers pay nothing.</p>
+<div class="grid-3" style="margin-top:28px">
+<div class="card"><div class="eyebrow">Clients</div><h3>Pro's rate + booking fee</h3><p>Each Pro's rates for 60, 90 and 120 minutes are on their profile. You pay the Pro directly, the way their profile says.</p><p>Your first booking with a Pro carries a booking fee of <b>[amount to be decided]</b>. Repeat bookings: <b>[to be decided]</b>.</p></div>
+<div class="card"><div class="eyebrow">Cuddle Peers</div><h3>Free</h3><p>Peer meetups cost nothing. No money, gifts or favours change hands between Peers, ever.</p></div>
+<div class="card"><div class="eyebrow">Cuddle Pros</div><h3>Free at launch</h3><p>No listing fee and 0% commission at launch. <a href="{{ url('/for-pros/pricing/') }}">Pro pricing in detail</a>.</p></div>
+</div>
+<h2 style="margin-top:40px">Cancellations</h2>
+<p>Each Pro sets a cancellation and lateness policy. It's shown on their profile and again before you confirm a booking.</p>
+{% endblock %}

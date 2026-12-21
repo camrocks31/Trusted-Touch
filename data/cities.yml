@@ -1,0 +1,17 @@
+# Cities. City pages, Find filters and footer links all read from here.
+- province: BC
+  has_pros: true
+  slug: abbotsford-bc
+  name: Abbotsford
+- province: BC
+  has_pros: true
+  slug: langley-bc
+  name: Langley
+- province: BC
+  has_pros: true
+  slug: surrey-bc
+  name: Surrey
+- province: BC
+  has_pros: false
+  slug: vancouver-bc
+  name: Vancouver
