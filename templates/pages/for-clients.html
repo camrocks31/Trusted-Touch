@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}Book a Cuddle Pro{% endblock %}
+{% block description %}How booking a professional cuddler works on Trusted Touch: find a verified Pro, take the 5-minute course, request a time, check in and out.{% endblock %}
+{% block main %}
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow">For clients</div>
+<h1>Book a Cuddle Pro</h1>
+<p class="lead">A Cuddle Pro is a trained professional who leads a platonic cuddle session. You pay them directly, at the rate on their profile. Look around first; you only need an account to book.</p>
+<form class="search-row" action="{{ url('/find/') }}" method="get" role="search">
+<label class="skip" for="cl-city">City</label>
+<input class="field" id="cl-city" name="city" value="Langley, BC" autocomplete="address-level2">
+<button class="btn" type="submit">Find a Pro</button>
+</form>
+</div>
+<div class="hero-art">{{ m.sofa() }}</div>
+</div>
+</section>
+
+<section class="section section-alt">
+<div class="wrap">
+<div class="section-head"><h2>How booking works</h2></div>
+<ol class="steps steps-4">
+<li><h3>Find a Pro</h3><p>Search your city. Profiles show rates, what each Pro is comfortable with, real session counts and reviews from completed sessions.</p></li>
+<li><h3>Join and take the course</h3><p>About 8 minutes: an ID check, a short consent course and a quiz. Everyone takes it before their first booking.</p></li>
+<li><h3>Request a time</h3><p>Pick a day, time and length. Chat stays in the app. Nothing is charged until the Pro accepts.</p></li>
+<li><h3>Check in and out</h3><p>Talk first, agree boundaries, then relax. If you haven't checked out 30 minutes after the end, your trusted contact gets a text.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap grid-2">
+<div class="rule-group"><h2>What to know before your first session</h2>{{ m.rules_confirm() }}<p style="margin:0"><a href="{{ url('/how-it-works/first-session/') }}">Your first session, step by step →</a></p></div>
+<div class="rule-group"><h2>What it costs</h2><ul><li>The Pro's rate for 60, 90 or 120 minutes, paid to them directly</li><li>A booking fee on your first booking with each Pro <b>[amount to be decided]</b></li><li>No tips or gifts in exchange for extra touch or time</li></ul><p style="margin:0"><a href="{{ url('/pricing/') }}">Pricing →</a></p></div>
+</div>
+<div class="wrap" style="margin-top:28px"><div class="cta-band"><div><h2>Ready to look?</h2><p style="margin:6px 0 0">No account needed to search.</p></div><a class="btn" href="{{ url('/find/') }}">Find a Cuddle Pro</a></div></div>
+</section>
+{% endblock %}

@@ -98,6 +98,18 @@ textarea.field{min-height:96px;resize:vertical}
 .cta-band h2{margin:0}
 .cta-band .btn{background:#fff;color:var(--ink)}
 
+/* Path chooser */
+.path-heading{margin-top:40px;font-size:24px}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.path-card{display:flex;flex-direction:column;gap:6px;padding:22px;border:1.5px solid var(--line);border-radius:var(--r-lg);background:#fff;color:var(--ink);text-decoration:none}
+.path-card:hover{border-color:var(--brand);color:var(--ink);box-shadow:0 2px 0 var(--brand)}
+.path-card h3{margin:4px 0 0;font-size:21px}
+.path-card p{margin:0;color:var(--ink-muted);font-size:15px}
+.path-who{font-size:13px;font-weight:600;color:var(--brand);margin-top:8px}
+.path-card .icon-circle + .path-who{margin-top:10px}
+.path-go{margin-top:auto;padding-top:10px;font-weight:600;color:var(--brand)}
+.steps-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
 /* Results + profile cards */
 .results{display:grid;gap:14px}
 .pro-card{display:flex;gap:16px;padding:16px;border:1px solid var(--line);border-radius:20px;color:var(--ink);text-decoration:none;background:#fff}
@@ -201,7 +213,7 @@ details p{margin:10px 0 0}
 @media (max-width:860px){
   .main-nav,.header-actions .link-plain{display:none}
   .hero-grid,.profile,.grid-2,.hub-grid{grid-template-columns:1fr}
-  .grid-3,.steps{grid-template-columns:1fr}
+  .grid-3,.steps,.steps-4,.path-grid{grid-template-columns:1fr}
   .peer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .illus-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -211,6 +223,8 @@ details p{margin:10px 0 0}
   .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--ink-muted);text-decoration:none;padding:4px 0}
   .tabbar a[hidden]{display:none}
   .section{padding:44px 0}
+  .hide-mobile{display:none}
+  .path-heading{margin-top:24px}
   body{padding-bottom:76px}
   .sticky-cta{bottom:76px}
   .search-row{flex-direction:column}

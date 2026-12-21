@@ -5,7 +5,11 @@
 <h1>How Trusted Touch works</h1>
 <p class="lead">Platonic touch, clear consent, verified people and a safety net for every session. Here's each part in short, with a link to the full page.</p>
 
-<div class="hub-grid">
+<div class="path-grid" style="margin-top:24px">
+{% for p in data.paths %}<a class="path-card" href="{{ url(p.url) }}"><div class="path-who">{{ p.who }}</div><h3>{{ p.title }}</h3><span class="path-go">{{ p.cta }} →</span></a>{% endfor %}
+</div>
+<h2 style="margin-top:40px">The parts everyone shares</h2>
+<div class="hub-grid" style="margin-top:16px">
 <div class="card"><div class="icon-circle">{{ m.icon("heart") }}</div><h3>Platonic touch</h3><p>Touch for comfort and connection, with no sexual intent from either person. Fully clothed, no kissing, and the chest, buttocks and genitals are always off-limits.</p><a class="more" href="{{ url('/how-it-works/platonic-touch/') }}">What is platonic touch? →</a></div>
 <div class="card"><div class="icon-circle">{{ m.icon("chat") }}</div><h3>Consent</h3><p>Ask before any new touch, wait for a clear yes, and either person can stop at any time. "I guess" means no.</p><a class="more" href="{{ url('/how-it-works/consent/') }}">Consent, explained →</a></div>
 <div class="card"><div class="icon-circle">{{ m.icon("clock") }}</div><h3>Your first session</h3><p>Talk first, agree boundaries, then cuddle with check-ins along the way. Check out in the app and leave a review.</p><a class="more" href="{{ url('/how-it-works/first-session/') }}">What to expect →</a></div>

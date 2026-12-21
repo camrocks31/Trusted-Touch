@@ -1,0 +1,22 @@
+# The three ways to take part. Homepage chooser, How it works hub and path pages read from here.
+- id: client
+  who: I want to book a session
+  title: Book a Cuddle Pro
+  text: Pay a trained professional for a platonic cuddle session. They lead, you relax.
+  cta: How booking works
+  url: /for-clients/
+  icon: heart
+- id: peer
+  who: I want to cuddle for free
+  title: Meet Cuddle Peers
+  text: Free, mutual meetups with other verified members. Nobody pays, nobody is serving the other.
+  cta: How Peer meetups work
+  url: /peers/
+  icon: chat
+- id: pro
+  who: I want to work as a cuddler
+  title: Become a Cuddle Pro
+  text: List yourself free and keep 100% of your rate. Clients are trained before they can book you.
+  cta: How listing works
+  url: /for-pros/
+  icon: id

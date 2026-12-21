@@ -3,25 +3,31 @@
 {% block title %}Platonic cuddling with trained, verified people{% endblock %}
 {% block main %}
 <section class="hero">
-<div class="wrap hero-grid">
+<div class="wrap">
+<div class="hero-grid">
 <div>
 <div class="eyebrow">Platonic cuddling</div>
 <h1>Safe, platonic touch with people you can trust.</h1>
-<p class="lead">Find a verified, consent-trained Cuddle Pro near you, or meet other Cuddle Peers for free. No account needed to look around.</p>
-<form class="search-row" action="{{ url('/find/') }}" method="get" role="search">
-<label class="skip" for="home-city">City</label>
-<input class="field" id="home-city" name="city" value="Langley, BC" autocomplete="address-level2">
-<button class="btn" type="submit">Search</button>
-</form>
-<div class="badges" style="margin-top:16px"><span class="badge">ID verified</span><span class="badge">Consent-trained</span><span class="badge">Always platonic</span></div>
+<p class="lead">Everyone here is ID-verified and has passed the same consent course. There are three ways to take part. Pick the one that fits you.</p>
 </div>
-<div class="hero-art">{{ m.sofa() }}</div>
+<div class="hero-art hide-mobile">{{ m.sofa() }}</div>
+</div>
+<h2 class="path-heading">Which one are you?</h2>
+<div class="path-grid">
+{% for p in data.paths %}<a class="path-card{% if loop.index == 1 %} path-main{% endif %}" href="{{ url(p.url) }}">
+<div class="icon-circle">{{ m.icon(p.icon) }}</div>
+<div class="path-who">{{ p.who }}</div>
+<h3>{{ p.title }}</h3>
+<p>{{ p.text }}</p>
+<span class="path-go">{{ p.cta }} →</span>
+</a>{% endfor %}
+</div>
 </div>
 </section>
 
 <section class="section section-alt">
 <div class="wrap">
-<div class="section-head"><div class="eyebrow">The rules</div><h2>Three rules, for everyone, every time</h2></div>
+<div class="section-head"><div class="eyebrow">For everyone</div><h2>Three rules, for everyone, every time</h2></div>
 <div class="grid-3">
 {% for r in data.rules.headline %}<div class="card"><div class="icon-circle">{{ m.icon(r.icon) }}</div><h3>{{ r.title }}</h3><p>{{ r.text }}</p></div>{% endfor %}
 </div>
@@ -31,23 +37,9 @@
 
 <section class="section">
 <div class="wrap">
-<div class="section-head"><div class="eyebrow">How it works</div><h2>From search to session in three steps</h2></div>
-<ol class="steps">
-<li><h3>Find someone</h3><p>Search your city. Every profile shows real session counts, how many clients come back, and reviews from completed sessions only.</p></li>
-<li><h3>Join and book</h3><p>Create an account, verify your ID and take the 5-minute consent course. Then request a time. Chat stays in the app.</p></li>
-<li><h3>Check in and out</h3><p>Tap Check in when you start. If you haven't checked out 30 minutes after the end, your trusted contact gets a text.</p></li>
-</ol>
-<p style="margin-top:20px"><a href="{{ url('/how-it-works/') }}">How it works in detail →</a></p>
-</div>
-</section>
-
-<section class="section section-alt">
-<div class="wrap">
-<div class="section-head"><div class="eyebrow">Two ways to cuddle</div><h2>Book a professional, or meet a Peer</h2></div>
-<div class="grid-2">
-<div class="card split-card"><h3>Cuddle Pro</h3><p>A trained professional who runs the session. You agree boundaries at the start, then relax. Paid directly to the Pro, at the rate on their profile.</p><a class="btn" href="{{ url('/find/') }}">Find a Cuddle Pro</a></div>
-<div class="card split-card tint"><h3>Cuddle Peer</h3><p>Free, mutual, platonic meetups with other verified members. First meets happen in public. No money, gifts or favours, ever.</p><a class="btn btn-ghost" href="{{ url('/peers/') }}">Browse Cuddle Peers</a></div>
-</div>
+<div class="section-head"><div class="eyebrow">For everyone</div><h2>Why people trust it</h2></div>
+{{ m.trust_cards() }}
+<p style="margin-top:20px"><a href="{{ url('/safety/') }}">Safety and trust in detail →</a></p>
 </div>
 </section>
 {% endblock %}

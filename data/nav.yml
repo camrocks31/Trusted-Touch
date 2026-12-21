@@ -1,13 +1,14 @@
 main:
-  - { title: Find a Pro, url: /find/ }
+  - { title: Book a Pro, url: /for-clients/ }
   - { title: Cuddle Peers, url: /peers/ }
+  - { title: Become a Pro, url: /for-pros/ }
   - { title: How it works, url: /how-it-works/ }
-  - { title: For Pros, url: /for-pros/ }
 
 footer:
   - title: Trusted Touch
     links:
       - { title: How it works, url: /how-it-works/ }
+      - { title: Book a Cuddle Pro, url: /for-clients/ }
       - { title: Safety, url: /safety/ }
       - { title: Code of conduct, url: /code-of-conduct/ }
       - { title: Pricing, url: /pricing/ }
