@@ -73,7 +73,7 @@
       var compose = closed ? "" : capped ? "<p class='muted small'>You've reached this week's limit for new requests. Try again in a few days.</p>" :
         incomingReq ? "<p class='muted small'>Accept the request to reply.</p>" :
         outgoingReq ? "<p class='muted small'>Request sent. You can send more once " + esc(o.username) + " accepts.</p>" :
-        "<form class='compose' data-compose><label class='skip' for='msg'>Message</label><textarea class='field' id='msg' rows='2' placeholder='Write a message' required></textarea><button class='btn' type='submit'>Send</button></form>";
+        "<form class='compose' data-compose><label class='skip' for='msg'>Message</label><textarea class='field' id='msg' rows='2' placeholder='Write a message' required></textarea><button class='btn' type='submit'>Send</button></form>" + (isNew ? "<p class='small muted' style='margin:6px 0 0'>By sending this, you agree to the <a href='" + base + "/code-of-conduct/'>code of conduct</a>.</p>" : "");
       root.innerHTML = head + capNote + body + status + actions + compose;
       var bub = root.querySelector(".bubbles"); if (bub) bub.scrollTop = bub.scrollHeight;
       root.querySelectorAll("[data-act]").forEach(function (b) {

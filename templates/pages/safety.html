@@ -22,7 +22,7 @@
 <div class="card"><h3>After: reviews and reports</h3><ul>
 <li>Reviews come only from checked-out sessions, so they can't be faked</li>
 <li>Reports go to the safety team, not the public</li>
-<li>Both accounts are reviewed. Outcomes range from a warning to a permanent ban.</li>
+<li>Both accounts are reviewed. <a href="{{ url('/code-of-conduct/') }}#bans">Some things are an instant permanent ban</a>, and banned people can't sign up again under another name.</li>
 </ul></div>
 <div class="card"><h3>Always: the rules</h3><ul>
 <li>Platonic, every time</li>
@@ -30,5 +30,6 @@
 <li>Ask first, stop means stop</li>
 </ul><p><a href="{{ url('/code-of-conduct/') }}">Read the code of conduct →</a></p></div>
 </div>
+{% include "partials/what-we-check.html" %}
 <div class="todo">To decide: background checks for Pros, and how report reviews are staffed and timed.</div>
 {% endblock %}

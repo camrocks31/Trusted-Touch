@@ -142,6 +142,26 @@ groups:
       - id: honesty-change
         text: "If your situation changes, the same rule applies from then on. Pause or delete your account any time, and we'll ask you again every {checkup_months} months."
 
+  - id: bans
+    title: Instant permanent ban, no warning
+    rules:
+      - id: ban-nude
+        text: Being nude or in underwear only, or asking someone else to be.
+      - id: ban-sexual
+        text: Kissing, groping, or touching anywhere sexual, or asking to.
+      - id: ban-kink
+        text: Using a session or meetup for a fetish or kink.
+      - id: ban-selling
+        text: Offering or asking for sexual services.
+      - id: ban-recording
+        text: Recording or photographing someone without their clear consent.
+      - id: ban-pressure
+        text: Pushing on after a no, in a session or in messages.
+      - id: ban-violence
+        text: Threats or violence.
+      - id: ban-evasion
+        text: Creating a new account after a ban. We match legal name and date of birth from the verified ID.
+
   - id: breaches
     title: When a rule is broken
     rules:
@@ -150,7 +170,7 @@ groups:
       - id: breach-report
         text: Report it in the app. Both accounts are reviewed.
       - id: breach-outcome
-        text: Outcomes range from a warning to suspension or a permanent ban.
+        text: Anything on the instant-ban list is a permanent ban. Other breaches range from a warning to suspension or a ban.
 
   - id: peers
     title: Extra rules for Cuddle Peers
