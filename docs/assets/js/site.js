@@ -119,7 +119,10 @@
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f("j-email").value.trim())) errs.push("Enter an email address.");
         if (f("j-pass").value.length < 8) errs.push("Password: at least 8 characters.");
         var dob = f("j-dob").value, age = dob ? (Date.now() - new Date(dob)) / 31557600000 : 0;
-        if (!dob) errs.push("Enter your date of birth."); else if (age < 19) errs.push("You must be 19 or older to join.");
+        if (!dob) errs.push("Enter your date of birth."); else if (age < TT_POLICY.min_age) errs.push("You must be " + TT_POLICY.min_age + " or older to join.");
+        var rel = form.querySelector("input[name=rel]:checked");
+        if (!rel) errs.push("Answer the question about relationships.");
+        else if (rel.value === "yes") errs.push("Please talk to your partner before joining.");
         var box = form.querySelector("[data-errors]");
         if (errs.length) { box.hidden = false; box.innerHTML = "<b>Please fix:</b><ul>" + errs.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; box.scrollIntoView({ block: "center" }); return; }
         set(LOCAL, JSON.stringify({ slug: "me", username: uname, role: r, avatar_url: base + "/assets/img/avatars/new-member.svg", city: "langley-bc", city_name: "Langley", bio: "", comfort: [], status: "active" }));
@@ -130,6 +133,10 @@
       var next = form.dataset.next === "onboarding" ? "/onboarding/?course=" + r : (r === "admin" ? "/admin/" : "/dashboard/");
       window.location.href = base + next;
     });
+  });
+
+  document.querySelectorAll("input[name=rel]").forEach(function (r) {
+    r.addEventListener("change", function () { var y = document.querySelector("[data-rel-yes]"); if (y) y.hidden = r.value !== "yes"; });
   });
 
   document.querySelectorAll("[data-needs-account]").forEach(function (a) {

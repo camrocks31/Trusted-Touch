@@ -107,10 +107,24 @@ groups:
         text: Pros never start a romantic or personal relationship with a client. A Pro who has feelings for a client refers them to another Pro.
       - id: feelings-client
         text: If a client discloses feelings, the Pro decides whether to keep going, pause, or refer them on. No penalty either way.
+      - id: feelings-cooloff
+        text: "A Pro and a client may contact each other personally only after the professional relationship has ended for good and {cooling_off_days} days have passed since their last paid session. The first personal message goes through the app, and a no is final."
       - id: feelings-mix
         text: A Pro and a client can't also be Cuddle Peers with each other. Paid and unpaid don't mix.
       - id: feelings-peer
         text: If Peer feelings aren't mutual, either person can step back. "Not interested" closes the conversation for good.
+
+  - id: honesty
+    title: Honest about relationships
+    confirm: true
+    summary: Nobody in a relationship with you would be hurt to learn you're here, or they know and are okay with it.
+    rules:
+      - id: honesty-partner
+        text: Trusted Touch is for connection that doesn't come at someone else's expense. If you have a partner who'd be hurt to learn you're cuddling here, sort that out before you book or meet.
+      - id: honesty-ask
+        text: Asking "Is there anyone who'd be hurt to know about this?" is always fair, before a first meet or session.
+      - id: honesty-change
+        text: If your situation changes, the same rule applies from then on.
 
   - id: breaches
     title: When a rule is broken

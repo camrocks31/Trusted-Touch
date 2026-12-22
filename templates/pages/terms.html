@@ -7,8 +7,8 @@
 <h2>Points the final terms must cover</h2>
 <ul>
 <li><b>Fees can be introduced.</b> Trusted Touch is free or low-cost at launch and may introduce or change fees later, with <b>[notice period to be decided]</b> notice to members.</li>
-<li><b>Founding members.</b> Members who join before a fee starts keep a locked-in founding price while their account stays active. An account that goes dormant (no sign-in for 12 months) loses founding status and pays the current price on return.</li>
-<li><b>Message requests.</b> Unanswered requests close after 7 days. "Not interested" closes a conversation permanently.</li>
+<li><b>Founding members.</b> Members who join before a fee starts keep a locked-in founding price while their account stays active. An account that goes dormant (no sign-in for {{ data.policy.dormant_months }} months) loses founding status and pays the current price on return.</li>
+<li><b>Message requests.</b> Unanswered requests close after {{ data.policy.request_expiry_days }} days. "Not interested" closes a conversation permanently.</li>
 <li><b>Code of conduct.</b> The <a href="{{ url('/code-of-conduct/') }}">code of conduct</a> is part of these terms.</li>
 </ul>
 </div>

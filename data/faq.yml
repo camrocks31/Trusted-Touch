@@ -28,7 +28,7 @@
     - q: Do Cuddle Peers pay anything?
       a: Not at launch. Later, starting a conversation with someone new will need a monthly Peer pass. Receiving requests and replying stay free. Founding members keep a locked-in price while their account stays active. No money, gifts or favours change hands between Peers.
     - q: What happens if someone never replies to my message?
-      a: Requests close after 7 days with no answer, and you're told. Ignored requests count against the other person's reply rate, which shows on their profile.
+      a: Requests close after {request_expiry_days} days with no answer, and you're told. Ignored requests count against the other person's reply rate, which shows on their profile.
     - q: How do I say no to a message request?
       a: Tap "Not interested". The other person is told, and they can't message you again.
 - section: For Pros

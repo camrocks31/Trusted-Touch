@@ -1,6 +1,6 @@
 # FICTIONAL sample conversations. Each has two members, a status, and messages in order.
 # status: request (first message not yet answered) | open | declined ("Not interested")
-# A request still unanswered 7 days after its first message shows as expired.
+# A request still unanswered request_expiry_days (data/policy.yml) after its first message shows as expired.
 # seen_at: when the recipient first opened the request.
 # In the prototype, anything you send is kept in your browser only.
 - id: c-alex-sam

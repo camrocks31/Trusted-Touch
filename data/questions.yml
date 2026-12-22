@@ -252,6 +252,26 @@
     - { text: "Tell them now, while you're close", correct: false, why: "Never mid-cuddle. It puts the other person on the spot." }
     - { text: "Hint at it and see how they react", correct: false, why: "Hints blur the platonic line. Say it plainly, outside a session." }
 
+- id: q-pro-08
+  module: pro
+  rule: feelings-cooloff
+  version: 1
+  prompt: You'd like to ask a client out. When can you contact them personally?
+  options:
+    - { text: "After you've ended the professional relationship and {cooling_off_days} days have passed since your last paid session", correct: true, why: "A clean break, so the ask isn't part of the service." }
+    - { text: "At the end of your next session, once the cuddling is over", correct: false, why: "That mixes a paid session with a personal ask." }
+    - { text: "Any time, as long as you keep booking them as usual", correct: false, why: "The professional relationship has to end first, for good." }
+
+- id: q-core-13
+  module: core
+  rule: honesty-partner
+  version: 1
+  prompt: Your partner would be hurt to learn you're cuddling with other people, and doesn't know. What does the code of conduct say?
+  options:
+    - { text: "Sort it out with your partner before you book or meet anyone", correct: true, why: "Connection here shouldn't come at someone else's expense." }
+    - { text: "It's fine because the touch is platonic", correct: false, why: "Platonic or not, hiding it can still hurt someone." }
+    - { text: "It's fine as long as the other person doesn't ask", correct: false, why: "The rule doesn't depend on being asked." }
+
 - id: q-pro-05
   module: pro
   rule: platonic-intent

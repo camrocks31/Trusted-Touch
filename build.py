@@ -5,7 +5,7 @@ Content lives once in data/*.yml. Templates in templates/ read it.
 Usage:  python3 build.py            (links prefixed with /Trusted-Touch for GitHub Pages)
         python3 build.py --local    (links from /, for previewing with a local server)
 """
-import json, shutil, sys
+import json, re, shutil, sys
 from datetime import date
 from pathlib import Path
 import yaml
@@ -27,6 +27,16 @@ NoDates.yaml_implicit_resolvers = {k: [r for r in v if r[0] != "tag:yaml.org,200
                                    for k, v in yaml.SafeLoader.yaml_implicit_resolvers.items()}
 
 data = {p.stem: yaml.load(p.read_text(), Loader=NoDates) for p in sorted((ROOT / "data").glob("*.yml"))}
+P = data["policy"]
+P["dormant_days"] = round(P["dormant_months"] * 365 / 12)
+def fill(o):
+    """Replace {policy_key} in every string with the value from data/policy.yml."""
+    if isinstance(o, str): return re.sub(r"\{(\w+)\}", lambda m: str(P[m.group(1)]) if m.group(1) in P else m.group(0), o)
+    if isinstance(o, list): return [fill(x) for x in o]
+    if isinstance(o, dict): return {k: fill(v) for k, v in o.items()}
+    return o
+for k in ("rules", "faq", "questions", "courses", "paths", "nav"):
+    if k in data: data[k] = fill(data[k])
 cities = {c["slug"]: c for c in data["cities"]}
 TODAY = date.today()
 
@@ -53,7 +63,7 @@ for m in data["members"]:
     m["city_obj"] = cities[m["city"]]
     acct = m["account"]
     m["days_inactive"] = (TODAY - date.fromisoformat(acct["last_active"])).days
-    m["dormant"] = m["days_inactive"] >= 365
+    m["dormant"] = m["days_inactive"] >= P["dormant_days"]
     if m["dormant"] and acct["status"] == "active":
         acct["status"] = "dormant"
     m["last_active_label"] = "Active " + ago(acct["last_active"])
@@ -130,7 +140,7 @@ for m in data["members"]:
                           "last_active_label", "bio", "city", "comfort", "rates", "where", "open_to", "photo", "dormant")}
      | {"city_name": m["city_obj"]["name"], "status": m["account"]["status"]}
      for m in data["members"]], ensure_ascii=False))
-for name in ("questions", "courses", "rules", "messages"):
+for name in ("questions", "courses", "rules", "messages", "policy"):
     (OUT / "assets" / "data" / f"{name}.json").write_text(json.dumps(data[name], ensure_ascii=False))
 (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
 (OUT / ".nojekyll").write_text("")

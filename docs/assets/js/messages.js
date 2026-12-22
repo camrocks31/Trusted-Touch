@@ -4,7 +4,7 @@
   var esc = function (s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
   var local = TT.readJSON(KEY, { added: {}, status: {}, created: [], seen: {} });
   local.seen = local.seen || {};
-  var EXPIRE_DAYS = 7, WEEKLY_CAP = 5; // cap is a placeholder until decided
+  var EXPIRE_DAYS = TT_POLICY.request_expiry_days, WEEKLY_CAP = TT_POLICY.weekly_request_cap; // from data/policy.yml
   var toDate = function (s) { return new Date(s.replace(" ", "T")); };
   var days = function (s) { return (Date.now() - toDate(s).getTime()) / 864e5; };
   var addDays = function (s, n) { var d = toDate(s); d.setDate(d.getDate() + n); return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }); };

@@ -5,7 +5,7 @@
 <div data-signed-out-note class="note">You're not signed in. <a href="{{ url('/signin/') }}">Sign in as a demo member</a> to see this page as a client, Peer, Pro or admin.</div>
 
 <div class="feedback wrong" data-dormant hidden style="margin-bottom:18px">
-<b>Your profile is hidden from search.</b> You haven't signed in for over 12 months, so it was marked dormant and we emailed you about it. Reactivate to show up in search again.
+<b>Your profile is hidden from search.</b> You haven't signed in for over {{ data.policy.dormant_months }} months, so it was marked dormant and we emailed you about it. Reactivate to show up in search again.
 <div style="margin-top:12px"><button class="btn btn-sm" type="button" data-reactivate>Reactivate my profile</button></div>
 </div>
 <div class="feedback right" data-reactivated hidden style="margin-bottom:18px">Welcome back. Your profile is showing in search again.</div>

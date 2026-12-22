@@ -17,7 +17,13 @@
 <div class="form-row"><label for="j-username">Username</label><input class="field" id="j-username" autocomplete="username" maxlength="20" aria-describedby="j-username-help"><p class="small muted" id="j-username-help" style="margin:6px 0 0">Shown on your profile instead of your name. Letters, numbers and underscores.</p></div>
 <div class="form-row"><label for="j-email">Email</label><input class="field" id="j-email" type="email" autocomplete="email"></div>
 <div class="form-row"><label for="j-pass">Password</label><input class="field" id="j-pass" type="password" autocomplete="new-password"></div>
-<div class="form-row"><label for="j-dob">Date of birth <span class="muted">(19+)</span></label><input class="field" id="j-dob" type="date"></div>
+<div class="form-row"><label for="j-dob">Date of birth <span class="muted">({{ data.policy.min_age }}+)</span></label><input class="field" id="j-dob" type="date"></div>
+<fieldset class="form-row" id="j-rel"><legend><b>Is there anyone in a relationship with you who'd be hurt to learn you're cuddling here?</b></legend>
+<p class="small muted" style="margin:4px 0 8px">Private. Never shown on your profile. We ask because consent includes the people who aren't in the room.</p>
+<label><input type="radio" name="rel" value="no"> <span>No. I'm single, or my partner knows and is okay with it.</span></label>
+<label><input type="radio" name="rel" value="yes"> <span>Yes</span></label>
+<p class="small" data-rel-yes hidden style="margin:8px 0 0">Thanks for being honest. Please talk to your partner first. Trusted Touch is for connection that doesn't come at someone else's expense, and you're welcome to join once that's settled.</p>
+</fieldset>
 <div class="panel" style="background:var(--surface-alt);margin-bottom:20px"><b>Next: verify your ID</b><p class="small muted" style="margin:6px 0 0">Scan a government ID and take a selfie. Only a Verified badge is shown on your profile. Your ID stays private. (Skipped in this prototype.)</p></div>
 <button class="btn btn-block" type="submit">Continue</button>
 <p class="small muted" style="text-align:center;margin-top:14px">Already a member? <a href="{{ url('/signin/') }}">Sign in</a></p>

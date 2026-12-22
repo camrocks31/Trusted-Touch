@@ -1,0 +1,8 @@
+# The single source for every policy number on the site.
+# Rules, FAQ, questions, pages and scripts read these. Change a number here, rebuild, and it changes everywhere.
+# In rules.yml, faq.yml, questions.yml and courses.yml, write {cooling_off_days} etc. and the build fills it in.
+cooling_off_days: 30        # after a Pro's last paid session with a client, before either may contact the other personally
+request_expiry_days: 7      # unanswered message requests close after this many days
+weekly_request_cap: 5       # new Peer requests a member can send per 7 days (placeholder until decided)
+dormant_months: 12          # no sign-in for this long = dormant, hidden from search
+min_age: 19                 # minimum age to join

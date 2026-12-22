@@ -14,7 +14,7 @@
 <div class="results narrow">
 {% for p in listed %}<div data-city="{{ p.city }}">{{ m.pro_card(p) }}</div>{% endfor %}
 </div>
-<p class="small muted" style="margin-top:24px">Pros who answer the most messages come first. Accounts with no sign-in for 12 months are hidden until their owner comes back.</p>
+<p class="small muted" style="margin-top:24px">Pros who answer the most messages come first. Accounts with no sign-in for {{ data.policy.dormant_months }} months are hidden until their owner comes back.</p>
 {% endblock %}
 {% block scripts %}<script>
 (function(){

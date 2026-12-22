@@ -17,7 +17,7 @@
 {% include "partials/header.html" %}
 <main id="main">{% block main %}<div class="wrap page">{% block content %}{% endblock %}</div>{% endblock %}</main>
 {% include "partials/footer.html" %}
-<script>window.TT_BASE = "{{ base }}";</script>
+<script>window.TT_BASE = "{{ base }}"; window.TT_POLICY = {{ data.policy|tojson }};</script>
 <script src="{{ url('/assets/js/site.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>
