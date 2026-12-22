@@ -18,7 +18,9 @@
     - q: Is check-in an emergency service?
       a: No. In an emergency, call 911.
     - q: Will anyone see my phone number?
-      a: No. Messages and calls stay in the app.
+      a: No. Messages and calls stay in the app. A message with a phone number, email, handle or link isn't sent.
+    - q: Can someone call me out of nowhere?
+      a: No. Nobody can call you until you tap Allow calls for that person, inside a conversation you've accepted. You can turn it off any time. Calls are never recorded. They ring only while ClearCuddle is open; otherwise you get a notification, and nothing rings your real phone.
 - section: Money
   items:
     - q: How much does a session cost?

@@ -3,8 +3,10 @@
   var base = TT.base, KEY = "tt_messages_local";
   var esc = function (s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
   var local = TT.readJSON(KEY, { added: {}, status: {}, created: [], seen: {} });
-  local.seen = local.seen || {};
-  var EXPIRE_DAYS = TT_POLICY.request_expiry_days, WEEKLY_CAP = TT_POLICY.weekly_request_cap; // from data/policy.yml
+  local.seen = local.seen || {}; local.calls = local.calls || {}; local.reports = local.reports || [];
+  var EXPIRE_DAYS = TT_POLICY.request_expiry_days, WEEKLY_CAP = TT_POLICY.weekly_request_cap, INTRO_MIN = TT_POLICY.intro_call_minutes; // from data/policy.yml
+  // Phone numbers, emails, @handles and links are never sent: calls and messages stay in the app.
+  var CONTACT = /(\+?\d[\d\s().-]{6,}\d)|([\w.+-]+@[\w-]+\.[\w.]+)|(^|\s)@\w{2,}|(https?:\/\/|www\.)\S+|\b[\w-]+\.(com|ca|net|org|io|me|app|ly)\b/i;
   var toDate = function (s) { return new Date(s.replace(" ", "T")); };
   var days = function (s) { return (Date.now() - toDate(s).getTime()) / 864e5; };
   var addDays = function (s, n) { var d = toDate(s); d.setDate(d.getDate() + n); return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
@@ -22,6 +24,11 @@
       c.messages = c.messages.concat(local.added[c.id] || []);
       if (local.status[c.id]) c.status = local.status[c.id];
       if (local.seen[c.id] && !c.seen_at) c.seen_at = local.seen[c.id];
+      c.calls_allowed_by = (c.calls_allowed_by || []).slice();
+      Object.keys(local.calls[c.id] || {}).forEach(function (who) {
+        var on = local.calls[c.id][who], i = c.calls_allowed_by.indexOf(who);
+        if (on && i < 0) c.calls_allowed_by.push(who); if (!on && i >= 0) c.calls_allowed_by.splice(i, 1);
+      });
       if (c.status === "request" && days(c.messages[0].at) >= EXPIRE_DAYS) c.status = "expired";
     });
     var mine = convos.filter(function (c) { return c.members.indexOf(me.slug) >= 0; });
@@ -34,7 +41,7 @@
       mine.sort(function (a, b) { return a.messages[a.messages.length - 1].at < b.messages[b.messages.length - 1].at ? 1 : -1; });
       root.innerHTML = "<div class='inbox'>" + mine.map(function (c) {
         var o = other(c), last = c.messages[c.messages.length - 1];
-        var tag = c.status === "request" ? (c.started_by === me.slug ? "<span class='badge badge-plain'>" + (c.seen_at ? "Seen" : "Request sent") + "</span>" : "<span class='badge'>New request</span>") : c.status === "declined" ? "<span class='badge badge-plain'>Not interested</span>" : c.status === "expired" ? "<span class='badge badge-plain'>No reply</span>" : "";
+        var tag = c.status === "request" ? (c.started_by === me.slug ? "<span class='badge badge-plain'>" + (c.seen_at ? "Seen" : "Request sent") + "</span>" : "<span class='badge'>New request</span>") : c.status === "declined" ? "<span class='badge badge-plain'>Not interested</span>" : c.status === "expired" ? "<span class='badge badge-plain'>No reply</span>" : c.status === "blocked" ? "<span class='badge badge-plain'>Blocked</span>" : "";
         return "<a class='inbox-row' href='" + base + "/messages/thread/?with=" + o.slug + "'><img src='" + o.avatar_url + "' alt=''><div class='inbox-body'><div class='inbox-top'><b>" + esc(o.username) + "</b>" + tag + "</div><div class='small muted inbox-last'>" + (last.from === me.slug ? "You: " : "") + esc(last.text) + "</div></div><span class='small muted'>" + esc(last.at.slice(5, 10)) + "</span></a>";
       }).join("") + "</div>";
     }
@@ -54,13 +61,15 @@
       }).join("") + "</div>";
       var incomingReq = c && c.status === "request" && c.started_by !== me.slug;
       var outgoingReq = c && c.status === "request" && c.started_by === me.slug;
-      var closed = c && (c.status === "declined" || c.status === "expired");
+      var closed = c && (c.status === "declined" || c.status === "expired" || c.status === "blocked");
+      var open = c && c.status === "open";
       var iStarted = c && c.started_by === me.slug;
       if (incomingReq && !c.seen_at) { c.seen_at = now(); local.seen[c.id] = c.seen_at; save(); }
       var status = "";
       if (outgoingReq) status = "<div class='note small'>" + (c.seen_at ? "<b>Seen " + esc(c.seen_at.slice(5)) + ".</b> " : "<b>Not seen yet.</b> ") + esc(o.username) + " has until " + addDays(c.messages[0].at, EXPIRE_DAYS) + " to accept or say not interested. After that the request closes and counts as a missed reply on their profile.</div>";
       if (incomingReq) status = "<div class='note small'><b>Please answer.</b> Accept, suggest another time, or tap Not interested. It's one tap, and kinder than silence. This request closes on " + addDays(c.messages[0].at, EXPIRE_DAYS) + ", and an unanswered request counts against your reply rate.</div>";
       if (c && c.status === "declined") status = "<div class='note small'>" + (iStarted ? "<b>" + esc(o.username) + " isn't interested.</b> No hard feelings. You can't message them again." : "<b>You said not interested.</b> " + esc(o.username) + " has been told and can't message you again.") + "</div>";
+      if (c && c.status === "blocked") status = "<div class='note small'><b>You blocked " + esc(o.username) + ".</b> They can't message or call you. Your report went to the safety team.</div>";
       if (c && c.status === "expired") status = "<div class='note small'>" + (iStarted ? "<b>No answer in " + EXPIRE_DAYS + " days, so this request closed.</b> You can't send " + esc(o.username) + " another request for <b>[period to be decided]</b>." : "<b>You didn't answer within " + EXPIRE_DAYS + " days, so this request closed.</b> It counts as a missed reply on your profile.") + "</div>";
       var capNote = "", capped = false;
       if (isNew && me.role === "peer" && o.role === "peer") {
@@ -74,7 +83,24 @@
         incomingReq ? "<p class='muted small'>Accept the request to reply.</p>" :
         outgoingReq ? "<p class='muted small'>Request sent. You can send more once " + esc(o.username) + " accepts.</p>" :
         "<form class='compose' data-compose><label class='skip' for='msg'>Message</label><textarea class='field' id='msg' rows='2' placeholder='Write a message' required></textarea><button class='btn' type='submit'>Send</button></form>" + (isNew ? "<p class='small muted' style='margin:6px 0 0'>By sending this, you agree to the <a href='" + base + "/code-of-conduct/'>code of conduct</a>.</p>" : "");
-      root.innerHTML = head + capNote + body + status + actions + compose;
+      var calls = "";
+      if (open) {
+        var theyAllow = c.calls_allowed_by.indexOf(o.slug) >= 0, iAllow = c.calls_allowed_by.indexOf(me.slug) >= 0;
+        calls = "<div class='calls'><div class='calls-row'>" +
+          (theyAllow ? "<div class='small'><b>" + esc(o.username) + " allows calls from you.</b> Not recorded. Your number stays private.</div><div class='calls-btns'><button class='btn btn-sm btn-ghost' data-call='voice'>Voice call</button><button class='btn btn-sm' data-call='video'>Video call</button></div>"
+            : "<div class='small'><b>" + esc(o.username) + " hasn't allowed calls from you yet.</b> Nobody can call anyone until they allow it.</div><div class='calls-btns'><button class='btn btn-sm btn-ghost' data-ask>Ask to allow calls</button></div>") +
+          "</div><label class='calls-allow small'><input type='checkbox' data-allow" + (iAllow ? " checked" : "") + "> Allow calls from " + esc(o.username) + " <span class='muted'>(only them, only in this chat; turn off any time)</span></label>" +
+          "<p class='small muted' style='margin:6px 0 0'>Calls ring only while ClearCuddle is open. Otherwise you get a notification. It never rings your real phone. A free video intro before a first session runs about " + INTRO_MIN + " minutes.</p></div>";
+      }
+      var report = c && !closed ? "<p class='small' style='margin:14px 0 0'><button class='linkish' data-report>Report or block " + esc(o.username) + "</button></p>" : "";
+      root.innerHTML = head + capNote + body + status + calls + actions + compose + report;
+      var allow = root.querySelector("[data-allow]");
+      if (allow) allow.onchange = function () { (local.calls[c.id] = local.calls[c.id] || {})[me.slug] = allow.checked; save(); location.reload(); };
+      var ask = root.querySelector("[data-ask]");
+      if (ask) ask.onclick = function () { (local.added[c.id] = local.added[c.id] || []).push({ from: me.slug, at: now(), text: "Could you allow calls from me? A quick video intro before we meet would help." }); save(); location.reload(); };
+      root.querySelectorAll("[data-call]").forEach(function (b) { b.onclick = function () { callDialog(o, b.dataset.call); }; });
+      var rep = root.querySelector("[data-report]");
+      if (rep) rep.onclick = function () { reportDialog(o, c); };
       var bub = root.querySelector(".bubbles"); if (bub) bub.scrollTop = bub.scrollHeight;
       root.querySelectorAll("[data-act]").forEach(function (b) {
         b.onclick = function () {
@@ -87,14 +113,45 @@
       var form = root.querySelector("[data-compose]");
       if (form && new URLSearchParams(location.search).get("intro")) {
         form.querySelector("textarea").value = "Hi! Before booking, could we do a free 15-minute video intro?";
-        form.insertAdjacentHTML("beforebegin", "<p class='note small'><b>Video intros</b> will run inside the app, without sharing phone numbers. In this prototype, ask by message.</p>");
+        form.insertAdjacentHTML("beforebegin", "<p class='note small'><b>Video intros</b> run inside the app, without sharing phone numbers. Once " + esc(o.username) + " accepts your request, they can allow calls from you.</p>");
       }
       if (form) form.addEventListener("submit", function (e) {
         e.preventDefault();
         var text = form.querySelector("textarea").value.trim(); if (!text) return;
+        var err = root.querySelector("[data-contact-err]"); if (err) err.remove();
+        if (CONTACT.test(text)) { form.insertAdjacentHTML("afterend", "<p class='note small note-danger' data-contact-err role='alert'><b>Not sent: it had a phone number, email, handle or link.</b> Calls and messages stay in the app, so neither of you has to share contact details.</p>"); return; }
         if (isNew) { local.created.push({ id: "c-local-" + slug, members: [me.slug, slug], started_by: me.slug, status: "request", messages: [{ from: me.slug, at: now(), text: text }] }); }
         else (local.added[c.id] = local.added[c.id] || []).push({ from: me.slug, at: now(), text: text });
         save(); location.reload();
+      });
+    }
+
+    function dlg(html) {
+      var d = document.createElement("dialog"); d.className = "sheet"; d.innerHTML = html;
+      document.body.appendChild(d); d.addEventListener("close", function () { d.remove(); }); d.showModal(); return d;
+    }
+    function callDialog(o, kind) {
+      var label = kind === "video" ? "Video call" : "Voice call";
+      var d = dlg("<div class='sheet-body' data-stage='ring'><div class='eyebrow'>" + label + " · not recorded</div><h2>Calling " + esc(o.username) + "…</h2><p class='small muted'>If " + esc(o.username) + " isn't in ClearCuddle right now, they get a notification instead. Nothing rings their real phone. Prototype only: no real call is made.</p><div class='sheet-btns'><button class='btn' data-go='live'>Pretend they answered</button><button class='btn btn-quiet' data-go='close'>Cancel</button></div></div>");
+      var body = d.querySelector(".sheet-body");
+      d.addEventListener("click", function (e) {
+        var go = e.target.closest("[data-go]"); if (!go) return; go = go.dataset.go;
+        if (go === "close") d.close();
+        if (go === "live") body.innerHTML = "<div class='eyebrow'>" + label + " with " + esc(o.username) + "</div><h2>Connected</h2><p class='small'><span class='badge'>Not recorded</span> Good things to cover: your comfort list, where you'll meet, and anything that's off limits.</p><div class='sheet-btns'><button class='btn btn-quiet btn-sm' aria-pressed='false' data-go='toggle'>Mute</button>" + (kind === "video" ? "<button class='btn btn-quiet btn-sm' aria-pressed='false' data-go='toggle'>Camera off</button>" : "") + "<button class='btn btn-danger' data-go='end'>End call</button><button class='btn btn-quiet btn-sm' data-go='endreport'>End and report</button></div>";
+        if (go === "toggle") { var on = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", on); e.target.classList.toggle("is-on", on); }
+        if (go === "end") body.innerHTML = "<h2>Call ended</h2><p class='small muted'>Not recorded. Saying no after a call is always okay.</p><div class='sheet-choices'>" + (o.role === "pro" ? "<a class='btn' href='" + base + "/pros/" + o.slug + "/'>Good, keep going</a>" : "<button class='btn' data-go='close'>Good, keep going</button>") + "<button class='btn btn-quiet' data-go='close'>Not sure yet</button><button class='btn btn-quiet' data-go='report'>Something felt off</button></div>";
+        if (go === "endreport" || go === "report") { d.close(); var cc = mine.find(function (x) { return x.members.indexOf(o.slug) >= 0; }); reportDialog(o, cc); }
+      });
+    }
+    function reportDialog(o, c) {
+      var reasons = ["Pushed past my limits or the rules", "Sexual or romantic messages", "Asked to talk or pay off the app", "Harassment or threats", "Fake profile or not who they say", "Something else"];
+      var d = dlg("<form class='sheet-body' method='dialog' data-report-form><h2>Report or block " + esc(o.username) + "</h2><fieldset class='reasons'><legend class='small'><b>What happened?</b></legend>" + reasons.map(function (r, i) { return "<label><input type='radio' name='why' value='" + i + "'" + (i ? "" : " checked") + "> " + r + "</label>"; }).join("") + "</fieldset><label class='small' for='rep-note'><b>Anything to add?</b> (optional)</label><textarea class='field' id='rep-note' rows='2'></textarea><label class='small calls-allow'><input type='checkbox' data-block checked> Also block " + esc(o.username) + ": no more messages or calls</label><p class='small muted'>This conversation is attached for the safety team. In danger right now? Call 911.</p><div class='sheet-btns'><button class='btn btn-danger' type='submit'>Send report</button><button class='btn btn-quiet' type='button' data-go='close'>Cancel</button></div></form>");
+      d.querySelector("[data-go='close']").onclick = function () { d.close(); };
+      d.querySelector("[data-report-form]").addEventListener("submit", function () {
+        var f = d.querySelector("[data-report-form]");
+        local.reports.push({ with: o.slug, conversation: c && c.id, reason: reasons[+f.querySelector("input[name=why]:checked").value], note: f.querySelector("textarea").value, at: now() });
+        if (c && f.querySelector("[data-block]").checked) local.status[c.id] = "blocked";
+        save(); setTimeout(function () { location.reload(); }, 0);
       });
     }
   });

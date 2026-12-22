@@ -4,5 +4,100 @@
 <div class="narrow">
 <h1>Privacy policy</h1>
 <div class="todo">[Privacy policy to be drafted with a lawyer before launch. This prototype has no real accounts and stores nothing except a pretend sign-in flag in your browser.]</div>
+
+<section class="dataflow" aria-labelledby="dataflow-title">
+<h2 id="dataflow-title">Where your data goes</h2>
+<p class="lead">Your account, messages and photos are stored on our server in Toronto. Your information passes through or reaches a few other services, and some of them are outside Canada. Here is each stop, what it gets and how long it keeps it.</p>
+
+<div class="df-key" aria-hidden="true">
+<span class="df-tag df-ca">Stored in Canada</span>
+<span class="df-tag df-out">Leaves Canada</span>
+<span class="df-tag df-pass">Passes through</span>
+</div>
+
+<ol class="df-path">
+<li class="df-stop">
+<div class="df-step">1</div>
+<div class="df-body">
+<h3>Your phone or computer</h3>
+<p>Everything you send is encrypted between your device and our network.</p>
+</div>
+</li>
+
+<li class="df-stop">
+<div class="df-step">2</div>
+<div class="df-body">
+<span class="df-tag df-pass">Passes through</span>
+<h3>Cloudflare</h3>
+<p>Every visit goes through Cloudflare first. It blocks attacks and password-guessing before they reach our server. You connect to Cloudflare's nearest location, which can be outside Canada.</p>
+<dl class="df-facts">
+<dt>Gets</dt><dd>Every page and message on its way to Toronto. Cloudflare can read them as they pass through.</dd>
+<dt>Keeps</dt><dd>Short-lived copies of public files like photos, styles and scripts, so pages load faster. Your pages and messages are not kept.</dd>
+</dl>
+</div>
+</li>
+
+<li class="df-stop df-home">
+<div class="df-step">3</div>
+<div class="df-body">
+<span class="df-tag df-ca">Stored in Canada</span>
+<h3>Our server in Toronto</h3>
+<p>This is where ClearCuddle keeps your information.</p>
+<dl class="df-facts">
+<dt>Stores</dt><dd>Your account, profile, photos, messages, bookings, course results and any reports</dd>
+<dt>Host</dt><dd>Kamatera's Toronto data centre</dd>
+</dl>
+</div>
+</li>
+</ol>
+
+<h3 class="df-sub">Other services, and what each one gets</h3>
+<ul class="df-services">
+<li class="df-svc">
+<span class="df-tag df-out">Leaves Canada</span>
+<h4>Email: Postmark</h4>
+<dl class="df-facts">
+<dt>Gets</dt><dd>Your email address and the emails we send you</dd>
+<dt>Where</dt><dd>United States</dd>
+<dt>Keeps</dt><dd>Email content for 45 days</dd>
+</dl>
+</li>
+<li class="df-svc">
+<span class="df-tag df-out">Leaves Canada</span>
+<h4>Payments: Stripe</h4>
+<dl class="df-facts">
+<dt>Gets</dt><dd>Your card details and payment history. We never see your full card number.</dd>
+<dt>Where</dt><dd>Stripe, LLC, a US company</dd>
+</dl>
+</li>
+<li class="df-svc">
+<span class="df-tag df-pass">Passes through</span>
+<h4>Video intro calls: Cloudflare</h4>
+<dl class="df-facts">
+<dt>Gets</dt><dd>Your video and audio during the call</dd>
+<dt>Keeps</dt><dd>Calls are not recorded. Cloudflare keeps a record that the call took place, and call quality data for 6 months.</dd>
+</dl>
+</li>
+<li class="df-svc">
+<span class="df-tag df-out">Leaves Canada</span>
+<h4>ID verification: Didit</h4>
+<dl class="df-facts">
+<dt>Gets</dt><dd>Your ID and a live selfie, once, at sign-up</dd>
+<dt>Where</dt><dd>European Union (Ireland)</dd>
+<dt>Keeps</dt><dd>Deleted as soon as the result comes back. We keep only the result.</dd>
+</dl>
+</li>
+<li class="df-svc">
+<span class="df-tag df-out">Leaves Canada</span>
+<h4>Text alerts to your trusted contact: Plivo</h4>
+<dl class="df-facts">
+<dt>Gets</dt><dd>Your trusted contact's phone number and the alert text</dd>
+<dt>Where</dt><dd>United States</dd>
+<dt>Keeps</dt><dd>The message text is blanked out in Plivo's logs, and so are the last three digits of the number</dd>
+</dl>
+</li>
+</ul>
+<div class="todo">Before launch: confirm each provider's location and retention against their current terms, and turn on Didit session deletion and Plivo message redaction.</div>
+</section>
 </div>
 {% endblock %}

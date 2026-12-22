@@ -2,6 +2,8 @@
 # status: request (first message not yet answered) | open | declined ("Not interested")
 # A request still unanswered request_expiry_days (data/policy.yml) after its first message shows as expired.
 # seen_at: when the recipient first opened the request.
+# calls_allowed_by: members who have tapped Allow calls for the other person in this conversation.
+#   Nobody can call a member until that member allows calls from them.
 # In the prototype, anything you send is kept in your browser only.
 - id: c-alex-sam
   members: [alex-p, sam-k]
@@ -23,6 +25,7 @@
   members: [chris-d, maren-l]
   started_by: chris-d
   status: open
+  calls_allowed_by: [maren-l]
   messages:
     - { from: chris-d, at: "2026-12-20 09:30", text: "Hi Maren, first time trying this. Could we chat a bit at the start?" }
     - { from: maren-l, at: "2026-12-20 11:02", text: "Of course. Every session starts with 10 minutes of talking, and you can stop any time. Saturday at 2 still good?" }
