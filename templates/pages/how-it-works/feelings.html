@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block title %}When feelings develop{% endblock %}
+{% block content %}
+<div class="narrow prose">
+<div class="eyebrow">How it works</div>
+<h1>When feelings develop</h1>
+<p class="lead">Regular, caring touch can lead to feelings. That's human, and it isn't a breach. What matters is what happens next.</p>
+
+<h2>The rules</h2>
+{{ m.rules_group("feelings") }}
+
+<h2>If you're a client with feelings for your Pro</h2>
+<ol>
+<li><b>Keep the session as it is.</b> Nothing changes mid-session.</li>
+<li><b>Tell them in a message, afterwards.</b> Plainly, once. No hints, gifts or tests.</li>
+<li><b>Let the Pro decide.</b> They can keep going with a check-in at the start of each session, take a pause, or refer you to another Pro. Their answer is final, and it carries no penalty for you.</li>
+<li><b>Don't move it off the app.</b> No personal numbers, social media or showing up unannounced.</li>
+</ol>
+
+<h2>If you're a Pro</h2>
+<ul>
+<li><b>A client tells you.</b> Thank them, and decide within a few days: continue, pause, or refer. If you continue, open each session by re-stating that it stays platonic.</li>
+<li><b>You have feelings for a client.</b> Refer them to another Pro. You don't start a personal relationship with someone you're paid to touch.</li>
+<li><b>Former clients.</b> Whether, and after how long, a Pro may have a personal relationship with a former client is <b>[policy to be decided]</b>.</li>
+<li><b>Talk to support.</b> You can ask us for help with any of this, in confidence.</li>
+</ul>
+
+<h2>If you're a Cuddle Peer</h2>
+<ul>
+<li><b>Say it once, in a message.</b> Not during a meetup.</li>
+<li><b>If it isn't mutual,</b> either person can step back. Tapping "Not interested" closes the conversation, and the other person can't message again.</li>
+<li><b>If it is mutual,</b> that's your business. Trusted Touch isn't a dating app, so your Peer meetups on the app end and the relationship continues outside it.</li>
+</ul>
+
+<div class="note">Feeling pressured, or someone won't take no for an answer? <a href="{{ url('/safety/') }}">Report it</a>. Pressure after a "no" is a breach of the code of conduct.</div>
+</div>
+{% endblock %}

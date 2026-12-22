@@ -242,6 +242,16 @@
     - { text: "Work through the grief with them as a counsellor would", correct: false, why: "Counselling is outside a Pro's role." }
     - { text: "End the session right away", correct: false, why: "Emotion isn't a breach. Stay with them unless they want to stop." }
 
+- id: q-core-12
+  module: core
+  rule: feelings-say
+  version: 1
+  prompt: Halfway through a session you realise you're developing feelings for the other person. What do you do?
+  options:
+    - { text: "Keep the session platonic, and raise it in a message afterwards", correct: true, why: "Feelings aren't a breach. Acting on them in a session is." }
+    - { text: "Tell them now, while you're close", correct: false, why: "Never mid-cuddle. It puts the other person on the spot." }
+    - { text: "Hint at it and see how they react", correct: false, why: "Hints blur the platonic line. Say it plainly, outside a session." }
+
 - id: q-pro-05
   module: pro
   rule: platonic-intent

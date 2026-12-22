@@ -96,6 +96,22 @@ groups:
       - id: in-app
         text: Keep messages and calls in the app. Personal phone numbers stay private.
 
+  - id: feelings
+    title: When feelings develop
+    rules:
+      - id: feelings-normal
+        text: Feelings can grow from close, caring contact. Having them isn't a breach. Acting on them in a session is.
+      - id: feelings-say
+        text: If you develop feelings, say so in a message, outside a session. Never mid-cuddle.
+      - id: feelings-pro
+        text: Pros never start a romantic or personal relationship with a client. A Pro who has feelings for a client refers them to another Pro.
+      - id: feelings-client
+        text: If a client discloses feelings, the Pro decides whether to keep going, pause, or refer them on. No penalty either way.
+      - id: feelings-mix
+        text: A Pro and a client can't also be Cuddle Peers with each other. Paid and unpaid don't mix.
+      - id: feelings-peer
+        text: If Peer feelings aren't mutual, either person can step back. "Not interested" closes the conversation for good.
+
   - id: breaches
     title: When a rule is broken
     rules:

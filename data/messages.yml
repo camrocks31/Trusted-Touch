@@ -1,5 +1,7 @@
 # FICTIONAL sample conversations. Each has two members, a status, and messages in order.
-# status: request (first message not yet answered) | open | declined
+# status: request (first message not yet answered) | open | declined ("Not interested")
+# A request still unanswered 7 days after its first message shows as expired.
+# seen_at: when the recipient first opened the request.
 # In the prototype, anything you send is kept in your browser only.
 - id: c-alex-sam
   members: [alex-p, sam-k]
@@ -32,3 +34,23 @@
   messages:
     - { from: lin-z, at: "2026-12-15 08:00", text: "Same time next week? 60 minutes again." }
     - { from: maren-l, at: "2026-12-15 09:10", text: "Booked you in for 6:00 pm on the 21st. See you then." }
+- id: c-alex-hana
+  members: [alex-p, hana-y]
+  started_by: alex-p
+  status: request
+  seen_at: "2026-12-10 21:04"
+  messages:
+    - { from: alex-p, at: "2026-12-10 18:30", text: "Hi Hana! Your profile mentions board games. Up for a coffee and a game of Catan sometime?" }
+- id: c-alex-ravi
+  members: [alex-p, ravi-s]
+  started_by: alex-p
+  status: declined
+  seen_at: "2026-12-16 12:40"
+  messages:
+    - { from: alex-p, at: "2026-12-16 12:05", text: "Hey Ravi, would you be up for a walk and a chat in Langley some weekend?" }
+- id: c-bea-alex
+  members: [alex-p, bea-r]
+  started_by: bea-r
+  status: request
+  messages:
+    - { from: bea-r, at: "2026-12-17 16:20", text: "Hi Alex, I'm new here. Would you be open to meeting for tea first?" }
