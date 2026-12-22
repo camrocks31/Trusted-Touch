@@ -138,7 +138,8 @@ for m in data["members"]:
 (OUT / "assets" / "data" / "members.json").write_text(json.dumps(
     [{k: m.get(k) for k in ("slug", "username", "name", "first", "role", "avatar_url", "reply_rate", "reply_label",
                           "last_active_label", "bio", "city", "comfort", "rates", "where", "open_to", "photo", "dormant")}
-     | {"city_name": m["city_obj"]["name"], "status": m["account"]["status"]}
+     | {"city_name": m["city_obj"]["name"], "status": m["account"]["status"],
+        "verified_on": str(m["account"]["joined"]) if m["account"].get("verified") else None}
      for m in data["members"]], ensure_ascii=False))
 for name in ("questions", "courses", "rules", "messages", "policy"):
     (OUT / "assets" / "data" / f"{name}.json").write_text(json.dumps(data[name], ensure_ascii=False))

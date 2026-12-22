@@ -129,7 +129,8 @@
         if (!/^[A-Za-z0-9_]{3,20}$/.test(uname)) errs.push("Username: 3–20 letters, numbers or underscores.");
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f("j-email").value.trim())) errs.push("Enter an email address.");
         if (f("j-pass").value.length < 8) errs.push("Password: at least 8 characters.");
-        var dob = f("j-dob").value, age = dob ? (Date.now() - new Date(dob)) / 31557600000 : 0;
+        var dob = f("j-dob").value, age = 0;
+        if (dob) { var b = dob.split("-").map(Number), t = new Date(); age = t.getFullYear() - b[0] - ((t.getMonth() + 1 < b[1] || (t.getMonth() + 1 === b[1] && t.getDate() < b[2])) ? 1 : 0); }
         if (!dob) errs.push("Enter your date of birth."); else if (age < TT_POLICY.min_age) errs.push("You must be " + TT_POLICY.min_age + " or older to join.");
         var rel = form.querySelector("input[name=rel]:checked");
         if (!rel) errs.push("Answer the question about relationships.");
@@ -137,6 +138,7 @@
         var box = form.querySelector("[data-errors]");
         if (errs.length) { box.hidden = false; box.innerHTML = "<b>Please fix:</b><ul>" + errs.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; box.scrollIntoView({ block: "center" }); return; }
         set(LOCAL, JSON.stringify({ slug: "me", username: uname, role: r, avatar_url: base + "/assets/img/avatars/new-member.svg", city: "langley-bc", city_name: "Langley", bio: "", comfort: [], status: "active", last_checkup: new Date().toISOString().slice(0, 10) }));
+        try { localStorage.removeItem("tt_media_local:me"); } catch (e) {}   // a new joiner starts with no photos
         TT.signIn(r, "me");
       } else {
         TT.signIn(r, picked ? picked.dataset.member : null);

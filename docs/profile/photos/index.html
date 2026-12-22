@@ -42,32 +42,37 @@
 <a class="small" href="/Trusted-Touch/profile/edit/">← Edit profile</a>
 <h1 style="font-size:30px;margin-top:12px">Photos and intro</h1>
 <div data-need-signin class="note" hidden>Sign in to manage your photos. <a href="/Trusted-Touch/signin/">Sign in</a></div>
+<div data-readonly class="note" hidden>You're impersonating this member, so this page is read-only.</div>
 <div data-body hidden>
 <p class="small muted">A person approves each new photo, video and voice intro before members see it. <a href="/Trusted-Touch/photo-rules/">Photo rules</a>. Prototype: files stay in this browser and are never uploaded.</p>
+<p class="sr-only" aria-live="polite" data-live></p>
 
 <h2 class="sub">Main photo</h2>
-<div class="media-row"><img data-main src="" alt="Your main photo" width="88" height="88" class="round"><div><span class="pill pill-ok" data-main-badge>Photo verified</span><p class="small muted" data-main-note style="margin:6px 0 0"></p>
-<label class="btn btn-sm btn-ghost" for="p-main" style="margin-top:8px">Choose a new main photo</label><input id="p-main" type="file" accept="image/*" class="sr-only"></div></div>
+<div class="media-row"><img data-main src="" alt="Your main photo" width="88" height="88" class="round"><div><span data-main-badge></span><p class="small muted" data-main-note style="margin:6px 0 0"></p>
+<button class="btn btn-sm btn-ghost" type="button" data-act data-pick="p-main" style="margin-top:8px">Choose a new main photo</button><input id="p-main" type="file" accept="image/*" hidden>
+<a class="btn btn-sm" data-go-verify href="/Trusted-Touch/verify/" hidden style="margin-top:8px">Finish your ID check</a>
+<button class="btn btn-sm btn-quiet" type="button" data-act data-withdraw hidden style="margin-top:8px">Withdraw the new photo</button></div></div>
 <div class="panel" data-selfie hidden style="border:1px solid var(--line)">
 <div class="media-swap"><figure><img data-cur src="" alt="Current main photo" width="80" height="80" class="round"><figcaption><span class="pill pill-ok">Verified</span></figcaption></figure><span aria-hidden="true">→</span><figure><img data-new src="" alt="New main photo" width="80" height="80" class="round"><figcaption><span class="pill pill-wait">Not matched yet</span></figcaption></figure></div>
 <b>One quick selfie to match it</b>
-<p class="small">Only a new main photo needs this. Your current photo stays up and stays verified until the new one passes. About 10 seconds, no ID needed, and the selfie is deleted right after the match.</p>
-<button class="btn btn-sm" type="button" data-selfie-yes>Pretend the selfie matched</button>
-<button class="btn btn-sm btn-ghost" type="button" data-selfie-no>Pretend it didn't match</button>
+<p class="small">Only a new main photo needs this. The selfie is matched to your new photo and to your current verified photo. Your current photo stays up and stays verified until the new one passes. About 10 seconds, no ID needed, and the selfie is deleted right after.</p>
+<button class="btn btn-sm" type="button" data-act data-selfie-yes>Pretend the selfie matched</button>
+<button class="btn btn-sm btn-ghost" type="button" data-act data-selfie-no>Pretend it didn't match</button>
 <button class="btn btn-sm btn-quiet" type="button" data-selfie-cancel>Keep my current main photo</button>
 </div>
 
 <h2 class="sub">More photos <span class="muted small" data-count></span></h2>
 <div class="photo-grid" data-grid></div>
-<label class="btn btn-sm btn-ghost" for="p-extra" data-add-label>Add a photo</label><input id="p-extra" type="file" accept="image/*" class="sr-only">
+<button class="btn btn-sm btn-ghost" type="button" data-act data-pick="p-extra" data-add>Add a photo</button><input id="p-extra" type="file" accept="image/*" hidden>
+<p class="small muted" data-full hidden>You've reached 6 photos. Remove one to add another.</p>
 
 <h2 class="sub">Intro</h2>
-<div class="media-row"><span class="media-icon" aria-hidden="true">▶</span><div><b>Intro video</b><p class="small muted" style="margin:2px 0 6px">30 or 60 seconds, optional</p><span data-video-state></span>
-<div class="chip-row" data-video-btns style="margin-top:8px"><button class="btn btn-sm btn-ghost" type="button" data-rec="video" data-len="30">Record 30 seconds</button><button class="btn btn-sm btn-ghost" type="button" data-rec="video" data-len="60">Record 60 seconds</button></div></div></div>
-<div class="media-row"><span class="media-icon" aria-hidden="true">♪</span><div><b>Voice intro</b><p class="small muted" style="margin:2px 0 6px">Up to 60 seconds, optional</p><span data-voice-state></span>
-<div class="chip-row" style="margin-top:8px"><button class="btn btn-sm btn-ghost" type="button" data-rec="voice" data-len="45">Pretend to record</button></div></div></div>
+<div class="media-row"><span class="media-icon" aria-hidden="true">▶</span><div><b>Intro video</b><p class="small muted" style="margin:2px 0 6px">30 or 60 seconds, optional</p><span data-state="video"></span>
+<div class="chip-row" style="margin-top:8px"><button class="btn btn-sm btn-ghost" type="button" data-act data-rec="video" data-len="30">Record 30 seconds</button><button class="btn btn-sm btn-ghost" type="button" data-act data-rec="video" data-len="60">Record 60 seconds</button></div></div></div>
+<div class="media-row"><span class="media-icon" aria-hidden="true">♪</span><div><b>Voice intro</b><p class="small muted" style="margin:2px 0 6px">Up to 60 seconds, optional</p><span data-state="voice"></span>
+<div class="chip-row" style="margin-top:8px"><button class="btn btn-sm btn-ghost" type="button" data-act data-rec="voice" data-len="45">Pretend to record</button></div></div></div>
 <p class="small muted">Ideas for your intro: what a good session feels like to you, and how you like to check in. No contact details, prices or health claims.</p>
-<button class="btn btn-sm btn-quiet" type="button" data-reset>Reset this prototype page</button>
+<button class="btn btn-sm btn-quiet" type="button" data-act data-reset>Reset this prototype page</button>
 </div>
 </div>
 </main>
@@ -83,36 +88,63 @@
 <script>
 (function(){
   if(!TT.role()){document.querySelector('[data-need-signin]').hidden=false;return;}
-  var KEY='tt_media_local',MAX=TT_POLICY.max_photos,M=TT.readJSON(KEY,{});M.extra=M.extra||[];
-  var $=function(s){return document.querySelector(s);},pending=null;
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(M));}catch(e){alertBox('This browser is out of space for prototype photos. Reset the page.');}}
-  function alertBox(t){var n=$('[data-main-note]');n.textContent=t;}
-  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function pill(st){return st==='approved'?'<span class="pill pill-ok">Approved</span>':st==='rejected'?'<span class="pill pill-no">Not approved</span>':'<span class="pill pill-wait">In review</span>';}
-  function read(file,cb){if(!file||!/^image\//.test(file.type))return;var r=new FileReader(),img=new Image();r.onload=function(){img.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,480/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8));};img.src=r.result;};r.readAsDataURL(file);}
+  var $=function(s){return document.querySelector(s);};
+  var slug=TT.impersonating()||localStorage.getItem('tt_demo_member')||'me',KEY='tt_media_local:'+slug;
+  var MAX=TT_POLICY.max_photos,REVIEW_MS=2500,ro=!!TT.impersonating();
+  var M=TT.readJSON(KEY,{});M.extra=M.extra||[];
+  var today=function(){return new Date().toISOString().slice(0,10);};
+  function safeSrc(s){return typeof s==='string'&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s)||s.indexOf(TT.base+'/assets/')===0)?s:'';}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(M));return true;}catch(e){say('This browser is out of space for prototype photos. Remove some or reset the page.');return false;}}
+  function say(t){$('[data-live]').textContent=t;}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function pill(st){return st==='approved'?el('span','pill pill-ok','Approved'):st==='rejected'?el('span','pill pill-no','Not approved'):el('span','pill pill-wait','In review');}
+  // Pretend review: an item is decided REVIEW_MS after it was added, even across reloads.
+  function settle(){var now=Date.now(),changed=false;
+    M.extra.forEach(function(p){if(p.status==='review'&&now-p.at>=REVIEW_MS){p.status=p.reject?'rejected':'approved';changed=true;say(p.status==='approved'?'A photo was approved.':'A photo was not approved.');}});
+    ['video','voice'].forEach(function(k){var x=M[k];if(x&&x.status==='review'&&now-x.at>=REVIEW_MS){x.status='approved';changed=true;say('Your '+(k==='video'?'intro video':'voice intro')+' was approved.');}});
+    var pm=M.pendingMain;if(pm&&pm.matched&&now-pm.at>=REVIEW_MS){var old=M.main;M.main={src:pm.src,status:'approved',verified:today()};M.pendingMain=null;
+      if(old&&old.src&&live()<MAX)M.extra.unshift({src:old.src,status:'approved',at:0});   // old main stays as an extra photo while there's room
+      changed=true;say('Your new main photo is live and verified.');}
+    if(changed)save();return changed;}
+  function read(file,cb){if(!file||!/^image\//.test(file.type)){say('That file isn\u2019t a photo.');return;}var r=new FileReader(),img=new Image();r.onload=function(){img.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,480/Math.max(img.width,img.height));c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8));};img.src=r.result;};r.readAsDataURL(file);}
+  function live(){return M.extra.filter(function(p){return p.status!=='rejected';}).length+1;}
+  function paint(){
+    settle();
+    var main=M.main||{};$('[data-main]').src=safeSrc(main.src);$('[data-cur]').src=safeSrc(main.src);
+    var badge=$('[data-main-badge]');badge.textContent='';
+    if(main.verified){badge.appendChild(el('span','pill pill-ok','Photo verified'));}else{badge.appendChild(el('span','pill pill-wait','Not verified yet'));}
+    var note=main.verified?'Matched to your live selfie on '+main.verified+'. It stays verified.':'Your main photo is verified when you finish the ID check.';
+    if(M.pendingMain)note=M.pendingMain.matched?'Your new photo matched. A person is reviewing it; this photo shows until then.':'Your new photo didn\u2019t match your selfie, so a person will look at it. Nothing changes on your profile meanwhile.';
+    $('[data-main-note]').textContent=note;
+    // A new main photo is matched to the CURRENT verified photo, so it needs one first.
+    $('[data-pick="p-main"]').hidden=!main.verified||!!M.pendingMain;
+    $('[data-go-verify]').hidden=!!main.verified;
+    $('[data-withdraw]').hidden=!(M.pendingMain&&!M.pendingMain.matched);
+    var g=$('[data-grid]');g.textContent='';
+    if(!M.extra.length)g.appendChild(el('p','small muted','No extra photos yet.'));
+    M.extra.forEach(function(p,i){var f=el('figure'),im=el('img');im.src=safeSrc(p.src);im.alt='Extra photo '+(i+1);im.width=96;im.height=96;f.appendChild(im);f.appendChild(pill(p.status));
+      if(p.status==='rejected')f.appendChild(el('figcaption','small','Shows swimwear. Profile photos need you fully clothed. (Prototype: every third photo is turned down to show this.)'));
+      if(!ro){var b=el('button','linkish small','Remove');b.type='button';b.onclick=function(){M.extra.splice(i,1);save();paint();say('Photo removed.');};f.appendChild(b);}
+      g.appendChild(f);});
+    var used=live();$('[data-count]').textContent='('+used+' of '+MAX+')';$('[data-add]').hidden=used>=MAX;$('[data-full]').hidden=used<MAX;
+    ['video','voice'].forEach(function(k){var s=document.querySelector('[data-state="'+k+'"]'),x=M[k];s.textContent='';if(x){s.appendChild(pill(x.status));s.appendChild(el('span','small muted',' '+(+x.len||0)+' seconds'));}else s.appendChild(el('span','small muted','Not added'));});
+    if(ro)document.querySelectorAll('[data-act]').forEach(function(b){b.disabled=true;});
+  }
   TT.loadMembers().then(function(list){
     var me=TT.me(list)||{};
-    if(!M.main)M.main={src:me.avatar_url,status:'approved',verified:me.verified_on||(me.account&&me.account.joined)||'at sign-up'};
-    $('[data-body]').hidden=false;paint();
+    if(!M.main)M.main={src:me.avatar_url,status:'approved',verified:me.verified_on||null};
+    if(ro)$('[data-readonly]').hidden=false;
+    $('[data-body]').hidden=false;paint();setInterval(function(){if(settle())paint();},500);
   });
-  function paint(){
-    $('[data-main]').src=M.main.src;$('[data-cur]').src=M.main.src;
-    $('[data-main-note]').textContent=M.mainPendingNote||('Matched to your ID check selfie on '+M.main.verified+'. It stays verified.');
-    var g=$('[data-grid]');g.innerHTML=M.extra.map(function(p,i){return '<figure><img src="'+p.src+'" alt="Extra photo '+(i+1)+'" width="96" height="96">'+pill(p.status)+(p.reason?'<figcaption class="small">'+esc(p.reason)+'</figcaption>':'')+'<button class="linkish small" type="button" data-del="'+i+'">Remove</button></figure>';}).join('')||'<p class="small muted">No extra photos yet.</p>';
-    var used=1+M.extra.length;$('[data-count]').textContent='('+used+' of '+MAX+')';$('[data-add-label]').hidden=used>=MAX;
-    g.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){M.extra.splice(+b.dataset.del,1);save();paint();};});
-    $('[data-video-state]').innerHTML=M.video?pill(M.video.status)+' <span class="small muted">'+M.video.len+' seconds</span>':'<span class="small muted">Not added</span>';
-    $('[data-voice-state]').innerHTML=M.voice?pill(M.voice.status)+' <span class="small muted">'+M.voice.len+' seconds</span>':'<span class="small muted">Not added</span>';
-  }
-  $('#p-main').addEventListener('change',function(e){read(e.target.files[0],function(src){pending=src;$('[data-new]').src=src;$('[data-selfie]').hidden=false;});e.target.value='';});
-  $('[data-selfie-yes]').onclick=function(){M.main={src:pending,status:'review',verified:new Date().toISOString().slice(0,10)};M.mainPendingNote='Matched to your new selfie. A person is reviewing it; your old photo shows until then.';$('[data-selfie]').hidden=true;
-    setTimeout(function(){M.main.status='approved';M.mainPendingNote=null;save();paint();},2500);save();paint();};
-  $('[data-selfie-no]').onclick=function(){M.mainPendingNote='The new photo didn\u2019t match your selfie, so a person will look at it. Nothing changes on your profile meanwhile.';$('[data-selfie]').hidden=true;save();paint();};
-  $('[data-selfie-cancel]').onclick=function(){pending=null;$('[data-selfie]').hidden=true;};
-  $('#p-extra').addEventListener('change',function(e){read(e.target.files[0],function(src){if(1+M.extra.length>=MAX)return;var item={src:src,status:'review'};M.extra.push(item);var bad=M.extra.length%3===0;save();paint();
-    setTimeout(function(){item.status=bad?'rejected':'approved';if(bad)item.reason='Shows swimwear. Profile photos need you fully clothed. (Prototype: every third photo is turned down to show this.)';save();paint();},2500);});e.target.value='';});
-  document.querySelectorAll('[data-rec]').forEach(function(b){b.onclick=function(){var k=b.dataset.rec;M[k]={status:'review',len:+b.dataset.len};save();paint();setTimeout(function(){M[k].status='approved';save();paint();},2500);};});
-  $('[data-reset]').onclick=function(){try{localStorage.removeItem(KEY);}catch(e){}location.reload();};
+  document.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(){if(!ro)document.getElementById(b.dataset.pick).click();};});
+  $('#p-main').addEventListener('change',function(e){if(ro||!(M.main&&M.main.verified))return;read(e.target.files[0],function(src){$('[data-new]').src=src;$('[data-selfie]').hidden=false;$('[data-selfie]').dataset.src=src;$('[data-selfie-yes]').focus();});e.target.value='';});
+  $('[data-selfie-yes]').onclick=function(){if(ro)return;M.pendingMain={src:$('[data-selfie]').dataset.src,matched:true,at:Date.now()};$('[data-selfie]').hidden=true;save();paint();say('Matched. Your new main photo is in review.');};
+  $('[data-selfie-no]').onclick=function(){if(ro)return;M.pendingMain={src:$('[data-selfie]').dataset.src,matched:false,at:Date.now()};$('[data-selfie]').hidden=true;save();paint();};
+  $('[data-selfie-cancel]').onclick=function(){$('[data-selfie]').hidden=true;};
+  $('[data-withdraw]').onclick=function(){if(ro)return;M.pendingMain=null;save();paint();say('New photo withdrawn. Your current photo stays.');};
+  $('#p-extra').addEventListener('change',function(e){if(ro)return;read(e.target.files[0],function(src){if(live()>=MAX)return;M.extra.push({src:src,status:'review',at:Date.now(),reject:(M.extra.length+1)%3===0});if(!save())M.extra.pop();paint();say('Photo added. It\u2019s in review.');});e.target.value='';});
+  document.querySelectorAll('[data-rec]').forEach(function(b){b.onclick=function(){if(ro)return;M[b.dataset.rec]={status:'review',len:+b.dataset.len,at:Date.now()};save();paint();say('Recorded. It\u2019s in review.');};});
+  $('[data-reset]').onclick=function(){if(ro)return;try{localStorage.removeItem(KEY);}catch(e){}location.reload();};
 })();
 </script></body>
 </html>
