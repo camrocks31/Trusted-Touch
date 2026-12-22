@@ -1,6 +1,6 @@
 <header class="site-header">
 <div class="wrap header-row">
-<a class="brand" href="{{ url('/') }}"><img src="{{ url('/assets/img/mark.png') }}" alt="" width="34" height="34"><span>Trusted Touch</span></a>
+<a class="brand" href="{{ url('/') }}"><img src="{{ url('/assets/img/mark.png') }}" alt="" width="34" height="34"><span>ClearCuddle</span></a>
 <nav class="main-nav" aria-label="Main">
 {% for item in data.nav.main %}<a href="{{ url(item.url) }}"{% if path.startswith(item.url) %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
 </nav>

@@ -136,7 +136,7 @@ groups:
     summary: Nobody in a relationship with you would be hurt to learn you're here, or they know and are okay with it.
     rules:
       - id: honesty-partner
-        text: Trusted Touch is for connection that doesn't come at someone else's expense. If you have a partner who'd be hurt to learn you're cuddling here, sort that out before you book or meet.
+        text: ClearCuddle is for connection that doesn't come at someone else's expense. If you have a partner who'd be hurt to learn you're cuddling here, sort that out before you book or meet.
       - id: honesty-ask
         text: Asking "Is there anyone who'd be hurt to know about this?" is always fair, before a first meet or session.
       - id: honesty-change

@@ -4,6 +4,6 @@
 {% for col in data.nav.footer %}<div><h2>{{ col.title }}</h2><ul>{% for l in col.links %}<li><a href="{{ url(l.url) }}">{{ l.title }}</a></li>{% endfor %}</ul></div>{% endfor %}
 <div><h2>Cities</h2><ul>{% for c in data.cities %}<li><a href="{{ url('/professional-cuddlers/' ~ c.slug ~ '/') }}">{{ c.name }}, {{ c.province }}</a></li>{% endfor %}</ul></div>
 </div>
-<p class="footer-note">Trusted Touch is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
+<p class="footer-note">ClearCuddle is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
 </div>
 </footer>

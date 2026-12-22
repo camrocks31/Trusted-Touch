@@ -1,4 +1,4 @@
-# Trusted Touch — clickable prototype
+# ClearCuddle — clickable prototype
 
 Static site for GitHub Pages, built from central data files. Sample data only; the sign-in is fake (stored in the browser).
 

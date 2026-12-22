@@ -5,7 +5,7 @@ main:
   - { title: How it works, url: /how-it-works/ }
 
 footer:
-  - title: Trusted Touch
+  - title: ClearCuddle
     links:
       - { title: How it works, url: /how-it-works/ }
       - { title: Book a Cuddle Pro, url: /for-clients/ }

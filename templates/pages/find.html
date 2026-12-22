@@ -22,7 +22,7 @@
 </details>
 <div>
 <p class="count" data-count style="margin-top:0"><b>{{ listed|length }} Cuddle Pros</b> near you</p>
-<div class="note" data-none hidden><b>No Cuddle Pros in <span data-none-city></span> yet.</b> Trusted Touch is live in {% for c in data.cities if c.pros %}{{ c.name }}{{ ", " if not loop.last }}{% endfor %}. <a href="{{ url('/for-pros/') }}">Know someone who'd be great?</a></div>
+<div class="note" data-none hidden><b>No Cuddle Pros in <span data-none-city></span> yet.</b> ClearCuddle is live in {% for c in data.cities if c.pros %}{{ c.name }}{{ ", " if not loop.last }}{% endfor %}. <a href="{{ url('/for-pros/') }}">Know someone who'd be great?</a></div>
 <div class="note" data-nomatch hidden><b>No Pros match these filters.</b> Try fewer filters.</div>
 <div class="find-results results">
 {% for p in listed %}<div data-city="{{ p.city }}" data-price="{{ p.rates.m60 }}" data-km="{{ p.km }}" data-order="{{ loop.index }}" data-who="{{ p.pronouns.split('/')[0] }}" data-where="{{ p.where | join('|') }}" data-comfort="{% for x in p.comfort if x.ok %}{{ x.name }}|{% endfor %}">{{ m.pro_card(p) }}</div>{% endfor %}

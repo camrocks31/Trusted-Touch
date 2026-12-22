@@ -129,7 +129,7 @@
   prompt: How do you pay a Cuddle Pro?
   options:
     - { text: "Directly, in the way their profile says", correct: true, why: "Pros keep 100% and are paid directly." }
-    - { text: "Through Trusted Touch, which passes it on", correct: false, why: "The platform charges a booking fee only. Session payment goes to the Pro." }
+    - { text: "Through ClearCuddle, which passes it on", correct: false, why: "The platform charges a booking fee only. Session payment goes to the Pro." }
     - { text: "With a tip for extra time or touch", correct: false, why: "No tips or gifts in exchange for extra touch or time." }
 
 - id: q-client-03
@@ -210,7 +210,7 @@
   options:
     - { text: "Calm, quiet sessions with lots of talking first", correct: true, why: "Describes the experience without health claims." }
     - { text: "Cuddling that treats anxiety and depression", correct: false, why: "No health or treatment claims." }
-    - { text: "Certified cuddle therapist", correct: false, why: "Trusted Touch sessions aren't therapy, so don't present them as therapy." }
+    - { text: "Certified cuddle therapist", correct: false, why: "ClearCuddle sessions aren't therapy, so don't present them as therapy." }
 
 - id: q-pro-02
   module: pro

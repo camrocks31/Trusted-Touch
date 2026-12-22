@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Trusted Touch prototype into docs/ for GitHub Pages.
+"""Build the ClearCuddle prototype into docs/ for GitHub Pages.
 
 Content lives once in data/*.yml. Templates in templates/ read it.
 Usage:  python3 build.py            (links prefixed with /Trusted-Touch for GitHub Pages)

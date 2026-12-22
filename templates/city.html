@@ -5,7 +5,7 @@
 {% block content %}
 <div class="eyebrow">{{ city.name }}, {{ city.province }}</div>
 <h1>Professional cuddlers in {{ city.name }}</h1>
-<p class="lead">Every Cuddle Pro in {{ city.name }} is ID-verified and has passed the Trusted Touch consent course. Sessions are always platonic.</p>
+<p class="lead">Every Cuddle Pro in {{ city.name }} is ID-verified and has passed the ClearCuddle consent course. Sessions are always platonic.</p>
 {% if pros %}
 <p class="count"><b>{{ pros|length }} Cuddle Pro{{ "s" if pros|length > 1 }}</b> listed in {{ city.name }}</p>
 <div class="results narrow">{% for p in pros %}{{ m.pro_card(p) }}{% endfor %}</div>

@@ -1,4 +1,4 @@
-// Trusted Touch prototype: pretend sign-in, admin impersonation and small interactions.
+// ClearCuddle prototype: pretend sign-in, admin impersonation and small interactions.
 (function () {
   var ROLE = "tt_demo_role", ME = "tt_demo_member", IMP = "tt_impersonating";
   var LOCAL = "tt_local_profile", OVR = "tt_profile_overrides", REACT = "tt_reactivated";

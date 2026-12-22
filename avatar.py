@@ -1,4 +1,4 @@
-"""Draws illustrated profile portraits as SVG, in the Trusted Touch illustration style.
+"""Draws illustrated profile portraits as SVG, in the ClearCuddle illustration style.
 No real people: every portrait is generated from the avatar settings in data/members.yml."""
 
 SKIN = {1: "#F6D7C3", 2: "#EBC0A0", 3: "#D9A37E", 4: "#B97F56", 5: "#8D5A3B", 6: "#5E3B27"}

@@ -20,7 +20,7 @@
 <div class="respond">{% if p.slow %}<span class="badge slow-flag">Rarely replies</span>{% endif %}{% if p.is_new %}<span>New: no messages yet</span>{% else %}<span><b>{{ p.reply_rate }}%</b> of messages answered</span><span>{{ p.reply_label }}</span>{% endif %}<span>{{ p.last_active_label }}</span></div>
 <div class="badges"><span class="badge">ID verified</span><span class="badge">Consent-trained</span><span class="badge">Photo verified</span></div>
 {% if p.reviews > 0 %}<div class="stats"><div class="stat"><b>{{ p.sessions }}</b><span>sessions</span></div><div class="stat"><b>{{ p.repeat }}%</b><span>come back</span></div><div class="stat"><b>★ {{ p.rating }}</b><span>{{ p.reviews }} reviews</span></div></div>
-{% else %}<p class="note">New on Trusted Touch. Verified and trained, no reviews yet.</p>{% endif %}
+{% else %}<p class="note">New on ClearCuddle. Verified and trained, no reviews yet.</p>{% endif %}
 <p style="font-size:17px" data-field="bio">{{ p.bio }}</p>
 <h2 style="font-size:20px">Rates</h2>
 <div class="rates"><div class="rate"><span>60 min</span><b>${{ p.rates.m60 }}</b></div><div class="rate"><span>90 min</span><b>${{ p.rates.m90 }}</b></div><div class="rate"><span>120 min</span><b>${{ p.rates.m120 }}</b></div></div>

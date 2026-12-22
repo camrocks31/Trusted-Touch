@@ -5,7 +5,7 @@
 {% include "partials/admin-gate.html" %}
 <div data-admin-body hidden>
 <div class="eyebrow">Admin</div>
-<h1 style="font-size:34px">Everyone on Trusted Touch</h1>
+<h1 style="font-size:34px">Everyone on ClearCuddle</h1>
 {% set ms = data.members %}
 <div class="admin-tiles">
 <div><b>{{ ms | selectattr("role","equalto","pro") | list | length }}</b><span>Cuddle Pros</span></div>
