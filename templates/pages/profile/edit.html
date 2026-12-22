@@ -29,6 +29,21 @@
 <button class="btn btn-block" type="submit">Save changes</button>
 <div class="feedback right" data-saved hidden style="margin-top:14px">Saved. <a data-view-link href="#">See your profile →</a> <span class="small muted">(Prototype: saved in this browser only.)</span></div>
 </form>
+
+<section id="account" data-account hidden style="margin-top:40px;border-top:1px solid var(--line);padding-top:24px">
+<h2 style="font-size:20px">Your account</h2>
+<div class="panel" style="border:1px solid var(--line)">
+<b>Pause</b>
+<p class="small muted" data-pause-text>Hide your profile from search and stop new requests. Your profile and messages are kept, and you can come back any time. Useful if you start a relationship where cuddling isn't okay.</p>
+<button class="btn btn-sm btn-ghost" type="button" data-pause>Pause my account</button>
+</div>
+<div class="panel" style="border:1px solid var(--line);margin-top:14px">
+<b>Delete</b>
+<p class="small muted">Permanently deletes your profile, messages and course results. This can't be undone. Records about reports are kept as the privacy policy says.</p>
+<button class="btn btn-sm btn-quiet" type="button" data-delete>Delete my account</button>
+<div data-delete-confirm hidden style="margin-top:12px"><p class="small"><b>Are you sure?</b> This can't be undone.</p><button class="btn btn-sm" type="button" data-delete-yes>Yes, delete it permanently</button> <button class="btn btn-sm btn-ghost" type="button" data-delete-no>Keep my account</button></div>
+</div>
+</section>
 </div>
 {% endblock %}
 {% block scripts %}<script>
@@ -43,6 +58,12 @@
     var comfort={};(m.comfort||[]).forEach(function(c){comfort[c.name]=c.ok?'ok':'ask';});
     function paintChip(b){var s=b.dataset.state;b.setAttribute('aria-pressed',s!=='off');b.textContent=b.dataset.name+(s==='ok'?' ✓':s==='ask'?': ask first':'');b.classList.toggle('on',s==='ok');}
     f.querySelectorAll('[data-comfort] .chip').forEach(function(b){b.dataset.state=comfort[b.dataset.name]||'off';paintChip(b);b.onclick=function(){b.dataset.state={off:'ok',ok:'ask',ask:'off'}[b.dataset.state];paintChip(b);};});
+    if(!asAdmin&&!TT.impersonating()){var acc=document.querySelector('[data-account]'),q=function(s){return acc.querySelector(s);};acc.hidden=false;
+      var pb=q('[data-pause]');pb.textContent=m.paused?'Unpause my account':'Pause my account';if(m.paused)q('[data-pause-text]').textContent='Your account is paused: hidden from search, no new requests.';
+      pb.onclick=function(){TT.saveProfile(m.slug,{paused:!m.paused});location.href=TT.base+'/dashboard/';};
+      q('[data-delete]').onclick=function(){q('[data-delete-confirm]').hidden=false;};
+      q('[data-delete-no]').onclick=function(){q('[data-delete-confirm]').hidden=true;};
+      q('[data-delete-yes]').onclick=function(){TT.deleteAccount(m.slug);location.href=TT.base+'/account-deleted/';};}
     if(m.role==='pro'){$('[data-pro-only]').hidden=false;var r=m.rates||{};$('#e-r60').value=r.m60||'';$('#e-r90').value=r.m90||'';$('#e-r120').value=r.m120||'';}
     if(m.role==='peer'){$('[data-peer-only]').hidden=false;(m.open_to||[]).forEach(function(o){var b=f.querySelector('[data-open] [data-name="'+o+'"]');if(b)b.setAttribute('aria-pressed','true');});
       f.querySelectorAll('[data-open] .chip').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');};});

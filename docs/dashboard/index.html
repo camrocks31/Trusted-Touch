@@ -39,6 +39,23 @@
 <b>Your profile is hidden from search.</b> You haven't signed in for over 12 months, so it was marked dormant and we emailed you about it. Reactivate to show up in search again.
 <div style="margin-top:12px"><button class="btn btn-sm" type="button" data-reactivate>Reactivate my profile</button></div>
 </div>
+<div class="note" data-paused hidden style="margin-bottom:18px"><b>Your account is paused.</b> You're hidden from search and nobody can send you new requests. Your profile and messages are kept.
+<div style="margin-top:12px"><button class="btn btn-sm" type="button" data-unpause>Unpause</button></div></div>
+
+<form class="panel" data-checkup hidden novalidate style="border:1px solid var(--line);margin-bottom:20px">
+<h2 style="font-size:20px;margin-top:0">Quick check-up</h2>
+<p class="small muted" data-checkup-why>Every 6 months we check that your details are still right.</p>
+<div class="form-row"><label for="c-city">Are you still in this city?</label><select class="field" id="c-city"><option value="vancouver-bc">Vancouver</option><option value="burnaby-bc">Burnaby</option><option value="coquitlam-bc">Coquitlam</option><option value="surrey-bc">Surrey</option><option value="langley-bc">Langley</option><option value="abbotsford-bc">Abbotsford</option></select></div>
+<fieldset class="form-row" style="border:0;padding:0;margin:0 0 18px;min-width:0"><legend style="padding:0;margin-bottom:4px"><b>Is there anyone in a relationship with you who'd be hurt to learn you're cuddling here?</b></legend>
+<p class="small muted" style="margin:4px 0 8px">Private. Never shown on your profile. We ask because consent includes the people who aren't in the room.</p>
+<label><input type="radio" name="rel" value="no"> <span>No. I'm single, or my partner knows and is okay with it.</span></label>
+<label><input type="radio" name="rel" value="yes"> <span>Yes</span></label>
+<p class="small" data-rel-yes hidden style="margin:8px 0 0">Thanks for being honest. Please talk to your partner first. Trusted Touch is for connection that doesn't come at someone else's expense, and you're welcome to join once that's settled.</p>
+</fieldset><div class="feedback wrong" data-checkup-err hidden></div>
+<button class="btn" type="submit">Confirm</button>
+<div class="note small" data-checkup-yes hidden style="margin-top:14px">Thanks for being honest. You can <button class="btn btn-sm" type="button" data-pause-now>Pause my account</button> until it's sorted, or <a href="/Trusted-Touch/profile/edit/#account">delete it</a>.</div>
+</form>
+
 <div class="feedback right" data-reactivated hidden style="margin-bottom:18px">Welcome back. Your profile is showing in search again.</div>
 
 <div class="who" data-me hidden style="margin-bottom:12px;justify-content:space-between">
@@ -84,7 +101,7 @@
 </div>
 <p class="footer-note">Trusted Touch is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
 </div>
-</footer><script>window.TT_BASE = "/Trusted-Touch"; window.TT_POLICY = {"cooling_off_days": 30, "dormant_days": 365, "dormant_months": 12, "min_age": 19, "request_expiry_days": 7, "weekly_request_cap": 5};</script>
+</footer><script>window.TT_BASE = "/Trusted-Touch"; window.TT_POLICY = {"checkup_months": 6, "cooling_off_days": 30, "dormant_days": 365, "dormant_months": 12, "min_age": 19, "request_expiry_days": 7, "weekly_request_cap": 5};</script>
 <script src="/Trusted-Touch/assets/js/site.js"></script>
 <script>
 (function(){
@@ -94,7 +111,18 @@
     if(me){$('[data-me]').hidden=false;$('[data-me-img]').src=me.avatar_url;$('[data-me-name]').textContent=me.username;
       if(me.reply_rate!=null)$('[data-reply-rate]').textContent=me.reply_rate+'%';
       if(me.slug!=='me'&&(me.role==='pro'||me.role==='peer')){var pp=$('[data-public-profile]');pp.hidden=false;pp.href=TT.base+(me.role==='peer'?'/peers/':'/pros/')+me.slug+'/';}
-      if(me.dormant&&!TT.impersonating()){$('[data-dormant]').hidden=false;$('[data-reactivate]').onclick=function(){TT.reactivate(me.slug);location.hash='back';location.reload();};}
+      var P=TT_POLICY,imp=TT.impersonating(),ck=$('[data-checkup]'),reactivating=false;
+      var due=!me.last_checkup||(Date.now()-new Date(me.last_checkup))/864e5>=P.checkup_months*30.4;
+      function showCheckup(why){ck.hidden=false;if(why)$('[data-checkup-why]').textContent=why;$('#c-city').value=me.city||'langley-bc';}
+      if(me.paused&&!imp){$('[data-paused]').hidden=false;$('[data-unpause]').onclick=function(){TT.saveProfile(me.slug,{paused:false});location.reload();};}
+      if(me.dormant&&!imp){$('[data-dormant]').hidden=false;$('[data-reactivate]').onclick=function(){reactivating=true;showCheckup('Before your profile shows again, check these are still right.');ck.scrollIntoView({block:'center'});};}
+      else if(due&&!imp&&!me.paused)showCheckup();
+      $('[data-pause-now]').onclick=function(){TT.saveProfile(me.slug,{paused:true,last_checkup:new Date().toISOString().slice(0,10)});location.reload();};
+      ck.addEventListener('submit',function(e){e.preventDefault();var rel=ck.querySelector('input[name=rel]:checked'),err=$('[data-checkup-err]');
+        if(!rel){err.hidden=false;err.textContent='Answer the question about relationships.';return;} err.hidden=true;
+        if(rel.value==='yes'){$('[data-checkup-yes]').hidden=false;return;}
+        TT.saveProfile(me.slug,{city:$('#c-city').value,last_checkup:new Date().toISOString().slice(0,10)});
+        if(reactivating){TT.reactivate(me.slug);location.hash='back';} location.reload();});
       if(location.hash==='#back'&&!me.dormant)$('[data-reactivated]').hidden=false;
       var reqs=convos.filter(function(c){return c.members.indexOf(me.slug)>=0&&c.status==='request'&&c.started_by!==me.slug;}).length;
       if(reqs){$('[data-msg-summary]').hidden=false;$('[data-msg-count]').textContent=reqs;$('[data-msg-label]').textContent=reqs===1?'new message request':'new message requests';}

@@ -46,6 +46,7 @@
       var isNew = !c;
       var profileUrl = base + (o.role === "pro" ? "/pros/" : o.role === "peer" ? "/peers/" : "/") + (o.role === "pro" || o.role === "peer" ? o.slug + "/" : "");
       var head = "<a class='small' href='" + base + "/messages/'>← Messages</a><div class='thread-head'><img src='" + o.avatar_url + "' alt=''><div><a href='" + profileUrl + "'><b>" + esc(o.username) + "</b></a><div class='small muted'>" + esc(o.reply_label || "") + (o.reply_rate != null ? " · replies to " + o.reply_rate + "% of messages" : "") + "</div><div class='small muted'>" + esc(o.last_active_label || "") + "</div></div></div>";
+      if (isNew && (TT.hiddenSlug(o.slug) || o.status === "dormant" || o.dormant)) { root.innerHTML = head + "<div class='note small'><b>" + esc(o.username) + " isn't taking new requests right now.</b></div>"; return; }
       var body = "";
       if (isNew) body = "<div class='note small'>Your first message goes as a request. " + esc(o.username) + " can accept, suggest another time, or say not interested. Keep contact details in the app.</div>";
       else body = "<div class='bubbles'>" + c.messages.map(function (m) {

@@ -37,6 +37,8 @@
   window.TT = {
     me: me, saveProfile: saveProfile, readJSON: readJSON, overrides: function () { return readJSON(OVR, {}); },
     reactivate: function (slug) { set(REACT, slug); },
+    deleteAccount: function (slug) { if (slug === "me") set(LOCAL, null); else saveProfile(slug, { deleted: true }); set(ROLE, null); set(ME, null); set(IMP, null); },
+    hiddenSlug: function (slug) { var o = readJSON(OVR, {})[slug]; return !!(o && (o.paused || o.deleted)); },
     base: base, role: role, viewing: viewing, loadMembers: loadMembers, effectiveRole: effectiveRole,
     signIn: function (r, slug) { set(ROLE, r); set(ME, slug); set(IMP, null); },
     signOut: function () { set(ROLE, null); set(ME, null); set(IMP, null); },
@@ -75,6 +77,15 @@
   applyAuth(null);
   // Profile edits saved in this browser show on that member's public page too.
   var prof = document.querySelector("[data-profile-slug]");
+  // Paused or deleted accounts (in this browser) disappear from profiles and search.
+  if (prof && TT.hiddenSlug(prof.dataset.profileSlug)) {
+    prof.innerHTML = "<div class='page'><h1>This profile isn't available</h1><p class='lead'>It may be waiting on an ID check, or paused.</p><p><a class='btn' href='" + base + "/find/'>Browse others</a></p></div>";
+    prof = null;
+  }
+  document.querySelectorAll("a.pro-card, a.peer-card").forEach(function (a) {
+    var mm = a.getAttribute("href").match(/\/(pros|peers)\/([^/]+)\//);
+    if (mm && TT.hiddenSlug(mm[2])) a.hidden = true;
+  });
   if (prof) {
     var o = TT.overrides()[prof.dataset.profileSlug];
     if (o) prof.querySelectorAll("[data-field]").forEach(function (el) { if (o[el.dataset.field]) el.textContent = o[el.dataset.field]; });

@@ -76,15 +76,31 @@ groups:
       - id: arousal-end
         text: If it keeps happening, either person can end the session.
 
-  - id: sobriety
-    title: Hygiene and sobriety
+  - id: fresh
+    title: Show up fresh
     confirm: true
-    summary: No alcohol or drugs. Shower first. Reschedule if you're sick.
+    summary: Showered the same day, freshly washed clothes, teeth brushed and flossed, no strong scents.
+    rules:
+      - id: hygiene
+        text: Shower the same day, not the night before. Coming straight from work or the gym? Shower first.
+      - id: hygiene-clothes
+        text: Wear clothes that are freshly washed, not worn earlier that day.
+      - id: hygiene-mouth
+        text: Brush and floss your teeth. Skip garlic, onions and smoking beforehand.
+      - id: hygiene-scent
+        text: Use deodorant, and skip cologne or perfume. Strong scents put some people off.
+      - id: hygiene-nails
+        text: Keep your nails short and clean.
+      - id: hygiene-why
+        text: Nobody should have to push through feeling uncomfortable to cuddle with you. Turning up fresh is a basic courtesy.
+
+  - id: sobriety
+    title: Sober and well
+    confirm: true
+    summary: No alcohol or drugs. Reschedule if you're sick.
     rules:
       - id: sober
         text: No alcohol or drugs before or during a session.
-      - id: hygiene
-        text: Shower, wear clean clothes, brush your teeth and skip strong scents.
       - id: sick
         text: If you're sick, reschedule. There's no penalty.
 
@@ -124,7 +140,7 @@ groups:
       - id: honesty-ask
         text: Asking "Is there anyone who'd be hurt to know about this?" is always fair, before a first meet or session.
       - id: honesty-change
-        text: If your situation changes, the same rule applies from then on.
+        text: "If your situation changes, the same rule applies from then on. Pause or delete your account any time, and we'll ask you again every {checkup_months} months."
 
   - id: breaches
     title: When a rule is broken
