@@ -17,18 +17,18 @@
   status: request
   messages:
     - { from: mei-c, at: "2026-12-21 10:12", text: "Hi Alex, I'm newish to Peer meetups. Would a walk around Derby Reach be okay as a first meet?" }
-- id: c-chris-nadia
-  members: [chris-d, nadia-r]
+- id: c-chris-maren
+  members: [chris-d, maren-l]
   started_by: chris-d
   status: open
   messages:
-    - { from: chris-d, at: "2026-12-20 09:30", text: "Hi Nadia, first time trying this. Could we chat a bit at the start?" }
-    - { from: nadia-r, at: "2026-12-20 11:02", text: "Of course. Every session starts with 10 minutes of talking, and you can stop any time. Saturday at 2 still good?" }
+    - { from: chris-d, at: "2026-12-20 09:30", text: "Hi Maren, first time trying this. Could we chat a bit at the start?" }
+    - { from: maren-l, at: "2026-12-20 11:02", text: "Of course. Every session starts with 10 minutes of talking, and you can stop any time. Saturday at 2 still good?" }
     - { from: chris-d, at: "2026-12-20 11:20", text: "Saturday at 2 is great. Thanks for making it easy." }
-- id: c-nadia-lin
-  members: [nadia-r, lin-z]
+- id: c-maren-lin
+  members: [maren-l, lin-z]
   started_by: lin-z
   status: open
   messages:
     - { from: lin-z, at: "2026-12-15 08:00", text: "Same time next week? 60 minutes again." }
-    - { from: nadia-r, at: "2026-12-15 09:10", text: "Booked you in for 6:00 pm on the 21st. See you then." }
+    - { from: maren-l, at: "2026-12-15 09:10", text: "Booked you in for 6:00 pm on the 21st. See you then." }

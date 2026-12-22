@@ -6,14 +6,14 @@
 # avatar: drawn by build.py (no real photos). skin 1-6, hair style, hair colour, shirt colour, extras.
 # Pros, Peers, clients, admin views, city pages and search all read from this one list.
 
-- slug: nadia-r
-  username: QuietCouchNadia
-  name: Nadia R.
-  first: Nadia
+- slug: maren-l
+  username: QuietCouchMaren
+  name: Maren L.
+  first: Maren
   role: pro
   pronouns: she/her
-  city: langley-bc
-  km: 3
+  city: burnaby-bc
+  km: 5
   reply_time: 3
   reply_rate: 96
   sessions: 48
@@ -23,10 +23,10 @@
   rates: { m60: 90, m90: 130, m120: 170 }
   where: [Home studio, Public first meet]
   comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, false]]
-  bio: Calm, quiet sessions with lots of talking first. I work from a bright home studio with a big couch and plenty of tea.
+  bio: Calm, quiet sessions with lots of talking first. Big couch, plenty of tea, no rush.
   review: { text: "Felt safe from the first message. She checked in on every change.", when: Nov }
-  avatar: { skin: 3, hair: long, hair_color: "#3B2418", shirt: "#1D6F6A", bg: "#F6D9D0", extras: [earrings] }
-  account: { email: nadia.r@example.com, joined: 2026-09-14, last_active: 2026-12-21, status: active, verified: true, trained: 2026-09-15, reports: 0 }
+  avatar: { skin: 2, hair: bob, hair_color: "#8C4A2F", shirt: "#B5D8D2", bg: "#F4E3C1", extras: [glasses] }
+  account: { email: maren.l@example.com, joined: 2026-09-14, last_active: 2026-12-21, status: active, verified: true, trained: 2026-09-15, reports: 0 }
 
 - slug: marcus-t
   username: BoardGameMarcus
