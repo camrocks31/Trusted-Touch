@@ -9,25 +9,54 @@
 {% for c in data.cities if c.pros %}<button class="chip" type="button" aria-pressed="false" data-city="{{ c.slug }}">{{ c.name }}</button>{% endfor %}
 <a class="chip" href="{{ url('/peers/') }}">Cuddle Peers instead →</a>
 </div>
-{% set listed = data.pros | selectattr("listed") | list %}<p class="count" data-count><b>{{ listed|length }} Cuddle Pros</b> near you</p>
-<div class="note narrow" data-none hidden><b>No Cuddle Pros in <span data-none-city></span> yet.</b> Trusted Touch is live in {% for c in data.cities if c.pros %}{{ c.name }}{{ ", " if not loop.last }}{% endfor %}. <a href="{{ url('/for-pros/') }}">Know someone who'd be great?</a></div>
-<div class="results narrow">
-{% for p in listed %}<div data-city="{{ p.city }}">{{ m.pro_card(p) }}</div>{% endfor %}
+{% set listed = data.pros | selectattr("listed") | list %}
+<div class="find-layout">
+<details class="filter-box" data-filter-box><summary class="btn btn-ghost btn-sm">Filters and sort</summary>
+<form class="find-filters" data-filters aria-label="Filters" onsubmit="return false">
+<label>Price per hour<select class="field" name="price"><option value="999">Any price</option><option value="80">Up to $80</option><option value="90">Up to $90</option><option value="100">Up to $100</option></select></label>
+<label>Pro<select class="field" name="who"><option value="any">Anyone</option><option value="she">Women</option><option value="he">Men</option><option value="they">Non-binary</option></select></label>
+<label>Where<select class="field" name="where"><option value="any">Anywhere</option><option>Home studio</option><option>Your place</option><option>Public first meet</option></select></label>
+<label>Comfortable with<select class="field" name="comfort"><option value="any">Anything</option><option>Hugs</option><option>Holding hands</option><option>Spooning</option></select></label>
+<label>Sort by<select class="field" name="sort"><option value="reply">Best at replying</option><option value="price">Lowest price</option><option value="km">Closest</option></select></label>
+</form>
+</details>
+<div>
+<p class="count" data-count style="margin-top:0"><b>{{ listed|length }} Cuddle Pros</b> near you</p>
+<div class="note" data-none hidden><b>No Cuddle Pros in <span data-none-city></span> yet.</b> Trusted Touch is live in {% for c in data.cities if c.pros %}{{ c.name }}{{ ", " if not loop.last }}{% endfor %}. <a href="{{ url('/for-pros/') }}">Know someone who'd be great?</a></div>
+<div class="note" data-nomatch hidden><b>No Pros match these filters.</b> Try fewer filters.</div>
+<div class="find-results results">
+{% for p in listed %}<div data-city="{{ p.city }}" data-price="{{ p.rates.m60 }}" data-km="{{ p.km }}" data-order="{{ loop.index }}" data-who="{{ p.pronouns.split('/')[0] }}" data-where="{{ p.where | join('|') }}" data-comfort="{% for x in p.comfort if x.ok %}{{ x.name }}|{% endfor %}">{{ m.pro_card(p) }}</div>{% endfor %}
+</div>
+</div>
 </div>
 <p class="small muted" style="margin-top:24px">Pros who answer the most messages come first. Accounts with no sign-in for {{ data.policy.dormant_months }} months are hidden until their owner comes back.</p>
 {% endblock %}
 {% block scripts %}<script>
 (function(){
-  var chips=document.querySelectorAll('[data-group="city"] [data-city]');
-  var rows=document.querySelectorAll('.results [data-city]');
-  function show(slug){var n=0;rows.forEach(function(r){var on=slug==="all"||r.dataset.city===slug;r.hidden=!on;if(on)n++;});
-    document.querySelector('[data-count]').innerHTML='<b>'+n+' Cuddle Pro'+(n===1?'':'s')+'</b> '+(slug==='all'?'near you':'in this city');}
-  chips.forEach(function(c){c.addEventListener('click',function(){document.querySelector('[data-none]').hidden=true;show(c.dataset.city);});});
+  var chips=document.querySelectorAll('[data-group="city"] [data-city]'),form=document.querySelector('[data-filters]');
+  var box=document.querySelector('.find-results'),rows=[].slice.call(box.children),city='all',unknown=false;
+  function apply(){
+    var f=form.elements,n=0;
+    rows.forEach(function(r){
+      var on=!unknown&&(city==='all'||r.dataset.city===city)&&+r.dataset.price<=+f.price.value
+        &&(f.who.value==='any'||r.dataset.who===f.who.value)
+        &&(f.where.value==='any'||r.dataset.where.split('|').indexOf(f.where.value)>=0)
+        &&(f.comfort.value==='any'||r.dataset.comfort.split('|').indexOf(f.comfort.value)>=0);
+      r.hidden=!on;if(on)n++;});
+    var key=f.sort.value==='price'?'price':f.sort.value==='km'?'km':'order';
+    rows.slice().sort(function(a,b){return a.dataset[key]-b.dataset[key];}).forEach(function(r){box.appendChild(r);});
+    if(!unknown)document.querySelector('[data-count]').innerHTML='<b>'+n+' Cuddle Pro'+(n===1?'':'s')+'</b> '+(city==='all'?'near you':'in this city');
+    document.querySelector('[data-nomatch]').hidden=unknown||n>0;
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){unknown=false;document.querySelector('[data-none]').hidden=true;city=c.dataset.city;apply();});});
+  form.addEventListener('change',apply);
   var q=new URLSearchParams(location.search).get('city');
-  if(q){var hit=[].find.call(chips,function(c){return q.toLowerCase().indexOf(c.textContent.toLowerCase())===0;});
-    if(hit){chips.forEach(function(c){c.setAttribute('aria-pressed','false');});hit.setAttribute('aria-pressed','true');show(hit.dataset.city);}
-    else{chips.forEach(function(c){c.setAttribute('aria-pressed','false');});rows.forEach(function(r){r.hidden=true;});
-      var city=q.split(',')[0].trim();document.querySelector('[data-none-city]').textContent=city;document.querySelector('[data-none]').hidden=false;
-      document.querySelector('[data-count]').innerHTML='<b>0 Cuddle Pros</b> in '+city.replace(/[<>&]/g,'');}}
+  if(q){var hit=[].find.call(chips,function(c){return q.toLowerCase().indexOf(c.textContent.toLowerCase())===0||q===c.dataset.city;});
+    chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+    if(hit){hit.setAttribute('aria-pressed','true');city=hit.dataset.city;}
+    else{unknown=true;var name=q.split(',')[0].trim();document.querySelector('[data-none-city]').textContent=name;document.querySelector('[data-none]').hidden=false;
+      document.querySelector('[data-count]').innerHTML='<b>0 Cuddle Pros</b> in '+name.replace(/[<>&]/g,'');}}
+  var fb=document.querySelector('[data-filter-box]');if(window.matchMedia('(min-width:861px)').matches)fb.open=true;
+  apply();
 })();
 </script>{% endblock %}

@@ -7,6 +7,12 @@
 <title>{% block title %}{% endblock %} · Trusted Touch</title>
 <meta name="description" content="{% block description %}Find verified, consent-trained Cuddle Pros and Cuddle Peers. Always platonic.{% endblock %}">
 <link rel="icon" href="{{ url('/assets/img/mark.png') }}">
+<link rel="apple-touch-icon" href="{{ url('/assets/img/apple-touch-icon.png') }}">
+<meta name="theme-color" content="#1D6F6A">
+<meta property="og:title" content="{{ self.title() }} · Trusted Touch">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="https://camrocks31.github.io{{ base }}/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url('/assets/css/site.css') }}">

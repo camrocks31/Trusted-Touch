@@ -17,7 +17,7 @@
 </tbody></table></div>
 <a class="btn" href="{{ url('/join/') }}?role=pro">Create my Pro profile</a>
 </div>
-<div class="hero-art">{{ m.sofa() }}</div>
+<div class="hero-cards hide-mobile" inert><p class="small muted" style="margin:0">How clients see you in search</p>{% for p in (data.pros | selectattr("listed") | list)[:1] %}{{ m.pro_card(p) }}{% endfor %}<div class="note small" style="margin:0"><b>0% commission.</b> Clients pay you directly, at your rate.</div></div>
 </div>
 </section>
 <section class="section">

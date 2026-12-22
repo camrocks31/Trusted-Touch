@@ -136,7 +136,7 @@
         else if (rel.value === "yes") errs.push("Please talk to your partner before joining.");
         var box = form.querySelector("[data-errors]");
         if (errs.length) { box.hidden = false; box.innerHTML = "<b>Please fix:</b><ul>" + errs.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; box.scrollIntoView({ block: "center" }); return; }
-        set(LOCAL, JSON.stringify({ slug: "me", username: uname, role: r, avatar_url: base + "/assets/img/avatars/new-member.svg", city: "langley-bc", city_name: "Langley", bio: "", comfort: [], status: "active" }));
+        set(LOCAL, JSON.stringify({ slug: "me", username: uname, role: r, avatar_url: base + "/assets/img/avatars/new-member.svg", city: "langley-bc", city_name: "Langley", bio: "", comfort: [], status: "active", last_checkup: new Date().toISOString().slice(0, 10) }));
         TT.signIn(r, "me");
       } else {
         TT.signIn(r, picked ? picked.dataset.member : null);

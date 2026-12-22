@@ -15,7 +15,7 @@
 <button class="btn" type="submit">Find a Pro</button>
 </form>
 </div>
-<div class="hero-art">{{ m.sofa() }}</div>
+<div class="hero-cards hide-mobile" inert>{% for p in (data.pros | selectattr("listed") | list)[:2] %}{{ m.pro_card(p) }}{% endfor %}</div>
 </div>
 </section>
 

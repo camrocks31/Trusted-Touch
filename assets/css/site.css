@@ -288,10 +288,43 @@ details p{margin:10px 0 0}
   .pro-card .name{font-size:16px}
   .pro-card .photo{width:84px;height:104px}
   .compose{position:sticky;bottom:76px;background:#fff;padding:8px 0}
-  .hide-mobile{display:none}
+  .hide-mobile{display:none !important}
   .path-heading{margin-top:24px}
   body{padding-bottom:76px}
   .sticky-cta{bottom:76px}
   .search-row{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* Pro profile: booking card beside the photo on desktop */
+.profile-side{align-self:start;position:sticky;top:84px;display:grid;gap:16px}
+.book-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;display:grid;gap:10px;background:#fff}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:8px 0 20px}
+.facts dt{font-size:13px;color:var(--ink-muted);margin:0}
+.facts dd{margin:2px 0 0}
+@media (min-width:861px){.hide-desktop{display:none !important}}
+@media (max-width:860px){
+  .profile-side{position:static}
+  .profile .photo{height:auto;max-width:200px;aspect-ratio:1/1}
+  .facts{grid-template-columns:1fr}
+}
+/* Find: filters beside results on desktop */
+.find-layout{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start}
+.find-filters{display:grid;gap:14px;position:sticky;top:84px}
+.find-filters label{font-size:13px;color:var(--ink-muted);display:grid;gap:4px}
+.find-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.find-results>[hidden]{display:none}
+@media (max-width:860px){.find-layout{grid-template-columns:1fr}.find-filters{position:static;grid-template-columns:1fr 1fr}.find-results{grid-template-columns:1fr}}
+.hero-cards{display:grid;gap:12px;max-width:420px;margin-left:auto}
+.hero-cards .pro-card:nth-child(2){margin-left:28px}
+.hero-cards .pro-card:nth-child(3){margin-left:56px}
+.hero-faces{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:420px;margin-left:auto}
+.hero-faces img{width:100%;aspect-ratio:1/1;border-radius:var(--r-lg);object-fit:cover}
+.filter-box>summary{list-style:none;cursor:pointer;margin-bottom:12px}
+.filter-box>summary::-webkit-details-marker{display:none}
+@media (min-width:861px){.filter-box>summary{display:none}}
+/* Test-drive fixes */
+html.is-signed-in a.btn.si-only,html.is-signed-in button.btn.si-only{display:inline-flex !important}
+.inbox{grid-template-columns:minmax(0,1fr)}
+.inbox-row{min-width:0}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand);flex:none}

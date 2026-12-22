@@ -24,6 +24,10 @@
   where: [Home studio, Public first meet]
   comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, false]]
   bio: Calm, quiet sessions with lots of talking first. Big couch, plenty of tea, no rush.
+  languages: "English"
+  style: "Quiet and slow. Lots of check-ins, and silence is welcome."
+  space: "Ground-floor studio, step-free entrance"
+  cancellation: "Free to cancel up to 24 hours before. Later: 50% of the rate."
   review: { text: "Felt safe from the first message. She checked in on every change.", when: Nov }
   avatar: { skin: 2, hair: bob, hair_color: "#8C4A2F", shirt: "#B5D8D2", bg: "#F4E3C1", extras: [glasses] }
   account: { email: maren.l@example.com, joined: 2026-09-14, last_active: 2026-12-21, status: active, verified: true, trained: 2026-09-15, reports: 0 }
@@ -46,6 +50,10 @@
   where: [Home studio]
   comfort: [[Side by side, true], [Hugs, true], [Holding hands, false], [Spooning, false]]
   bio: Big on conversation and a relaxed pace. Board games are welcome if you'd like to ease in.
+  languages: "English, French"
+  style: "Talk first, then settle in. Board games if you want to ease in."
+  space: "Second floor, no elevator"
+  cancellation: "Free to cancel up to 24 hours before."
   review: { text: "Easy to talk to, and he explained everything before we started.", when: Oct }
   avatar: { skin: 5, hair: short, hair_color: "#1A1410", shirt: "#F4B860", bg: "#E6F2F0", extras: [beard] }
   account: { email: marcus.t@example.com, joined: 2026-10-02, last_active: 2026-12-20, status: active, verified: true, trained: 2026-10-03, reports: 0 }
@@ -68,6 +76,10 @@
   where: [Home studio, Your place]
   comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, true]]
   bio: New to Trusted Touch. Gentle, unhurried sessions, with as much or as little talking as you like.
+  languages: "English, Hindi, Punjabi"
+  style: "Warm and chatty. Good for first-timers."
+  space: "Ground floor, step-free entrance"
+  cancellation: "Free to cancel up to 48 hours before. Later: 50% of the rate."
   avatar: { skin: 4, hair: bun, hair_color: "#141010", shirt: "#B5D8D2", bg: "#F7F5F2", extras: [] }
   account: { email: priya.k@example.com, joined: 2026-12-02, last_active: 2026-12-21, status: active, verified: true, trained: 2026-12-04, reports: 0 }
 
@@ -89,6 +101,10 @@
   where: [Home studio, Public first meet]
   comfort: [[Side by side, true], [Hugs, true], [Spooning, true], [Holding hands, true]]
   bio: Former dance teacher. Grounded, playful and very clear about boundaries. Weighted blankets on request.
+  languages: "English, Spanish"
+  style: "Calm, weighted blankets, low light. Mostly quiet."
+  space: "Ground floor, one step at the door"
+  cancellation: "Free to cancel up to 24 hours before."
   review: { text: "The opening talk alone made me relax. Best decision I made this year.", when: Dec }
   avatar: { skin: 2, hair: curly, hair_color: "#2B1A10", shirt: "#1F2A37", bg: "#F4E3C1", extras: [glasses] }
   account: { email: tomas.v@example.com, joined: 2026-08-20, last_active: 2026-12-21, status: active, verified: true, trained: 2026-08-21, reports: 0 }
@@ -111,6 +127,10 @@
   where: [Home studio]
   comfort: [[Side by side, true], [Hugs, true], [Holding hands, true], [Spooning, false]]
   bio: Slow mornings, warm drinks and quiet company. I'm a good fit if you're nervous about trying this for the first time.
+  languages: "English"
+  style: "Gentle pace, lots of talking first."
+  space: "Step-free, accessible washroom"
+  cancellation: "Free to cancel up to 24 hours before."
   review: { text: "So patient. I didn't feel rushed once.", when: Nov }
   avatar: { skin: 4, hair: braid, hair_color: "#120E0C", shirt: "#E3B4A6", bg: "#E6F2F0", extras: [earrings] }
   account: { email: aiyana.w@example.com, joined: 2026-09-30, last_active: 2026-12-21, status: active, verified: true, trained: 2026-10-01, reports: 0 }
@@ -133,6 +153,10 @@
   where: [Home studio, Public first meet]
   comfort: [[Side by side, true], [Holding hands, true], [Hugs, false], [Spooning, false]]
   bio: Queer-friendly, neurodivergent-friendly, low-pressure. We can sit back to back and just read if that's what feels good.
+  languages: "English, Cantonese"
+  style: "Calm and structured. Clear check-ins every 15 minutes."
+  space: "Second floor, elevator"
+  cancellation: "Free to cancel up to 24 hours before."
   review: { text: "Felt understood without having to explain myself.", when: Dec }
   avatar: { skin: 2, hair: bob, hair_color: "#5B6B8C", shirt: "#F4B860", bg: "#F6D9D0", extras: [] }
   account: { email: jun.l@example.com, joined: 2026-10-11, last_active: 2026-12-20, status: active, verified: true, trained: 2026-10-12, reports: 0 }
@@ -155,6 +179,10 @@
   where: [Home studio, Your place]
   comfort: [[Side by side, true], [Hugs, true], [Spooning, true], [Holding hands, false]]
   bio: Dad energy, in the best way. Movies, couch time and a big bear hug if you want one.
+  languages: "English, Yoruba"
+  style: "Easygoing. Happy to watch a movie side by side."
+  space: "Ground floor, step-free entrance"
+  cancellation: "Free to cancel up to 24 hours before. Later: 50% of the rate."
   review: { text: "Calm and respectful. Asked before every hug.", when: Oct }
   avatar: { skin: 6, hair: bald, hair_color: "#000000", shirt: "#1D6F6A", bg: "#F4E3C1", extras: [beard] }
   account: { email: daniel.o@example.com, joined: 2026-08-28, last_active: 2026-12-18, status: active, verified: true, trained: 2026-08-29, reports: 1 }
@@ -177,6 +205,10 @@
   where: [Home studio]
   comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, true]]
   bio: Bilingual (English and Spanish). Gentle, chatty and big on laughter. My studio has a porch swing for summer sessions.
+  languages: "English, Portuguese"
+  style: "Nurturing and unhurried."
+  space: "Ground floor, two steps"
+  cancellation: "Free to cancel up to 24 hours before."
   review: { text: "Like visiting a kind friend. I left lighter.", when: Dec }
   avatar: { skin: 3, hair: wavy, hair_color: "#6B3A1E", shirt: "#B5D8D2", bg: "#F6D9D0", extras: [] }
   account: { email: sofia.m@example.com, joined: 2026-09-05, last_active: 2026-12-21, status: active, verified: true, trained: 2026-09-06, reports: 0 }
@@ -199,6 +231,10 @@
   where: [Home studio]
   comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, false]]
   bio: Retired nurse, grandmother of four. Quiet company, knitting optional. Many of my clients are older adults.
+  languages: "English"
+  style: "Grandmotherly and calm. Tea first, always."
+  space: "Step-free, accessible washroom"
+  cancellation: "Free to cancel up to 48 hours before."
   review: { text: "Exactly what my mom needed after Dad passed.", when: Nov }
   avatar: { skin: 1, hair: short-grey, hair_color: "#C9C5BF", shirt: "#E3B4A6", bg: "#E6F2F0", extras: [glasses] }
   account: { email: ruth.a@example.com, joined: 2026-10-20, last_active: 2026-12-20, status: active, verified: true, trained: 2026-10-21, reports: 0 }
@@ -221,6 +257,10 @@
   where: [Home studio]
   comfort: [[Side by side, true], [Hugs, true], [Holding hands, true], [Spooning, false]]
   bio: Musician and yoga teacher. Unhurried sessions with music if you'd like it.
+  languages: "English, Twi"
+  style: "Relaxed and talkative."
+  space: "Ground floor, step-free entrance"
+  cancellation: "Free to cancel up to 24 hours before."
   avatar: { skin: 6, hair: locs, hair_color: "#1A1410", shirt: "#F4B860", bg: "#F7F5F2", extras: [] }
   account: { email: kofi.b@example.com, joined: 2026-12-19, last_active: 2026-12-21, status: pending, verified: false, trained: null, reports: 0 }
 
@@ -242,6 +282,10 @@
   where: [Your place]
   comfort: [[Side by side, true], [Hugs, true], [Spooning, true], [Holding hands, true]]
   bio: Laid-back sessions, flexible hours. Message me and I'll get back to you.
+  languages: "English, Italian"
+  style: "Relaxed and quiet. Comes to your place."
+  space: "Comes to you"
+  cancellation: "Free to cancel up to 12 hours before."
   review: { text: "Good session once we finally got a time sorted.", when: Aug }
   avatar: { skin: 3, hair: wavy, hair_color: "#1A1410", shirt: "#E3B4A6", bg: "#F7F5F2", extras: [beard] }
   account: { email: luca.f@example.com, joined: 2026-06-11, last_active: 2026-11-02, status: active, verified: true, trained: 2026-06-12, reports: 0 }

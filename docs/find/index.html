@@ -7,6 +7,12 @@
 <title>Find a Cuddle Pro · Trusted Touch</title>
 <meta name="description" content="Find verified, consent-trained Cuddle Pros and Cuddle Peers. Always platonic.">
 <link rel="icon" href="/Trusted-Touch/assets/img/mark.png">
+<link rel="apple-touch-icon" href="/Trusted-Touch/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1D6F6A">
+<meta property="og:title" content="Find a Cuddle Pro · Trusted Touch">
+<meta property="og:description" content="Find verified, consent-trained Cuddle Pros and Cuddle Peers. Always platonic.">
+<meta property="og:image" content="https://camrocks31.github.io/Trusted-Touch/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/Trusted-Touch/assets/css/site.css">
@@ -38,10 +44,22 @@
 <button class="chip" type="button" aria-pressed="true" data-city="all">All cities</button>
 <button class="chip" type="button" aria-pressed="false" data-city="vancouver-bc">Vancouver</button><button class="chip" type="button" aria-pressed="false" data-city="burnaby-bc">Burnaby</button><button class="chip" type="button" aria-pressed="false" data-city="coquitlam-bc">Coquitlam</button><button class="chip" type="button" aria-pressed="false" data-city="surrey-bc">Surrey</button><button class="chip" type="button" aria-pressed="false" data-city="langley-bc">Langley</button><button class="chip" type="button" aria-pressed="false" data-city="abbotsford-bc">Abbotsford</button><a class="chip" href="/Trusted-Touch/peers/">Cuddle Peers instead →</a>
 </div>
-<p class="count" data-count><b>10 Cuddle Pros</b> near you</p>
-<div class="note narrow" data-none hidden><b>No Cuddle Pros in <span data-none-city></span> yet.</b> Trusted Touch is live in Vancouver, Burnaby, Coquitlam, Surrey, Langley, Abbotsford. <a href="/Trusted-Touch/for-pros/">Know someone who'd be great?</a></div>
-<div class="results narrow">
-<div data-city="vancouver-bc"><a class="pro-card" href="/Trusted-Touch/pros/tomas-v/">
+<div class="find-layout">
+<details class="filter-box" data-filter-box><summary class="btn btn-ghost btn-sm">Filters and sort</summary>
+<form class="find-filters" data-filters aria-label="Filters" onsubmit="return false">
+<label>Price per hour<select class="field" name="price"><option value="999">Any price</option><option value="80">Up to $80</option><option value="90">Up to $90</option><option value="100">Up to $100</option></select></label>
+<label>Pro<select class="field" name="who"><option value="any">Anyone</option><option value="she">Women</option><option value="he">Men</option><option value="they">Non-binary</option></select></label>
+<label>Where<select class="field" name="where"><option value="any">Anywhere</option><option>Home studio</option><option>Your place</option><option>Public first meet</option></select></label>
+<label>Comfortable with<select class="field" name="comfort"><option value="any">Anything</option><option>Hugs</option><option>Holding hands</option><option>Spooning</option></select></label>
+<label>Sort by<select class="field" name="sort"><option value="reply">Best at replying</option><option value="price">Lowest price</option><option value="km">Closest</option></select></label>
+</form>
+</details>
+<div>
+<p class="count" data-count style="margin-top:0"><b>10 Cuddle Pros</b> near you</p>
+<div class="note" data-none hidden><b>No Cuddle Pros in <span data-none-city></span> yet.</b> Trusted Touch is live in Vancouver, Burnaby, Coquitlam, Surrey, Langley, Abbotsford. <a href="/Trusted-Touch/for-pros/">Know someone who'd be great?</a></div>
+<div class="note" data-nomatch hidden><b>No Pros match these filters.</b> Try fewer filters.</div>
+<div class="find-results results">
+<div data-city="vancouver-bc" data-price="110" data-km="2" data-order="1" data-who="he" data-where="Home studio|Public first meet" data-comfort="Side by side|Hugs|Spooning|Holding hands|"><a class="pro-card" href="/Trusted-Touch/pros/tomas-v/">
 <img class="photo" src="/Trusted-Touch/assets/img/avatars/tomas-v.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">WeightedBlanketTomas</span><span class="price">$110<small>/hr</small></span></div>
@@ -50,7 +68,7 @@
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">★ 5.0 · 112 sessions · 71% come back</div>
 </div>
-</a></div><div data-city="surrey-bc"><a class="pro-card" href="/Trusted-Touch/pros/sofia-m/">
+</a></div><div data-city="surrey-bc" data-price="100" data-km="11" data-order="2" data-who="she" data-where="Home studio" data-comfort="Side by side|Holding hands|Hugs|Spooning|"><a class="pro-card" href="/Trusted-Touch/pros/sofia-m/">
 <img class="photo" src="/Trusted-Touch/assets/img/avatars/sofia-m.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">PorchSwingSofia</span><span class="price">$100<small>/hr</small></span></div>
@@ -59,7 +77,7 @@
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">★ 4.9 · 76 sessions · 67% come back</div>
 </div>
-</a></div><div data-city="burnaby-bc"><a class="pro-card" href="/Trusted-Touch/pros/maren-l/">
+</a></div><div data-city="burnaby-bc" data-price="90" data-km="5" data-order="3" data-who="she" data-where="Home studio|Public first meet" data-comfort="Side by side|Holding hands|Hugs|"><a class="pro-card" href="/Trusted-Touch/pros/maren-l/">
 <img class="photo" src="/Trusted-Touch/assets/img/avatars/maren-l.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">QuietCouchMaren</span><span class="price">$90<small>/hr</small></span></div>
@@ -68,7 +86,7 @@
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">★ 4.9 · 48 sessions · 62% come back</div>
 </div>
-</a></div><div data-city="vancouver-bc"><a class="pro-card" href="/Trusted-Touch/pros/jun-l/">
+</a></div><div data-city="vancouver-bc" data-price="95" data-km="4" data-order="4" data-who="they" data-where="Home studio|Public first meet" data-comfort="Side by side|Holding hands|"><a class="pro-card" href="/Trusted-Touch/pros/jun-l/">
 <img class="photo" src="/Trusted-Touch/assets/img/avatars/jun-l.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">BackToBackJun</span><span class="price">$95<small>/hr</small></span></div>
@@ -77,7 +95,7 @@
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">★ 4.8 · 29 sessions · 55% come back</div>
 </div>
-</a></div><div data-city="burnaby-bc"><a class="pro-card" href="/Trusted-Touch/pros/aiyana-w/">
+</a></div><div data-city="burnaby-bc" data-price="100" data-km="6" data-order="5" data-who="she" data-where="Home studio" data-comfort="Side by side|Hugs|Holding hands|"><a class="pro-card" href="/Trusted-Touch/pros/aiyana-w/">
 <img class="photo" src="/Trusted-Touch/assets/img/avatars/aiyana-w.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">MorningTeaAiyana</span><span class="price">$100<small>/hr</small></span></div>
@@ -86,7 +104,7 @@
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">★ 4.9 · 37 sessions · 58% come back</div>
 </div>
-</a></div><div data-city="coquitlam-bc"><a class="pro-card" href="/Trusted-Touch/pros/daniel-o/">
+</a></div><div data-city="coquitlam-bc" data-price="85" data-km="14" data-order="6" data-who="he" data-where="Home studio|Your place" data-comfort="Side by side|Hugs|Spooning|"><a class="pro-card" href="/Trusted-Touch/pros/daniel-o/">
 <img class="photo" src="/Trusted-Touch/assets/img/avatars/daniel-o.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">BearHugDan</span><span class="price">$85<small>/hr</small></span></div>
@@ -95,7 +113,7 @@
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">★ 4.7 · 52 sessions · 60% come back</div>
 </div>
-</a></div><div data-city="surrey-bc"><a class="pro-card" href="/Trusted-Touch/pros/marcus-t/">
+</a></div><div data-city="surrey-bc" data-price="80" data-km="9" data-order="7" data-who="he" data-where="Home studio" data-comfort="Side by side|Hugs|"><a class="pro-card" href="/Trusted-Touch/pros/marcus-t/">
 <img class="photo" src="/Trusted-Touch/assets/img/avatars/marcus-t.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">BoardGameMarcus</span><span class="price">$80<small>/hr</small></span></div>
@@ -104,7 +122,7 @@
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">★ 4.8 · 21 sessions · 48% come back</div>
 </div>
-</a></div><div data-city="langley-bc"><a class="pro-card" href="/Trusted-Touch/pros/ruth-a/">
+</a></div><div data-city="langley-bc" data-price="85" data-km="5" data-order="8" data-who="she" data-where="Home studio" data-comfort="Side by side|Holding hands|Hugs|"><a class="pro-card" href="/Trusted-Touch/pros/ruth-a/">
 <img class="photo" src="/Trusted-Touch/assets/img/avatars/ruth-a.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">KnittingRuth</span><span class="price">$85<small>/hr</small></span></div>
@@ -113,7 +131,7 @@
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">★ 5.0 · 18 sessions · 72% come back</div>
 </div>
-</a></div><div data-city="abbotsford-bc"><a class="pro-card" href="/Trusted-Touch/pros/priya-k/">
+</a></div><div data-city="abbotsford-bc" data-price="95" data-km="21" data-order="9" data-who="she" data-where="Home studio|Your place" data-comfort="Side by side|Holding hands|Hugs|Spooning|"><a class="pro-card" href="/Trusted-Touch/pros/priya-k/">
 <img class="photo" src="/Trusted-Touch/assets/img/avatars/priya-k.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">SlowSundayPriya</span><span class="price">$95<small>/hr</small></span></div>
@@ -122,7 +140,7 @@
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small"><span class="muted">No reviews yet</span></div>
 </div>
-</a></div><div data-city="vancouver-bc"><a class="pro-card" href="/Trusted-Touch/pros/luca-f/">
+</a></div><div data-city="vancouver-bc" data-price="75" data-km="3" data-order="10" data-who="he" data-where="Your place" data-comfort="Side by side|Hugs|Spooning|Holding hands|"><a class="pro-card" href="/Trusted-Touch/pros/luca-f/">
 <img class="photo" src="/Trusted-Touch/assets/img/avatars/luca-f.svg" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">LateReplyLuca</span><span class="price">$75<small>/hr</small></span></div>
@@ -132,6 +150,8 @@
 <div class="small">★ 4.4 · 9 sessions · 22% come back</div>
 </div>
 </a></div></div>
+</div>
+</div>
 <p class="small muted" style="margin-top:24px">Pros who answer the most messages come first. Accounts with no sign-in for 12 months are hidden until their owner comes back.</p>
 </div></main>
 <footer class="site-footer">
@@ -145,17 +165,31 @@
 <script src="/Trusted-Touch/assets/js/site.js"></script>
 <script>
 (function(){
-  var chips=document.querySelectorAll('[data-group="city"] [data-city]');
-  var rows=document.querySelectorAll('.results [data-city]');
-  function show(slug){var n=0;rows.forEach(function(r){var on=slug==="all"||r.dataset.city===slug;r.hidden=!on;if(on)n++;});
-    document.querySelector('[data-count]').innerHTML='<b>'+n+' Cuddle Pro'+(n===1?'':'s')+'</b> '+(slug==='all'?'near you':'in this city');}
-  chips.forEach(function(c){c.addEventListener('click',function(){document.querySelector('[data-none]').hidden=true;show(c.dataset.city);});});
+  var chips=document.querySelectorAll('[data-group="city"] [data-city]'),form=document.querySelector('[data-filters]');
+  var box=document.querySelector('.find-results'),rows=[].slice.call(box.children),city='all',unknown=false;
+  function apply(){
+    var f=form.elements,n=0;
+    rows.forEach(function(r){
+      var on=!unknown&&(city==='all'||r.dataset.city===city)&&+r.dataset.price<=+f.price.value
+        &&(f.who.value==='any'||r.dataset.who===f.who.value)
+        &&(f.where.value==='any'||r.dataset.where.split('|').indexOf(f.where.value)>=0)
+        &&(f.comfort.value==='any'||r.dataset.comfort.split('|').indexOf(f.comfort.value)>=0);
+      r.hidden=!on;if(on)n++;});
+    var key=f.sort.value==='price'?'price':f.sort.value==='km'?'km':'order';
+    rows.slice().sort(function(a,b){return a.dataset[key]-b.dataset[key];}).forEach(function(r){box.appendChild(r);});
+    if(!unknown)document.querySelector('[data-count]').innerHTML='<b>'+n+' Cuddle Pro'+(n===1?'':'s')+'</b> '+(city==='all'?'near you':'in this city');
+    document.querySelector('[data-nomatch]').hidden=unknown||n>0;
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){unknown=false;document.querySelector('[data-none]').hidden=true;city=c.dataset.city;apply();});});
+  form.addEventListener('change',apply);
   var q=new URLSearchParams(location.search).get('city');
-  if(q){var hit=[].find.call(chips,function(c){return q.toLowerCase().indexOf(c.textContent.toLowerCase())===0;});
-    if(hit){chips.forEach(function(c){c.setAttribute('aria-pressed','false');});hit.setAttribute('aria-pressed','true');show(hit.dataset.city);}
-    else{chips.forEach(function(c){c.setAttribute('aria-pressed','false');});rows.forEach(function(r){r.hidden=true;});
-      var city=q.split(',')[0].trim();document.querySelector('[data-none-city]').textContent=city;document.querySelector('[data-none]').hidden=false;
-      document.querySelector('[data-count]').innerHTML='<b>0 Cuddle Pros</b> in '+city.replace(/[<>&]/g,'');}}
+  if(q){var hit=[].find.call(chips,function(c){return q.toLowerCase().indexOf(c.textContent.toLowerCase())===0||q===c.dataset.city;});
+    chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+    if(hit){hit.setAttribute('aria-pressed','true');city=hit.dataset.city;}
+    else{unknown=true;var name=q.split(',')[0].trim();document.querySelector('[data-none-city]').textContent=name;document.querySelector('[data-none]').hidden=false;
+      document.querySelector('[data-count]').innerHTML='<b>0 Cuddle Pros</b> in '+name.replace(/[<>&]/g,'');}}
+  var fb=document.querySelector('[data-filter-box]');if(window.matchMedia('(min-width:861px)').matches)fb.open=true;
+  apply();
 })();
 </script></body>
 </html>

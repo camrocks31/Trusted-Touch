@@ -16,7 +16,7 @@
 <a class="btn so-only" href="{{ url('/join/') }}?role=peer">Join as a Cuddle Peer</a>
 <a class="btn si-only" href="#browse">Browse Peers near you</a> <a class="btn btn-ghost si-only" href="{{ url('/messages/') }}">Messages</a>
 </div>
-<div class="hero-art">{{ m.sofa() }}</div>
+<div class="hero-faces hide-mobile" inert aria-hidden="true">{% for p in (data.peers | selectattr("listed") | selectattr("photo","equalto","everyone") | list)[:3] %}<img src="{{ p.avatar_url }}" alt="">{% endfor %}</div>
 </div>
 </section>
 

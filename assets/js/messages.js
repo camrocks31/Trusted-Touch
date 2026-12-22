@@ -85,6 +85,10 @@
         };
       });
       var form = root.querySelector("[data-compose]");
+      if (form && new URLSearchParams(location.search).get("intro")) {
+        form.querySelector("textarea").value = "Hi! Before booking, could we do a free 15-minute video intro?";
+        form.insertAdjacentHTML("beforebegin", "<p class='note small'><b>Video intros</b> will run inside the app, without sharing phone numbers. In this prototype, ask by message.</p>");
+      }
       if (form) form.addEventListener("submit", function (e) {
         e.preventDefault();
         var text = form.querySelector("textarea").value.trim(); if (!text) return;

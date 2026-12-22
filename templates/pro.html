@@ -4,7 +4,14 @@
 {% block main %}
 {% if not p.listed %}<div class="wrap page"><h1>This profile isn't available</h1><p class="lead">It may be waiting on an ID check, or paused.</p><p><a class="btn" href="{{ url('/find/') }}">Browse others</a></p></div>{% else %}
 <div class="wrap profile" data-profile-slug="{{ p.slug }}">
-<div><img class="photo" src="{{ p.avatar_url }}" alt="Portrait of {{ p.username }}"></div>
+<div class="profile-side"><img class="photo" src="{{ p.avatar_url }}" alt="Portrait of {{ p.username }}">
+<div class="book-card hide-mobile">
+<div><b style="font-size:22px">from ${{ p.rates.m60 }}</b><span class="small muted"> / hour, paid directly to the Pro</span></div>
+<a class="btn btn-block" href="{{ url('/request/') }}?pro={{ p.slug }}" data-needs-account>Request a session</a>
+<a class="btn btn-ghost btn-block" href="{{ url('/messages/thread/') }}?with={{ p.slug }}" data-needs-account>Message</a>
+<a class="small" href="{{ url('/messages/thread/') }}?with={{ p.slug }}&amp;intro=1" data-needs-account>Ask for a free 15-minute video intro →</a>
+<p class="small muted" style="margin:0">{{ p.cancellation }}</p>
+</div></div>
 <div>
 <a class="small" href="{{ url('/find/') }}">← Back to results</a>
 <div class="eyebrow" style="margin-top:16px">Cuddle Pro</div>
@@ -19,10 +26,16 @@
 <div class="rates"><div class="rate"><span>60 min</span><b>${{ p.rates.m60 }}</b></div><div class="rate"><span>90 min</span><b>${{ p.rates.m90 }}</b></div><div class="rate"><span>120 min</span><b>${{ p.rates.m120 }}</b></div></div>
 <h2 style="font-size:20px">Comfortable with</h2>
 <div class="comfort">{% for x in p.comfort %}<span class="badge{% if not x.ok %} badge-plain{% endif %}">{{ x.name }}{% if x.ok %} ✓{% else %}: ask first{% endif %}</span>{% endfor %}</div>
-<h2 style="font-size:20px">Where</h2>
-<p>{{ p.where | join(" · ") }}</p>
+<h2 style="font-size:20px">Session style</h2>
+<p>{{ p.style }}</p>
+<dl class="facts">
+<div><dt>Where</dt><dd>{{ p.where | join(" · ") }}</dd></div>
+<div><dt>The space</dt><dd>{{ p.space }}</dd></div>
+<div><dt>Languages</dt><dd>{{ p.languages }}</dd></div>
+<div><dt>Cancellation</dt><dd>{{ p.cancellation }}</dd></div>
+</dl>
 {% if p.get("review") %}<h2 style="font-size:20px">From a completed session</h2><div class="quote">“{{ p.review.text }}” <span class="muted">· {{ p.review.when }}</span></div>{% endif %}
-<div class="sticky-cta"><div><b style="font-size:18px">from ${{ p.rates.m60 }}</b><div class="small muted">paid directly to the Pro</div></div><a class="btn btn-ghost" href="{{ url('/messages/thread/') }}?with={{ p.slug }}" data-needs-account>Message</a><a class="btn" style="flex:1" href="{{ url('/request/') }}?pro={{ p.slug }}" data-needs-account>Request a session</a></div>
+<div class="sticky-cta hide-desktop"><div><b style="font-size:18px">from ${{ p.rates.m60 }}</b><div class="small muted">paid directly to the Pro</div></div><a class="btn btn-ghost" href="{{ url('/messages/thread/') }}?with={{ p.slug }}" data-needs-account>Message</a><a class="btn" style="flex:1" href="{{ url('/request/') }}?pro={{ p.slug }}" data-needs-account>Request</a></div>
 </div>
 </div>
 {% endif %}
