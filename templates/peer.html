@@ -4,21 +4,22 @@
 {% block title %}{{ p.username }}, Cuddle Peer in {{ p.city_obj.name }}{% endblock %}
 {% block main %}
 {% if not p.listed %}<div class="wrap page"><h1>This profile isn't available</h1><p class="lead">It may be waiting on an ID check, or paused.</p><p><a class="btn" href="{{ url('/find/') }}">Browse others</a></p></div>{% else %}
-<div class="wrap profile">
+<div class="wrap profile" data-profile-slug="{{ p.slug }}">
 <div>{{ m.peer_photo(p) }}</div>
 <div>
 <a class="small" href="{{ url('/peers/') }}">← Back to Cuddle Peers</a>
 <div class="eyebrow" style="margin-top:16px">Cuddle Peer · free, mutual meetups</div>
-<h1>{{ p.username }}</h1>
-<p class="muted">{{ p.pronouns }} · {{ p.city_obj.name }}, {{ p.city_obj.province }} · {{ p.reply }}</p>
+<h1 data-field="username">{{ p.username }}</h1>
+<p class="muted">{{ p.pronouns }} · {{ p.city_obj.name }}, {{ p.city_obj.province }}</p>
+<div class="respond">{% if p.slow %}<span class="badge slow-flag">Rarely replies</span>{% endif %}{% if p.is_new %}<span>New: no messages yet</span>{% else %}<span><b>{{ p.reply_rate }}%</b> of messages answered</span><span>{{ p.reply_label }}</span>{% endif %}<span>{{ p.last_active_label }}</span></div>
 <div class="badges"><span class="badge">ID verified</span><span class="badge">Consent-trained</span>{% if p.photo == "everyone" %}<span class="badge">Photo verified</span>{% endif %}</div>
-<p style="font-size:17px;margin-top:18px">{{ p.bio }}</p>
+<p style="font-size:17px;margin-top:18px" data-field="bio">{{ p.bio }}</p>
 <h2 style="font-size:20px">Comfortable with</h2>
 <div class="comfort">{% for x in p.comfort %}<span class="badge{% if not x.ok %} badge-plain{% endif %}">{{ x.name }}{% if x.ok %} ✓{% else %}: ask first{% endif %}</span>{% endfor %}</div>
 <h2 style="font-size:20px">Open to meeting</h2>
 <p>{{ p.open_to | join(" · ") }}</p>
 <div class="note small">First meets happen in a public place. No money, gifts or favours change hands between Peers.</div>
-<div class="sticky-cta"><a class="btn" style="flex:1" href="{{ url('/join/') }}?role=peer" data-needs-account>Say hi</a></div>
+<div class="sticky-cta"><a class="btn" style="flex:1" href="{{ url('/messages/thread/') }}?with={{ p.slug }}" data-needs-account>Say hi</a></div>
 </div>
 </div>
 {% endif %}

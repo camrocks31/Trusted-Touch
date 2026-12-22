@@ -21,7 +21,7 @@
 <a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
 <div class="header-actions">
 <span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
-<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" href="/Trusted-Touch/messages/">Messages</a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
 </div>
 </div>
 </header>
@@ -30,25 +30,26 @@
 <a href="/Trusted-Touch/peers/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M12 17c.8-1.6 2.3-2.5 4-2.5 2.5 0 5 1.5 6 4.5"/></svg>Peers</a>
 <a href="/Trusted-Touch/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M8 10h8M8 14h5"/></svg>How it works</a>
 <a class="signed-out" href="/Trusted-Touch/join/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Join free</a>
+<a class="signed-in" hidden href="/Trusted-Touch/messages/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</a>
 <a class="signed-in" hidden data-home href="/Trusted-Touch/dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
 </nav><main id="main"><div class="session-screen">
 <div class="app" style="text-align:center">
 <div data-live>
 <span class="status-pill">Checked in at 2:02 pm</span>
 <p class="muted" style="margin:20px 0 0">Session with</p>
-<h1 style="font-size:30px">Nadia R.</h1>
+<h1 style="font-size:30px" data-sess-pro>QuietCouchNadia</h1>
 <div class="ring">
 <svg width="240" height="240" viewBox="0 0 220 220" role="img" aria-label="Session progress"><circle cx="110" cy="110" r="96" fill="#fff"/><circle cx="110" cy="110" r="96" fill="none" stroke="#CFE5E1" stroke-width="12"/><circle data-arc cx="110" cy="110" r="96" fill="none" stroke="#1D6F6A" stroke-width="12" stroke-linecap="round" stroke-dasharray="362 604" transform="rotate(-90 110 110)"/></svg>
 <div class="ring-label"><b data-clock>36:00</b><span class="muted">left · ends 3:32 pm</span></div>
 </div>
-<div class="panel" style="text-align:left;display:flex;gap:12px;margin-bottom:18px"><span style="color:var(--brand)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>If you haven't checked out by <b data-alert>4:02 pm</b>, we text <b>Sam</b> your session details.</span></div>
+<div class="panel" style="text-align:left;display:flex;gap:12px;margin-bottom:18px"><span style="color:var(--brand)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>If you haven't checked out by <b data-alert>4:02 pm</b>, we text <b>your trusted contact</b> your session details.</span></div>
 <button class="btn btn-block" type="button" data-checkout>Check out</button>
 <button class="btn btn-ghost btn-block" type="button" style="margin-top:10px" data-extend>Extend 30 min</button>
 <p class="small muted" style="margin-top:14px">Not an emergency service. In an emergency, call 911.</p>
 </div>
 <div data-review hidden style="text-align:left">
-<div class="feedback right" style="margin-bottom:18px">Checked out. Sam won't be contacted.</div>
-<h1 style="font-size:26px">How was your session with Nadia?</h1>
+<div class="feedback right" style="margin-bottom:18px">Checked out. Your trusted contact won't be contacted.</div>
+<h1 style="font-size:26px">How was your session with <span data-sess-pro>QuietCouchNadia</span>?</h1>
 <div class="chip-row" data-group="stars" style="margin:12px 0 20px"><button class="chip" type="button" aria-pressed="false">★</button><button class="chip" type="button" aria-pressed="false">★★</button><button class="chip" type="button" aria-pressed="false">★★★</button><button class="chip" type="button" aria-pressed="false">★★★★</button><button class="chip" type="button" aria-pressed="true">★★★★★</button></div>
 <h2 style="font-size:17px">Did they ask before changing anything?</h2>
 <div class="chip-row" data-group="asked" style="margin-bottom:20px"><button class="chip" type="button" aria-pressed="true">Yes, every time</button><button class="chip" type="button" aria-pressed="false">Mostly</button><button class="chip" type="button" aria-pressed="false">No</button></div>
@@ -70,6 +71,7 @@
 <script src="/Trusted-Touch/assets/js/site.js"></script>
 <script>
 (function(){
+  var b=TT.readJSON('tt_last_request',null);if(b){document.querySelectorAll('[data-sess-pro]').forEach(function(e){e.textContent=b.pro;});}
   var left=36*60,total=90*60,ends=[15,32],alert=[16,2];
   var clock=document.querySelector('[data-clock]'),arc=document.querySelector('[data-arc]');
   function fmt(t){var h=t[0]>12?t[0]-12:t[0];return h+':'+String(t[1]).padStart(2,'0')+' pm';}

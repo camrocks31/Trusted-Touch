@@ -1,9 +1,9 @@
 # Each course is a recipe: which modules, how many questions to draw, pass mark.
 modules:
-  core: { title: "Core: platonic touch, consent and safety", minutes: 5 }
-  client: { title: "Booking a Pro", minutes: 3 }
-  peer: { title: "Peer meetups", minutes: 5 }
-  pro: { title: "Running a practice", minutes: 150 }
+  core: { title: "Core: platonic touch, consent and safety", length: "About 5 minutes" }
+  client: { title: "Booking a Pro", length: "About 3 minutes" }
+  peer: { title: "Peer meetups", length: "About 5 minutes" }
+  pro: { title: "Running a practice", length: "2–3 hours" }
 
 courses:
   client:

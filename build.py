@@ -6,6 +6,7 @@ Usage:  python3 build.py            (links prefixed with /Trusted-Touch for GitH
         python3 build.py --local    (links from /, for previewing with a local server)
 """
 import json, shutil, sys
+from datetime import date
 from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -27,14 +28,45 @@ NoDates.yaml_implicit_resolvers = {k: [r for r in v if r[0] != "tag:yaml.org,200
 
 data = {p.stem: yaml.load(p.read_text(), Loader=NoDates) for p in sorted((ROOT / "data").glob("*.yml"))}
 cities = {c["slug"]: c for c in data["cities"]}
+TODAY = date.today()
+
+
+def ago(d):
+    days = (TODAY - date.fromisoformat(d)).days
+    if days <= 0: return "today"
+    if days == 1: return "yesterday"
+    if days < 14: return f"{days} days ago"
+    if days < 60: return f"{days // 7} weeks ago"
+    if days < 365: return f"{days // 30} months ago"
+    return "over a year ago"
+
+
+def reply_label(h):
+    if h is None: return "New: no replies yet"
+    if h < 1.5: return "Usually replies within an hour"
+    if h < 24: return f"Usually replies within {round(h)} hours"
+    if h < 48: return "Usually replies within a day"
+    return f"Usually replies within {round(h / 24)} days"
+
+
 for m in data["members"]:
     m["city_obj"] = cities[m["city"]]
+    acct = m["account"]
+    m["days_inactive"] = (TODAY - date.fromisoformat(acct["last_active"])).days
+    m["dormant"] = m["days_inactive"] >= 365
+    if m["dormant"] and acct["status"] == "active":
+        acct["status"] = "dormant"
+    m["last_active_label"] = "Active " + ago(acct["last_active"])
+    if "reply_time" in m:
+        m["reply_label"] = reply_label(m["reply_time"])
+        m["is_new"] = m["reply_time"] is None
+        m["slow"] = m.get("reply_rate") is not None and m["reply_rate"] < 50 and m["reply_time"] is not None
     m["comfort"] = [{"name": c[0], "ok": c[1]} for c in m.get("comfort", [])]
     m["avatar_url"] = BASE + f"/assets/img/avatars/{m['slug']}.svg"
     m["listed"] = m["account"]["status"] == "active" and m["account"]["verified"]
-data["pros"] = [m for m in data["members"] if m["role"] == "pro"]
-data["peers"] = [m for m in data["members"] if m["role"] == "peer"]
-data["pros_public"] = [{k: p[k] for k in ("slug", "username", "reply", "rates")} for p in data["pros"] if p["listed"]]
+data["pros"] = sorted([m for m in data["members"] if m["role"] == "pro"], key=lambda m: (-(m["reply_rate"] if m.get("reply_time") is not None else 60), m["km"]))
+data["peers"] = sorted([m for m in data["members"] if m["role"] == "peer"], key=lambda m: (-(m["reply_rate"] if m.get("reply_time") is not None else 60), m["km"]))
+data["pros_public"] = [{k: p[k] for k in ("slug", "username", "reply_label", "rates")} for p in data["pros"] if p["listed"]]
 for c in data["cities"]:
     c["pros"] = [p for p in data["pros"] if p["city"] == c["slug"] and p["listed"]]
     c["peers"] = [p for p in data["peers"] if p["city"] == c["slug"] and p["listed"]]
@@ -90,11 +122,15 @@ shutil.copytree(ROOT / "assets", OUT / "assets")
 (OUT / "assets" / "img" / "avatars").mkdir(parents=True, exist_ok=True)
 for m in data["members"]:
     (OUT / "assets" / "img" / "avatars" / f"{m['slug']}.svg").write_text(avatar.svg(m["avatar"]))
+(OUT / "assets" / "img" / "avatars" / "new-member.svg").write_text(
+    avatar.svg({"skin": 3, "hair": "buzz", "hair_color": "#5B6472", "shirt": "#B5D8D2", "bg": "#E6F2F0", "extras": []}))
 (OUT / "assets" / "data").mkdir(exist_ok=True)
 (OUT / "assets" / "data" / "members.json").write_text(json.dumps(
-    [{k: m.get(k) for k in ("slug", "username", "name", "first", "role", "avatar_url", "reply_rate")} | {"city": m["city_obj"]["name"], "status": m["account"]["status"]}
+    [{k: m.get(k) for k in ("slug", "username", "name", "first", "role", "avatar_url", "reply_rate", "reply_label",
+                          "last_active_label", "bio", "city", "comfort", "rates", "where", "open_to", "photo", "dormant")}
+     | {"city_name": m["city_obj"]["name"], "status": m["account"]["status"]}
      for m in data["members"]], ensure_ascii=False))
-for name in ("questions", "courses", "rules"):
+for name in ("questions", "courses", "rules", "messages"):
     (OUT / "assets" / "data" / f"{name}.json").write_text(json.dumps(data[name], ensure_ascii=False))
 (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
 (OUT / ".nojekyll").write_text("")

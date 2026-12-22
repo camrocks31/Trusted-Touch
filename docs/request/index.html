@@ -21,7 +21,7 @@
 <a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
 <div class="header-actions">
 <span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
-<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" href="/Trusted-Touch/messages/">Messages</a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
 </div>
 </div>
 </header>
@@ -30,6 +30,7 @@
 <a href="/Trusted-Touch/peers/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M12 17c.8-1.6 2.3-2.5 4-2.5 2.5 0 5 1.5 6 4.5"/></svg>Peers</a>
 <a href="/Trusted-Touch/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M8 10h8M8 14h5"/></svg>How it works</a>
 <a class="signed-out" href="/Trusted-Touch/join/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Join free</a>
+<a class="signed-in" hidden href="/Trusted-Touch/messages/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</a>
 <a class="signed-in" hidden data-home href="/Trusted-Touch/dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
 </nav><main id="main"><div class="app">
 <a class="small" href="/Trusted-Touch/find/" data-back>← Back</a>
@@ -58,7 +59,7 @@
 <a class="btn btn-block" style="margin-top:18px" href="/Trusted-Touch/session/">Preview session day (check-in)</a>
 </div>
 </div>
-<script type="application/json" id="pros-json">[{"rates": {"m120": 170, "m60": 90, "m90": 130}, "reply": "replies in ~3 h", "slug": "nadia-r", "username": "QuietCouchNadia"}, {"rates": {"m120": 150, "m60": 80, "m90": 115}, "reply": "replies in ~1 day", "slug": "marcus-t", "username": "BoardGameMarcus"}, {"rates": {"m120": 175, "m60": 95, "m90": 135}, "reply": "new this month", "slug": "priya-k", "username": "SlowSundayPriya"}, {"rates": {"m120": 200, "m60": 110, "m90": 155}, "reply": "replies in ~2 h", "slug": "tomas-v", "username": "WeightedBlanketTomas"}, {"rates": {"m120": 180, "m60": 100, "m90": 140}, "reply": "replies in ~5 h", "slug": "aiyana-w", "username": "MorningTeaAiyana"}, {"rates": {"m120": 170, "m60": 95, "m90": 135}, "reply": "replies in ~4 h", "slug": "jun-l", "username": "BackToBackJun"}, {"rates": {"m120": 160, "m60": 85, "m90": 120}, "reply": "replies in ~6 h", "slug": "daniel-o", "username": "BearHugDan"}, {"rates": {"m120": 185, "m60": 100, "m90": 145}, "reply": "replies in ~1 h", "slug": "sofia-m", "username": "PorchSwingSofia"}, {"rates": {"m120": 155, "m60": 85, "m90": 120}, "reply": "replies in ~1 day", "slug": "ruth-a", "username": "KnittingRuth"}]</script>
+<script type="application/json" id="pros-json">[{"rates": {"m120": 200, "m60": 110, "m90": 155}, "reply_label": "Usually replies within 2 hours", "slug": "tomas-v", "username": "WeightedBlanketTomas"}, {"rates": {"m120": 185, "m60": 100, "m90": 145}, "reply_label": "Usually replies within an hour", "slug": "sofia-m", "username": "PorchSwingSofia"}, {"rates": {"m120": 170, "m60": 90, "m90": 130}, "reply_label": "Usually replies within 3 hours", "slug": "nadia-r", "username": "QuietCouchNadia"}, {"rates": {"m120": 170, "m60": 95, "m90": 135}, "reply_label": "Usually replies within 4 hours", "slug": "jun-l", "username": "BackToBackJun"}, {"rates": {"m120": 180, "m60": 100, "m90": 140}, "reply_label": "Usually replies within 5 hours", "slug": "aiyana-w", "username": "MorningTeaAiyana"}, {"rates": {"m120": 160, "m60": 85, "m90": 120}, "reply_label": "Usually replies within 6 hours", "slug": "daniel-o", "username": "BearHugDan"}, {"rates": {"m120": 150, "m60": 80, "m90": 115}, "reply_label": "Usually replies within a day", "slug": "marcus-t", "username": "BoardGameMarcus"}, {"rates": {"m120": 155, "m60": 85, "m90": 120}, "reply_label": "Usually replies within a day", "slug": "ruth-a", "username": "KnittingRuth"}, {"rates": {"m120": 175, "m60": 95, "m90": 135}, "reply_label": "New: no replies yet", "slug": "priya-k", "username": "SlowSundayPriya"}, {"rates": {"m120": 140, "m60": 75, "m90": 105}, "reply_label": "Usually replies within 3 days", "slug": "luca-f", "username": "LateReplyLuca"}]</script>
 </main>
 <footer class="site-footer">
 <div class="wrap">
@@ -75,12 +76,12 @@
   var slug=new URLSearchParams(location.search).get('pro')||'nadia-r';
   var p=pros.find(function(x){return x.slug===slug;})||pros[0];
   document.querySelectorAll('[data-pro-name],[data-pro-first]').forEach(function(e){e.textContent=p.username;});
-  document.querySelector('[data-pro-reply]').textContent=p.reply.charAt(0).toUpperCase()+p.reply.slice(1);
+  document.querySelector('[data-pro-reply]').textContent=p.reply_label;
   document.querySelector('[data-back]').href=TT.base+'/pros/'+p.slug+'/';
   var L=[[60,p.rates.m60],[90,p.rates.m90],[120,p.rates.m120]];
   document.querySelector('[data-lengths]').innerHTML=L.map(function(l){return '<button class="chip" type="button" aria-pressed="'+(l[0]===90)+'" data-price="'+l[1]+'"><span class="small">'+l[0]+' min</span><b>$'+l[1]+'</b></button>';}).join('');
   document.querySelector('[data-total]').textContent='$'+p.rates.m90;
-  document.querySelector('[data-request]').addEventListener('submit',function(e){e.preventDefault();this.hidden=true;document.querySelector('[data-sent]').hidden=false;window.scrollTo(0,0);});
+  document.querySelector('[data-request]').addEventListener('submit',function(e){e.preventDefault();var pick=function(g){var c=document.querySelector('[data-group="'+g+'"] [aria-pressed="true"]');return c?[].map.call(c.childNodes,function(n){return n.textContent.trim();}).filter(Boolean).join(' '):'';};try{localStorage.setItem('tt_last_request',JSON.stringify({pro:p.username,slug:p.slug,day:pick('day'),time:pick('time'),mins:parseInt(pick('len'))}));}catch(x){}this.hidden=true;document.querySelector('[data-sent]').hidden=false;window.scrollTo(0,0);});
 })();
 </script></body>
 </html>

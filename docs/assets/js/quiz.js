@@ -21,6 +21,8 @@
     var marks = bar.querySelectorAll("span");
     var mark = 0;
     var i = 0;
+    var total = steps.length * 2;
+    function label(what) { document.querySelector("[data-step-label]").textContent = "Part " + (mark + 1) + " of " + total + " · " + what; }
     next();
 
     function next() {
@@ -32,22 +34,27 @@
 
     function lesson(step, cont) {
       var mod = courses.modules[step.module];
-      var html = "<h2 style='font-size:22px'>" + esc(mod.title) + "</h2><p class='muted'>About " + mod.minutes + " minutes</p>";
-      if (step.module === "core") {
-        html += rules.groups.filter(function (g) { return g.id !== "peers"; }).map(function (g) {
-          return "<div class='rule-group' style='margin-bottom:12px'><h3>" + esc(g.title) + "</h3><ul>" +
-            g.rules.map(function (r) { return "<li>" + esc(r.text) + "</li>"; }).join("") + "</ul></div>";
-        }).join("");
-      } else if (step.module === "peer") {
-        var g = rules.groups.filter(function (x) { return x.id === "peers"; })[0];
-        html += "<div class='rule-group'><h3>" + esc(g.title) + "</h3><ul>" + g.rules.map(function (r) { return "<li>" + esc(r.text) + "</li>"; }).join("") + "</ul></div>";
-      } else {
-        html += "<div class='todo'>[Lesson content for this module comes from the course outline doc. Prototype shows the quiz only.]</div>";
+      label("Lesson: " + mod.title);
+      var cards;
+      if (step.module === "core") cards = rules.groups.filter(function (g) { return g.id !== "peers"; });
+      else if (step.module === "peer") cards = rules.groups.filter(function (g) { return g.id === "peers"; });
+      else cards = [{ title: mod.title, rules: [], todo: true }];
+      var k = 0;
+      show();
+      function show() {
+        var g = cards[k];
+        var html = "<h2 style='font-size:22px'>" + esc(mod.title) + "</h2><p class='muted'>" + esc(mod.length) +
+          (cards.length > 1 ? " · card " + (k + 1) + " of " + cards.length : "") + "</p>" +
+          "<div class='rule-group lesson-card'><h3>" + esc(g.title) + "</h3>" +
+          (g.todo ? "<div class='todo'>[Lesson content for this module comes from the course outline doc. Prototype shows the quiz only.]</div>" :
+            "<ul>" + g.rules.map(function (r) { return "<li>" + esc(r.text) + "</li>"; }).join("") + "</ul>") + "</div>" +
+          "<div style='display:flex;gap:10px;margin-top:18px'>" + (k > 0 ? "<button class='btn btn-ghost' data-back>Back</button>" : "") +
+          "<button class='btn' style='flex:1' data-go>" + (k < cards.length - 1 ? "Next" : "Start the quiz") + "</button></div>";
+        stage.innerHTML = html;
+        stage.querySelector("[data-go]").onclick = function () { if (k < cards.length - 1) { k++; show(); } else cont(); };
+        var bk = stage.querySelector("[data-back]"); if (bk) bk.onclick = function () { k--; show(); };
+        window.scrollTo(0, 0);
       }
-      html += "<button class='btn btn-block' style='margin-top:18px' data-go>Start the quiz</button>";
-      stage.innerHTML = html;
-      stage.querySelector("[data-go]").onclick = cont;
-      window.scrollTo(0, 0);
     }
 
     function quiz(step, cont) {
@@ -55,6 +62,7 @@
       var draw = shuffle(pool).slice(0, Math.min(step.draw, pool.length));
       var queue = draw.slice();
       var right = 0;
+      label("Quiz: " + courses.modules[step.module].title);
       ask();
       function ask() {
         if (!queue.length) return cont();
@@ -70,9 +78,14 @@
             stage.querySelectorAll(".answer").forEach(function (x) { x.disabled = true; });
             b.classList.add(o.correct ? "right" : "wrong");
             b.querySelector("b").textContent = o.correct ? "✓" : "✕";
-            if (o.correct) right++; else queue.push(q); // wrong answers come back later in the same attempt
+            if (o.correct) right++; else {
+              queue.push(q); // wrong answers come back later in the same attempt
+              stage.querySelectorAll(".answer").forEach(function (x) {
+                if (opts[+x.dataset.k].correct) { x.classList.add("right"); x.querySelector("b").textContent = "✓"; }
+              });
+            }
             stage.querySelector("[data-fb]").innerHTML = "<div class='feedback " + (o.correct ? "right" : "wrong") + "'>" +
-              (o.correct ? "Right. " : "Not quite. ") + esc(o.why) + (o.correct ? "" : " This question will come back.") +
+              (o.correct ? "Right. " + esc(o.why) : "Not quite. " + esc(o.why) + " The right answer is marked in green. This question will come back.") +
               "</div><button class='btn btn-block' style='margin-top:14px' data-next>Next</button>";
             stage.querySelector("[data-next]").onclick = ask;
           };

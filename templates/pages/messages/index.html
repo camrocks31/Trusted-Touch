@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Messages{% endblock %}
+{% block main %}
+<div class="app">
+<h1 style="font-size:30px">Messages</h1>
+<div data-messages="inbox"><p class="muted">Loading…</p></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url('/assets/js/messages.js') }}"></script>{% endblock %}

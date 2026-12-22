@@ -21,7 +21,7 @@
 <a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
 <div class="header-actions">
 <span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
-<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" href="/Trusted-Touch/messages/">Messages</a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
 </div>
 </div>
 </header>
@@ -30,6 +30,7 @@
 <a href="/Trusted-Touch/peers/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M12 17c.8-1.6 2.3-2.5 4-2.5 2.5 0 5 1.5 6 4.5"/></svg>Peers</a>
 <a href="/Trusted-Touch/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M8 10h8M8 14h5"/></svg>How it works</a>
 <a class="signed-out" href="/Trusted-Touch/join/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Join free</a>
+<a class="signed-in" hidden href="/Trusted-Touch/messages/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</a>
 <a class="signed-in" hidden data-home href="/Trusted-Touch/dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
 </nav><main id="main"><div class="admin-wrap" style="max-width:900px">
 <div class="note" data-admin-gate>This area is for admins. <a href="/Trusted-Touch/signin/">Sign in as the God admin</a> to see it. (Prototype: in the real product this page would not load at all for other accounts.)</div>
@@ -42,7 +43,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <div class="who" style="margin:16px 0 8px"><img src="/Trusted-Touch/assets/img/avatars/aiyana-w.svg" alt="" width="72" height="72" style="border-radius:50%"><div><h1 style="font-size:30px;margin:0">MorningTeaAiyana</h1><span class="muted">Pro · she/her · Burnaby</span> <span class="status status-active">Active</span></div></div>
 
 <div class="admin-actions" style="margin:18px 0 28px">
-<a class="btn btn-sm" href="#" data-impersonate="aiyana-w" data-landing="/dashboard/">Impersonate (read-only)</a><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/pros/aiyana-w/">Public profile</a><button class="btn btn-sm btn-quiet" type="button" data-proto>Edit profile</button>
+<a class="btn btn-sm" href="#" data-impersonate="aiyana-w" data-landing="/dashboard/">Impersonate (read-only)</a><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/pros/aiyana-w/">Public profile</a><a class="btn btn-sm btn-quiet" href="/Trusted-Touch/profile/edit/?member=aiyana-w">Edit profile</a>
 <button class="btn btn-sm btn-quiet" type="button" data-proto>Resend ID check</button>
 <button class="btn btn-sm btn-quiet" type="button" data-proto>Reset course attempts</button>
 <button class="btn btn-sm btn-quiet" type="button" data-proto>Send password reset</button>
@@ -55,13 +56,13 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <dt>Username</dt><dd>MorningTeaAiyana</dd>
 <dt>Email</dt><dd>aiyana.w@example.com</dd>
 <dt>Joined</dt><dd>2026-09-30</dd>
-<dt>Last active</dt><dd>today</dd>
+<dt>Last active</dt><dd>2026-12-21 (today)</dd>
 </dl></div>
 <div class="rule-group"><h2>Trust and safety</h2><dl class="kv">
 <dt>ID check</dt><dd>Passed</dd>
 <dt>Course</dt><dd>Passed 2026-10-01</dd>
 <dt>Reports about them</dt><dd>0</dd>
-<dt>Reply rate</dt><dd>93%</dd><dt>Sessions</dt><dd>37</dd></dl></div>
+<dt>Reply rate</dt><dd>93% · Usually replies within 5 hours</dd><dt>Sessions</dt><dd>37</dd></dl></div>
 </div>
 
 <div class="rule-group" style="margin-top:16px"><h2>Recent admin activity on this account</h2>

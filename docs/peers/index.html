@@ -21,7 +21,7 @@
 <a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/" aria-current="page">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
 <div class="header-actions">
 <span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
-<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" href="/Trusted-Touch/messages/">Messages</a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
 </div>
 </div>
 </header>
@@ -30,6 +30,7 @@
 <a href="/Trusted-Touch/peers/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M12 17c.8-1.6 2.3-2.5 4-2.5 2.5 0 5 1.5 6 4.5"/></svg>Peers</a>
 <a href="/Trusted-Touch/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M8 10h8M8 14h5"/></svg>How it works</a>
 <a class="signed-out" href="/Trusted-Touch/join/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Join free</a>
+<a class="signed-in" hidden href="/Trusted-Touch/messages/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</a>
 <a class="signed-in" hidden data-home href="/Trusted-Touch/dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
 </nav><main id="main"><section class="hero">
 <div class="wrap hero-grid">
@@ -41,43 +42,44 @@
 <div class="card split-card tint" style="padding:18px"><b>Cuddle Peer</b><span class="small">Free and mutual. Both people verified and trained.</span></div>
 <div class="card split-card" style="padding:18px"><b>Cuddle Pro</b><span class="small">Paid. A trained professional runs the session. <a href="/Trusted-Touch/for-clients/">Book a Pro</a></span></div>
 </div>
-<a class="btn" href="/Trusted-Touch/join/?role=peer">Join as a Cuddle Peer</a>
+<a class="btn so-only" href="/Trusted-Touch/join/?role=peer">Join as a Cuddle Peer</a>
+<a class="btn si-only" href="#browse">Browse Peers near you</a> <a class="btn btn-ghost si-only" href="/Trusted-Touch/messages/">Messages</a>
 </div>
 <div class="hero-art"><svg viewBox="0 0 340 300" fill="none" stroke="#1F2A37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="206" width="260" height="64" rx="24" fill="#E6F2F0"/><rect x="28" y="168" width="44" height="102" rx="18" fill="#E6F2F0"/><rect x="268" y="168" width="44" height="102" rx="18" fill="#E6F2F0"/><path d="M84 214c0-46 20-82 46-82s46 36 46 82z" fill="#1D6F6A"/><circle cx="130" cy="94" r="28" fill="#F4B860"/><path d="M168 214c0-44 20-78 46-78s46 34 46 78z" fill="#F6D9D0"/><circle cx="214" cy="98" r="27" fill="#F4B860"/><path d="M150 150c22-14 50-16 78-2" stroke="#1D6F6A" stroke-width="14"/><path d="M150 150c22-14 50-16 78-2" stroke-width="3" fill="none"/></svg></div>
 </div>
 </section>
 
-<section class="section section-alt">
+<section class="section section-alt" id="browse">
 <div class="wrap">
 <div class="section-head"><h2>9 Cuddle Peers near you</h2><p class="muted so-only">Peers who keep their photo members-only show a lock until you join. Everyone shows a username, never a real name.</p></div>
 <div class="peer-grid">
-<a class="peer-card" href="/Trusted-Touch/peers/alex-p/" data-city="langley-bc">
-<img class="photo " src="/Trusted-Touch/assets/img/avatars/alex-p.svg" alt="" loading="lazy">
-<div class="info"><b>MovieNightAlex</b><div class="small">Movie nights, big on hugs.</div><div class="small muted">Langley · 2 km</div><span class="badge">Photo verified</span></div>
+<a class="peer-card" href="/Trusted-Touch/peers/ravi-s/" data-city="vancouver-bc">
+<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/ravi-s.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#F4E3C1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
+<div class="info"><b>NewInTownRavi</b><div class="small">Recently moved here. Looking for friendly, calm company while I find my feet.</div><div class="small muted">Vancouver · 5 km · Active today</div><div class="small">Replies to 99%</div><span class="badge badge-plain">Photo: members only</span></div>
 </a><a class="peer-card" href="/Trusted-Touch/peers/mei-c/" data-city="surrey-bc">
 <img class="photo " src="/Trusted-Touch/assets/img/avatars/mei-c.svg" alt="" loading="lazy">
-<div class="info"><b>TeaAndQuiet</b><div class="small">Quiet, calm, loves tea.</div><div class="small muted">Surrey · 8 km</div><span class="badge">Photo verified</span></div>
-</a><a class="peer-card" href="/Trusted-Touch/peers/jordan-s/" data-city="langley-bc">
-<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/jordan-s.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#F4E3C1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
-<div class="info"><b>CoffeeFirstJ</b><div class="small">New to this, coffee first.</div><div class="small muted">Langley · 4 km</div><span class="badge badge-plain">Photo: members only</span></div>
-</a><a class="peer-card" href="/Trusted-Touch/peers/hana-y/" data-city="abbotsford-bc">
-<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/hana-y.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#E6F2F0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
-<div class="info"><b>LongWalksHana</b><div class="small">Walks and couch time.</div><div class="small muted">Abbotsford · 19 km</div><span class="badge badge-plain">Photo: members only</span></div>
+<div class="info"><b>TeaAndQuiet</b><div class="small">Quiet, calm, loves tea.</div><div class="small muted">Surrey · 8 km · Active yesterday</div><div class="small">Replies to 97%</div><span class="badge">Photo verified</span></div>
 </a><a class="peer-card" href="/Trusted-Touch/peers/sam-k/" data-city="vancouver-bc">
 <img class="photo " src="/Trusted-Touch/assets/img/avatars/sam-k.svg" alt="" loading="lazy">
-<div class="info"><b>PuzzleSam</b><div class="small">Software dev who forgets to touch grass. Puzzles, documentaries, a good hug.</div><div class="small muted">Vancouver · 3 km</div><span class="badge">Photo verified</span></div>
-</a><a class="peer-card" href="/Trusted-Touch/peers/leilani-k/" data-city="burnaby-bc">
-<img class="photo " src="/Trusted-Touch/assets/img/avatars/leilani-k.svg" alt="" loading="lazy">
-<div class="info"><b>UkuleleLei</b><div class="small">Beach walks, ukulele, and the occasional nap.</div><div class="small muted">Burnaby · 7 km</div><span class="badge">Photo verified</span></div>
-</a><a class="peer-card" href="/Trusted-Touch/peers/oluwaseun-a/" data-city="surrey-bc">
-<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/oluwaseun-a.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#E6F2F0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
-<div class="info"><b>SundayFootySeun</b><div class="small">Football on Sundays, cooking every other day. Big hugger, small talker.</div><div class="small muted">Surrey · 10 km</div><span class="badge badge-plain">Photo: members only</span></div>
-</a><a class="peer-card" href="/Trusted-Touch/peers/ravi-s/" data-city="vancouver-bc">
-<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/ravi-s.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#F4E3C1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
-<div class="info"><b>NewInTownRavi</b><div class="small">Recently moved here. Looking for friendly, calm company while I find my feet.</div><div class="small muted">Vancouver · 5 km</div><span class="badge badge-plain">Photo: members only</span></div>
+<div class="info"><b>PuzzleSam</b><div class="small">Software dev who forgets to touch grass. Puzzles, documentaries, a good hug.</div><div class="small muted">Vancouver · 3 km · Active today</div><div class="small">Replies to 94%</div><span class="badge">Photo verified</span></div>
 </a><a class="peer-card" href="/Trusted-Touch/peers/bea-r/" data-city="langley-bc">
 <img class="photo " src="/Trusted-Touch/assets/img/avatars/bea-r.svg" alt="" loading="lazy">
-<div class="info"><b>PlantHoarderBea</b><div class="small">Art school dropout, plant hoarder, great listener.</div><div class="small muted">Langley · 6 km</div><span class="badge">Photo verified</span></div>
+<div class="info"><b>PlantHoarderBea</b><div class="small">Art school dropout, plant hoarder, great listener.</div><div class="small muted">Langley · 6 km · Active today</div><div class="small">Replies to 93%</div><span class="badge">Photo verified</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/alex-p/" data-city="langley-bc">
+<img class="photo " src="/Trusted-Touch/assets/img/avatars/alex-p.svg" alt="" loading="lazy">
+<div class="info"><b>MovieNightAlex</b><div class="small">Movie nights, big on hugs.</div><div class="small muted">Langley · 2 km · Active today</div><div class="small">Replies to 92%</div><span class="badge">Photo verified</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/leilani-k/" data-city="burnaby-bc">
+<img class="photo " src="/Trusted-Touch/assets/img/avatars/leilani-k.svg" alt="" loading="lazy">
+<div class="info"><b>UkuleleLei</b><div class="small">Beach walks, ukulele, and the occasional nap.</div><div class="small muted">Burnaby · 7 km · Active today</div><div class="small">Replies to 90%</div><span class="badge">Photo verified</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/hana-y/" data-city="abbotsford-bc">
+<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/hana-y.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#E6F2F0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
+<div class="info"><b>LongWalksHana</b><div class="small">Walks and couch time.</div><div class="small muted">Abbotsford · 19 km · Active 2 days ago</div><div class="small">Replies to 88%</div><span class="badge badge-plain">Photo: members only</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/jordan-s/" data-city="langley-bc">
+<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/jordan-s.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#F4E3C1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
+<div class="info"><b>CoffeeFirstJ</b><div class="small">New to this, coffee first.</div><div class="small muted">Langley · 4 km · Active today</div><div class="small">Replies to 75%</div><span class="badge badge-plain">Photo: members only</span></div>
+</a><a class="peer-card" href="/Trusted-Touch/peers/oluwaseun-a/" data-city="surrey-bc">
+<img class="photo si-only " src="/Trusted-Touch/assets/img/avatars/oluwaseun-a.svg" alt="" loading="lazy"><div class="photo locked so-only " style="background:#E6F2F0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members only</span></div>
+<div class="info"><b>SundayFootySeun</b><div class="small">Football on Sundays, cooking every other day. Big hugger, small talker.</div><div class="small muted">Surrey · 10 km · Active yesterday</div><div class="small">Replies to 68%</div><span class="badge badge-plain">Photo: members only</span></div>
 </a></div>
 <div class="so-only"><div class="cta-band" style="margin-top:28px"><div><h2>Join free to see every photo and say hi</h2><p style="margin:6px 0 0">About 10 minutes, including the ID check and consent course.</p></div><a class="btn" href="/Trusted-Touch/join/?role=peer">Join as a Cuddle Peer</a></div>
 </div>

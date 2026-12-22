@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block main %}
+<div class="app">
+<a class="small" href="{{ url('/dashboard/') }}" data-back>← My account</a>
+<h1 style="font-size:30px;margin-top:12px">Edit profile</h1>
+<p class="muted small" data-admin-note hidden>You're editing another member's profile as an admin. This change is recorded in the audit log.</p>
+<div data-need-signin class="note" hidden>Sign in to edit your profile. <a href="{{ url('/signin/') }}">Sign in</a></div>
+<form data-edit hidden novalidate>
+<div class="feedback wrong" data-errors hidden style="margin-bottom:16px"></div>
+<div class="who" style="margin-bottom:18px"><img data-img src="" alt="" width="72" height="72" style="border-radius:50%"><p class="small muted" style="margin:0">Photo must match your ID selfie. Photo uploads come with the real app.</p></div>
+<div class="form-row"><label for="e-username">Username</label><input class="field" id="e-username" maxlength="20"></div>
+<div class="form-row"><label for="e-bio">About you</label><textarea class="field" id="e-bio" maxlength="280"></textarea><p class="small muted" style="margin:6px 0 0">Up to 280 characters. No phone numbers, social handles or health claims.</p></div>
+<div class="form-row"><label for="e-city">City</label><select class="field" id="e-city">{% for c in data.cities %}<option value="{{ c.slug }}">{{ c.name }}, {{ c.province }}</option>{% endfor %}</select></div>
+<fieldset class="form-row" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Comfortable with</legend>
+<p class="small muted" style="margin:0 0 8px">Tap to cycle: not listed → fine ✓ → ask first.</p>
+<div class="chip-row" data-comfort>{% for c in ["Side by side","Holding hands","Hugs","Spooning","Head on shoulder","Back to back"] %}<button class="chip" type="button" data-name="{{ c }}" data-state="off">{{ c }}</button>{% endfor %}</div></fieldset>
+<div data-pro-only hidden>
+<fieldset class="form-row" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Rates (CAD)</legend>
+<div class="grid-3" style="gap:8px">{% for m in [60,90,120] %}<div><label for="e-r{{ m }}">{{ m }} min</label><input class="field" id="e-r{{ m }}" type="number" min="0" step="5" inputmode="numeric"></div>{% endfor %}</div></fieldset>
+</div>
+<div data-peer-only hidden>
+<fieldset class="form-row" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Open to meeting</legend>
+<div class="chip-row" data-open>{% for o in ["Women","Men","Non-binary"] %}<button class="chip" type="button" aria-pressed="false" data-name="{{ o }}">{{ o }}</button>{% endfor %}</div></fieldset>
+<fieldset class="form-row role-pick" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Who can see your photo</legend>
+<label><input type="radio" name="photo" value="members"><span><b>Members only</b><br><span class="muted">Visitors who aren't signed in see a lock</span></span></label>
+<label><input type="radio" name="photo" value="everyone"><span><b>Everyone</b><br><span class="muted">Shown to visitors too</span></span></label></fieldset>
+</div>
+<button class="btn btn-block" type="submit">Save changes</button>
+<div class="feedback right" data-saved hidden style="margin-top:14px">Saved. <a data-view-link href="#">See your profile →</a> <span class="small muted">(Prototype: saved in this browser only.)</span></div>
+</form>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  if(!TT.role()){document.querySelector('[data-need-signin]').hidden=false;return;}
+  TT.loadMembers().then(function(list){
+    var target=new URLSearchParams(location.search).get('member'),asAdmin=target&&TT.role()==='admin'&&!TT.impersonating();
+    var m=asAdmin?Object.assign({},list.find(function(x){return x.slug===target;}),TT.overrides()[target]||{}):TT.me(list);
+    if(!m)return; var f=document.querySelector('[data-edit]'),$=function(s){return f.querySelector(s);}; f.hidden=false;
+    if(asAdmin){document.querySelector('[data-admin-note]').hidden=false;document.querySelector('[data-back]').href=TT.base+'/admin/members/'+m.slug+'/';document.querySelector('[data-back]').textContent='← Back to '+m.username;}
+    $('[data-img]').src=m.avatar_url;$('#e-username').value=m.username||'';$('#e-bio').value=m.bio||'';$('#e-city').value=m.city||'langley-bc';
+    var comfort={};(m.comfort||[]).forEach(function(c){comfort[c.name]=c.ok?'ok':'ask';});
+    function paintChip(b){var s=b.dataset.state;b.setAttribute('aria-pressed',s!=='off');b.textContent=b.dataset.name+(s==='ok'?' ✓':s==='ask'?': ask first':'');b.classList.toggle('on',s==='ok');}
+    f.querySelectorAll('[data-comfort] .chip').forEach(function(b){b.dataset.state=comfort[b.dataset.name]||'off';paintChip(b);b.onclick=function(){b.dataset.state={off:'ok',ok:'ask',ask:'off'}[b.dataset.state];paintChip(b);};});
+    if(m.role==='pro'){$('[data-pro-only]').hidden=false;var r=m.rates||{};$('#e-r60').value=r.m60||'';$('#e-r90').value=r.m90||'';$('#e-r120').value=r.m120||'';}
+    if(m.role==='peer'){$('[data-peer-only]').hidden=false;(m.open_to||[]).forEach(function(o){var b=f.querySelector('[data-open] [data-name="'+o+'"]');if(b)b.setAttribute('aria-pressed','true');});
+      f.querySelectorAll('[data-open] .chip').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');};});
+      var ph=f.querySelector('input[name=photo][value="'+(m.photo||'members')+'"]');if(ph)ph.checked=true;}
+    f.addEventListener('submit',function(e){
+      e.preventDefault();var errs=[],u=$('#e-username').value.trim(),bio=$('#e-bio').value.trim();
+      if(!/^[A-Za-z0-9_]{3,20}$/.test(u))errs.push('Username: 3–20 letters, numbers or underscores.');
+      if(/\d{3}[\s.-]?\d{3}[\s.-]?\d{4}|@[A-Za-z0-9_]{2,}|https?:\/\//.test(bio))errs.push('Keep phone numbers, handles and links out of your bio. Contact stays in the app.');
+      var out={username:u,bio:bio,city:$('#e-city').value,comfort:[].slice.call(f.querySelectorAll('[data-comfort] .chip')).filter(function(b){return b.dataset.state!=='off';}).map(function(b){return {name:b.dataset.name,ok:b.dataset.state==='ok'};})};
+      if(m.role==='pro'){out.rates={m60:+$('#e-r60').value,m90:+$('#e-r90').value,m120:+$('#e-r120').value};if(!(out.rates.m60>0&&out.rates.m90>0&&out.rates.m120>0))errs.push('Enter all three rates.');}
+      if(m.role==='peer'){out.open_to=[].slice.call(f.querySelectorAll('[data-open] [aria-pressed="true"]')).map(function(b){return b.dataset.name;});if(!out.open_to.length)errs.push('Pick at least one group you\'re open to meeting.');var ph=f.querySelector('input[name=photo]:checked');out.photo=ph?ph.value:'members';}
+      var box=$('[data-errors]');if(errs.length){box.hidden=false;box.innerHTML='<b>Please fix:</b><ul>'+errs.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';return;}
+      box.hidden=true;TT.saveProfile(m.slug,out);var s=$('[data-saved]');s.hidden=false;
+      var link=$('[data-view-link]');if(m.slug!=='me'&&(m.role==='pro'||m.role==='peer'))link.href=TT.base+(m.role==='pro'?'/pros/':'/peers/')+m.slug+'/';else{link.href=TT.base+'/dashboard/';link.textContent='Back to my account →';}
+    });
+  });
+})();
+</script>{% endblock %}

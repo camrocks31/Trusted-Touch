@@ -1,6 +1,8 @@
 # Every member, one row each. FICTIONAL sample data for the prototype.
 # username: shown publicly everywhere. name: real name, admin-only.
 # role: pro | peer | client | admin
+# account.last_active: date of last sign-in. 12+ months ago = dormant (hidden from search; build.py works it out).
+# reply_rate: % of message requests answered. reply_time: typical hours to reply.
 # avatar: drawn by build.py (no real photos). skin 1-6, hair style, hair colour, shirt colour, extras.
 # Pros, Peers, clients, admin views, city pages and search all read from this one list.
 
@@ -12,7 +14,7 @@
   pronouns: she/her
   city: langley-bc
   km: 3
-  reply: replies in ~3 h
+  reply_time: 3
   reply_rate: 96
   sessions: 48
   repeat: 62
@@ -24,7 +26,7 @@
   bio: Calm, quiet sessions with lots of talking first. I work from a bright home studio with a big couch and plenty of tea.
   review: { text: "Felt safe from the first message. She checked in on every change.", when: Nov }
   avatar: { skin: 3, hair: long, hair_color: "#3B2418", shirt: "#1D6F6A", bg: "#F6D9D0", extras: [earrings] }
-  account: { email: nadia.r@example.com, joined: 2026-09-14, last_active: today, status: active, verified: true, trained: 2026-09-15, reports: 0 }
+  account: { email: nadia.r@example.com, joined: 2026-09-14, last_active: 2026-12-21, status: active, verified: true, trained: 2026-09-15, reports: 0 }
 
 - slug: marcus-t
   username: BoardGameMarcus
@@ -34,7 +36,7 @@
   pronouns: he/him
   city: surrey-bc
   km: 9
-  reply: replies in ~1 day
+  reply_time: 24
   reply_rate: 88
   sessions: 21
   repeat: 48
@@ -46,7 +48,7 @@
   bio: Big on conversation and a relaxed pace. Board games are welcome if you'd like to ease in.
   review: { text: "Easy to talk to, and he explained everything before we started.", when: Oct }
   avatar: { skin: 5, hair: short, hair_color: "#1A1410", shirt: "#F4B860", bg: "#E6F2F0", extras: [beard] }
-  account: { email: marcus.t@example.com, joined: 2026-10-02, last_active: yesterday, status: active, verified: true, trained: 2026-10-03, reports: 0 }
+  account: { email: marcus.t@example.com, joined: 2026-10-02, last_active: 2026-12-20, status: active, verified: true, trained: 2026-10-03, reports: 0 }
 
 - slug: priya-k
   username: SlowSundayPriya
@@ -56,7 +58,7 @@
   pronouns: she/her
   city: abbotsford-bc
   km: 21
-  reply: new this month
+  reply_time: null
   reply_rate: 100
   sessions: 0
   repeat: 0
@@ -67,7 +69,7 @@
   comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, true]]
   bio: New to Trusted Touch. Gentle, unhurried sessions, with as much or as little talking as you like.
   avatar: { skin: 4, hair: bun, hair_color: "#141010", shirt: "#B5D8D2", bg: "#F7F5F2", extras: [] }
-  account: { email: priya.k@example.com, joined: 2026-12-02, last_active: today, status: active, verified: true, trained: 2026-12-04, reports: 0 }
+  account: { email: priya.k@example.com, joined: 2026-12-02, last_active: 2026-12-21, status: active, verified: true, trained: 2026-12-04, reports: 0 }
 
 - slug: tomas-v
   username: WeightedBlanketTomas
@@ -77,7 +79,7 @@
   pronouns: he/him
   city: vancouver-bc
   km: 2
-  reply: replies in ~2 h
+  reply_time: 2
   reply_rate: 99
   sessions: 112
   repeat: 71
@@ -89,7 +91,7 @@
   bio: Former dance teacher. Grounded, playful and very clear about boundaries. Weighted blankets on request.
   review: { text: "The opening talk alone made me relax. Best decision I made this year.", when: Dec }
   avatar: { skin: 2, hair: curly, hair_color: "#2B1A10", shirt: "#1F2A37", bg: "#F4E3C1", extras: [glasses] }
-  account: { email: tomas.v@example.com, joined: 2026-08-20, last_active: today, status: active, verified: true, trained: 2026-08-21, reports: 0 }
+  account: { email: tomas.v@example.com, joined: 2026-08-20, last_active: 2026-12-21, status: active, verified: true, trained: 2026-08-21, reports: 0 }
 
 - slug: aiyana-w
   username: MorningTeaAiyana
@@ -99,7 +101,7 @@
   pronouns: she/her
   city: burnaby-bc
   km: 6
-  reply: replies in ~5 h
+  reply_time: 5
   reply_rate: 93
   sessions: 37
   repeat: 58
@@ -111,7 +113,7 @@
   bio: Slow mornings, warm drinks and quiet company. I'm a good fit if you're nervous about trying this for the first time.
   review: { text: "So patient. I didn't feel rushed once.", when: Nov }
   avatar: { skin: 4, hair: braid, hair_color: "#120E0C", shirt: "#E3B4A6", bg: "#E6F2F0", extras: [earrings] }
-  account: { email: aiyana.w@example.com, joined: 2026-09-30, last_active: today, status: active, verified: true, trained: 2026-10-01, reports: 0 }
+  account: { email: aiyana.w@example.com, joined: 2026-09-30, last_active: 2026-12-21, status: active, verified: true, trained: 2026-10-01, reports: 0 }
 
 - slug: jun-l
   username: BackToBackJun
@@ -121,7 +123,7 @@
   pronouns: they/them
   city: vancouver-bc
   km: 4
-  reply: replies in ~4 h
+  reply_time: 4
   reply_rate: 95
   sessions: 29
   repeat: 55
@@ -133,7 +135,7 @@
   bio: Queer-friendly, neurodivergent-friendly, low-pressure. We can sit back to back and just read if that's what feels good.
   review: { text: "Felt understood without having to explain myself.", when: Dec }
   avatar: { skin: 2, hair: bob, hair_color: "#5B6B8C", shirt: "#F4B860", bg: "#F6D9D0", extras: [] }
-  account: { email: jun.l@example.com, joined: 2026-10-11, last_active: yesterday, status: active, verified: true, trained: 2026-10-12, reports: 0 }
+  account: { email: jun.l@example.com, joined: 2026-10-11, last_active: 2026-12-20, status: active, verified: true, trained: 2026-10-12, reports: 0 }
 
 - slug: daniel-o
   username: BearHugDan
@@ -143,7 +145,7 @@
   pronouns: he/him
   city: coquitlam-bc
   km: 14
-  reply: replies in ~6 h
+  reply_time: 6
   reply_rate: 90
   sessions: 52
   repeat: 60
@@ -155,7 +157,7 @@
   bio: Dad energy, in the best way. Movies, couch time and a big bear hug if you want one.
   review: { text: "Calm and respectful. Asked before every hug.", when: Oct }
   avatar: { skin: 6, hair: bald, hair_color: "#000000", shirt: "#1D6F6A", bg: "#F4E3C1", extras: [beard] }
-  account: { email: daniel.o@example.com, joined: 2026-08-28, last_active: 3 days ago, status: active, verified: true, trained: 2026-08-29, reports: 1 }
+  account: { email: daniel.o@example.com, joined: 2026-08-28, last_active: 2026-12-18, status: active, verified: true, trained: 2026-08-29, reports: 1 }
 
 - slug: sofia-m
   username: PorchSwingSofia
@@ -165,7 +167,7 @@
   pronouns: she/her
   city: surrey-bc
   km: 11
-  reply: replies in ~1 h
+  reply_time: 1
   reply_rate: 98
   sessions: 76
   repeat: 67
@@ -177,7 +179,7 @@
   bio: Bilingual (English and Spanish). Gentle, chatty and big on laughter. My studio has a porch swing for summer sessions.
   review: { text: "Like visiting a kind friend. I left lighter.", when: Dec }
   avatar: { skin: 3, hair: wavy, hair_color: "#6B3A1E", shirt: "#B5D8D2", bg: "#F6D9D0", extras: [] }
-  account: { email: sofia.m@example.com, joined: 2026-09-05, last_active: today, status: active, verified: true, trained: 2026-09-06, reports: 0 }
+  account: { email: sofia.m@example.com, joined: 2026-09-05, last_active: 2026-12-21, status: active, verified: true, trained: 2026-09-06, reports: 0 }
 
 - slug: ruth-a
   username: KnittingRuth
@@ -187,7 +189,7 @@
   pronouns: she/her
   city: langley-bc
   km: 5
-  reply: replies in ~1 day
+  reply_time: 24
   reply_rate: 86
   sessions: 18
   repeat: 72
@@ -199,7 +201,7 @@
   bio: Retired nurse, grandmother of four. Quiet company, knitting optional. Many of my clients are older adults.
   review: { text: "Exactly what my mom needed after Dad passed.", when: Nov }
   avatar: { skin: 1, hair: short-grey, hair_color: "#C9C5BF", shirt: "#E3B4A6", bg: "#E6F2F0", extras: [glasses] }
-  account: { email: ruth.a@example.com, joined: 2026-10-20, last_active: yesterday, status: active, verified: true, trained: 2026-10-21, reports: 0 }
+  account: { email: ruth.a@example.com, joined: 2026-10-20, last_active: 2026-12-20, status: active, verified: true, trained: 2026-10-21, reports: 0 }
 
 - slug: kofi-b
   username: SlowSongsKofi
@@ -209,7 +211,7 @@
   pronouns: he/him
   city: burnaby-bc
   km: 8
-  reply: awaiting ID check
+  reply_time: null
   reply_rate: 0
   sessions: 0
   repeat: 0
@@ -220,7 +222,29 @@
   comfort: [[Side by side, true], [Hugs, true], [Holding hands, true], [Spooning, false]]
   bio: Musician and yoga teacher. Unhurried sessions with music if you'd like it.
   avatar: { skin: 6, hair: locs, hair_color: "#1A1410", shirt: "#F4B860", bg: "#F7F5F2", extras: [] }
-  account: { email: kofi.b@example.com, joined: 2026-12-19, last_active: today, status: pending, verified: false, trained: null, reports: 0 }
+  account: { email: kofi.b@example.com, joined: 2026-12-19, last_active: 2026-12-21, status: pending, verified: false, trained: null, reports: 0 }
+
+- slug: luca-f
+  username: LateReplyLuca
+  name: Luca F.
+  first: Luca
+  role: pro
+  pronouns: he/him
+  city: vancouver-bc
+  km: 3
+  reply_time: 72
+  reply_rate: 31
+  sessions: 9
+  repeat: 22
+  rating: 4.4
+  reviews: 6
+  rates: { m60: 75, m90: 105, m120: 140 }
+  where: [Your place]
+  comfort: [[Side by side, true], [Hugs, true], [Spooning, true], [Holding hands, true]]
+  bio: Laid-back sessions, flexible hours. Message me and I'll get back to you.
+  review: { text: "Good session once we finally got a time sorted.", when: Aug }
+  avatar: { skin: 3, hair: wavy, hair_color: "#1A1410", shirt: "#E3B4A6", bg: "#F7F5F2", extras: [beard] }
+  account: { email: luca.f@example.com, joined: 2026-06-11, last_active: 2026-11-02, status: active, verified: true, trained: 2026-06-12, reports: 0 }
 
 # ---------- Cuddle Peers ----------
 - slug: alex-p
@@ -231,13 +255,14 @@
   pronouns: he/him
   city: langley-bc
   km: 2
-  reply: replies within a day
+  reply_time: 20
+  reply_rate: 92
   photo: everyone
   open_to: [Women, Men, Non-binary]
   comfort: [[Side by side, true], [Hugs, true], [Spooning, false]]
   bio: Movie nights, big on hugs.
   avatar: { skin: 2, hair: short, hair_color: "#A0672E", shirt: "#1D6F6A", bg: "#F6D9D0", extras: [] }
-  account: { email: alex.p@example.com, joined: 2026-11-02, last_active: today, status: active, verified: true, trained: 2026-11-02, reports: 0 }
+  account: { email: alex.p@example.com, joined: 2026-11-02, last_active: 2026-12-21, status: active, verified: true, trained: 2026-11-02, reports: 0 }
 
 - slug: mei-c
   username: TeaAndQuiet
@@ -247,13 +272,14 @@
   pronouns: she/her
   city: surrey-bc
   km: 8
-  reply: replies within a day
+  reply_time: 20
+  reply_rate: 97
   photo: everyone
   open_to: [Women, Non-binary]
   comfort: [[Side by side, true], [Holding hands, true], [Hugs, true]]
   bio: Quiet, calm, loves tea.
   avatar: { skin: 2, hair: long, hair_color: "#141010", shirt: "#F4B860", bg: "#E6F2F0", extras: [glasses] }
-  account: { email: mei.c@example.com, joined: 2026-10-27, last_active: yesterday, status: active, verified: true, trained: 2026-10-27, reports: 0 }
+  account: { email: mei.c@example.com, joined: 2026-10-27, last_active: 2026-12-20, status: active, verified: true, trained: 2026-10-27, reports: 0 }
 
 - slug: jordan-s
   username: CoffeeFirstJ
@@ -263,13 +289,14 @@
   pronouns: they/them
   city: langley-bc
   km: 4
-  reply: replies within 2 days
+  reply_time: 40
+  reply_rate: 75
   photo: members
   open_to: [Women, Men, Non-binary]
   comfort: [[Side by side, true], [Holding hands, true], [Spooning, false]]
   bio: New to this, coffee first.
   avatar: { skin: 3, hair: mohawk, hair_color: "#7A3B2E", shirt: "#B5D8D2", bg: "#F4E3C1", extras: [earrings] }
-  account: { email: jordan.s@example.com, joined: 2026-12-10, last_active: today, status: active, verified: true, trained: 2026-12-10, reports: 0 }
+  account: { email: jordan.s@example.com, joined: 2026-12-10, last_active: 2026-12-21, status: active, verified: true, trained: 2026-12-10, reports: 0 }
 
 - slug: hana-y
   username: LongWalksHana
@@ -279,13 +306,14 @@
   pronouns: she/her
   city: abbotsford-bc
   km: 19
-  reply: replies within a day
+  reply_time: 20
+  reply_rate: 88
   photo: members
   open_to: [Women]
   comfort: [[Side by side, true], [Hugs, true]]
   bio: Walks and couch time.
   avatar: { skin: 4, hair: hijab, hair_color: "#1D6F6A", shirt: "#E3B4A6", bg: "#E6F2F0", extras: [] }
-  account: { email: hana.y@example.com, joined: 2026-11-18, last_active: 2 days ago, status: active, verified: true, trained: 2026-11-18, reports: 0 }
+  account: { email: hana.y@example.com, joined: 2026-11-18, last_active: 2026-12-19, status: active, verified: true, trained: 2026-11-18, reports: 0 }
 
 - slug: sam-k
   username: PuzzleSam
@@ -295,13 +323,14 @@
   pronouns: he/him
   city: vancouver-bc
   km: 3
-  reply: replies within a day
+  reply_time: 20
+  reply_rate: 94
   photo: everyone
   open_to: [Women, Men, Non-binary]
   comfort: [[Side by side, true], [Hugs, true], [Holding hands, true], [Spooning, true]]
   bio: Software dev who forgets to touch grass. Puzzles, documentaries, a good hug.
   avatar: { skin: 1, hair: curly, hair_color: "#C98A3E", shirt: "#1F2A37", bg: "#F6D9D0", extras: [glasses, beard] }
-  account: { email: sam.k@example.com, joined: 2026-11-08, last_active: today, status: active, verified: true, trained: 2026-11-08, reports: 0 }
+  account: { email: sam.k@example.com, joined: 2026-11-08, last_active: 2026-12-21, status: active, verified: true, trained: 2026-11-08, reports: 0 }
 
 - slug: leilani-k
   username: UkuleleLei
@@ -311,13 +340,14 @@
   pronouns: she/her
   city: burnaby-bc
   km: 7
-  reply: replies within a day
+  reply_time: 20
+  reply_rate: 90
   photo: everyone
   open_to: [Women, Men]
   comfort: [[Side by side, true], [Hugs, true], [Holding hands, true]]
   bio: Beach walks, ukulele, and the occasional nap.
   avatar: { skin: 4, hair: wavy, hair_color: "#2B1A10", shirt: "#F4B860", bg: "#F4E3C1", extras: [earrings] }
-  account: { email: leilani.k@example.com, joined: 2026-10-15, last_active: today, status: active, verified: true, trained: 2026-10-15, reports: 0 }
+  account: { email: leilani.k@example.com, joined: 2026-10-15, last_active: 2026-12-21, status: active, verified: true, trained: 2026-10-15, reports: 0 }
 
 - slug: oluwaseun-a
   username: SundayFootySeun
@@ -327,13 +357,14 @@
   pronouns: he/him
   city: surrey-bc
   km: 10
-  reply: replies within 2 days
+  reply_time: 40
+  reply_rate: 68
   photo: members
   open_to: [Men, Non-binary]
   comfort: [[Side by side, true], [Hugs, true]]
   bio: Football on Sundays, cooking every other day. Big hugger, small talker.
   avatar: { skin: 6, hair: buzz, hair_color: "#120E0C", shirt: "#B5D8D2", bg: "#E6F2F0", extras: [] }
-  account: { email: seun.a@example.com, joined: 2026-12-01, last_active: yesterday, status: active, verified: true, trained: 2026-12-01, reports: 0 }
+  account: { email: seun.a@example.com, joined: 2026-12-01, last_active: 2026-12-20, status: active, verified: true, trained: 2026-12-01, reports: 0 }
 
 - slug: greta-n
   username: BookshopGreta
@@ -343,13 +374,14 @@
   pronouns: she/her
   city: coquitlam-bc
   km: 15
-  reply: replies within a day
+  reply_time: 20
+  reply_rate: 81
   photo: everyone
   open_to: [Women, Non-binary]
   comfort: [[Side by side, true], [Holding hands, true], [Spooning, true]]
   bio: Bookshop hours, cat person, extremely good at sitting quietly.
   avatar: { skin: 1, hair: ponytail, hair_color: "#D9A84E", shirt: "#1D6F6A", bg: "#F6D9D0", extras: [] }
-  account: { email: greta.n@example.com, joined: 2026-09-22, last_active: 4 days ago, status: suspended, verified: true, trained: 2026-09-22, reports: 2 }
+  account: { email: greta.n@example.com, joined: 2026-09-22, last_active: 2026-12-17, status: suspended, verified: true, trained: 2026-09-22, reports: 2 }
 
 - slug: ravi-s
   username: NewInTownRavi
@@ -359,13 +391,14 @@
   pronouns: he/him
   city: vancouver-bc
   km: 5
-  reply: replies within a day
+  reply_time: 20
+  reply_rate: 99
   photo: members
   open_to: [Women, Men, Non-binary]
   comfort: [[Side by side, true], [Hugs, true], [Holding hands, true]]
   bio: Recently moved here. Looking for friendly, calm company while I find my feet.
   avatar: { skin: 4, hair: short, hair_color: "#141010", shirt: "#E3B4A6", bg: "#F4E3C1", extras: [beard, glasses] }
-  account: { email: ravi.s@example.com, joined: 2026-12-14, last_active: today, status: active, verified: true, trained: 2026-12-14, reports: 0 }
+  account: { email: ravi.s@example.com, joined: 2026-12-14, last_active: 2026-12-21, status: active, verified: true, trained: 2026-12-14, reports: 0 }
 
 - slug: bea-r
   username: PlantHoarderBea
@@ -375,13 +408,31 @@
   pronouns: she/they
   city: langley-bc
   km: 6
-  reply: replies within a day
+  reply_time: 20
+  reply_rate: 93
   photo: everyone
   open_to: [Women, Men, Non-binary]
   comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, false]]
   bio: Art school dropout, plant hoarder, great listener.
   avatar: { skin: 5, hair: afro, hair_color: "#2B1A10", shirt: "#F4B860", bg: "#E6F2F0", extras: [earrings] }
-  account: { email: bea.r@example.com, joined: 2026-11-25, last_active: today, status: active, verified: true, trained: 2026-11-25, reports: 0 }
+  account: { email: bea.r@example.com, joined: 2026-11-25, last_active: 2026-12-21, status: active, verified: true, trained: 2026-11-25, reports: 0 }
+
+- slug: sky-w
+  username: SummerOnlySky
+  name: Skyler W.
+  first: Skyler
+  role: peer
+  pronouns: she/her
+  city: langley-bc
+  km: 3
+  reply_time: 30
+  reply_rate: 85
+  photo: everyone
+  open_to: [Women, Men, Non-binary]
+  comfort: [[Side by side, true], [Hugs, true]]
+  bio: Here for summer picnic cuddles. Back in the fall, maybe.
+  avatar: { skin: 1, hair: long, hair_color: "#E0B36A", shirt: "#B5D8D2", bg: "#F4E3C1", extras: [] }
+  account: { email: sky.w@example.com, joined: 2025-06-02, last_active: 2025-09-14, status: active, verified: true, trained: 2025-06-02, reports: 0 }
 
 # ---------- Clients (not public) ----------
 - slug: chris-d
@@ -391,7 +442,7 @@
   role: client
   city: langley-bc
   avatar: { skin: 2, hair: short, hair_color: "#5A3A22", shirt: "#1D6F6A", bg: "#F7F5F2", extras: [] }
-  account: { email: chris.d@example.com, joined: 2026-12-18, last_active: today, status: active, verified: true, trained: 2026-12-18, reports: 0 }
+  account: { email: chris.d@example.com, joined: 2026-12-18, last_active: 2026-12-21, status: active, verified: true, trained: 2026-12-18, reports: 0 }
 
 - slug: patricia-g
   username: pat_g
@@ -400,7 +451,7 @@
   role: client
   city: surrey-bc
   avatar: { skin: 3, hair: bob, hair_color: "#C9C5BF", shirt: "#E3B4A6", bg: "#F7F5F2", extras: [glasses] }
-  account: { email: patricia.g@example.com, joined: 2026-11-30, last_active: yesterday, status: active, verified: true, trained: 2026-11-30, reports: 0 }
+  account: { email: patricia.g@example.com, joined: 2026-11-30, last_active: 2026-12-20, status: active, verified: true, trained: 2026-11-30, reports: 0 }
 
 - slug: wes-h
   username: wes_h
@@ -409,7 +460,7 @@
   role: client
   city: vancouver-bc
   avatar: { skin: 1, hair: buzz, hair_color: "#8A6A44", shirt: "#1F2A37", bg: "#F7F5F2", extras: [beard] }
-  account: { email: wes.h@example.com, joined: 2026-12-20, last_active: today, status: pending, verified: false, trained: null, reports: 0 }
+  account: { email: wes.h@example.com, joined: 2026-12-20, last_active: 2026-12-21, status: pending, verified: false, trained: null, reports: 0 }
 
 - slug: lin-z
   username: lin_z
@@ -418,7 +469,7 @@
   role: client
   city: burnaby-bc
   avatar: { skin: 2, hair: long, hair_color: "#141010", shirt: "#B5D8D2", bg: "#F7F5F2", extras: [] }
-  account: { email: lin.z@example.com, joined: 2026-10-09, last_active: 6 days ago, status: active, verified: true, trained: 2026-10-09, reports: 0 }
+  account: { email: lin.z@example.com, joined: 2026-10-09, last_active: 2026-12-15, status: active, verified: true, trained: 2026-10-09, reports: 0 }
 
 # ---------- Admin ----------
 - slug: cameron-admin
@@ -428,4 +479,4 @@
   role: admin
   city: langley-bc
   avatar: { skin: 2, hair: short, hair_color: "#5A3A22", shirt: "#1F2A37", bg: "#E6F2F0", extras: [] }
-  account: { email: admin@example.com, joined: 2026-08-01, last_active: today, status: active, verified: true, trained: 2026-08-01, reports: 0 }
+  account: { email: admin@example.com, joined: 2026-08-01, last_active: 2026-12-21, status: active, verified: true, trained: 2026-08-01, reports: 0 }

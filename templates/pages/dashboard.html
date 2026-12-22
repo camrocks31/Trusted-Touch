@@ -4,11 +4,23 @@
 <div class="app" style="max-width:720px">
 <div data-signed-out-note class="note">You're not signed in. <a href="{{ url('/signin/') }}">Sign in as a demo member</a> to see this page as a client, Peer, Pro or admin.</div>
 
-<div class="who" data-me hidden style="margin-bottom:12px"><img data-me-img src="" alt="" width="56" height="56" style="border-radius:50%"><div><p class="muted" style="margin:0">Signed in as a <span data-role-name>client</span></p><h1 style="font-size:30px;margin:0" data-me-name>…</h1></div></div>
+<div class="feedback wrong" data-dormant hidden style="margin-bottom:18px">
+<b>Your profile is hidden from search.</b> You haven't signed in for over 12 months, so it was marked dormant and we emailed you about it. Reactivate to show up in search again.
+<div style="margin-top:12px"><button class="btn btn-sm" type="button" data-reactivate>Reactivate my profile</button></div>
+</div>
+<div class="feedback right" data-reactivated hidden style="margin-bottom:18px">Welcome back. Your profile is showing in search again.</div>
+
+<div class="who" data-me hidden style="margin-bottom:12px;justify-content:space-between">
+<div class="who"><img data-me-img src="{{ url('/assets/img/avatars/new-member.svg') }}" alt="" width="56" height="56" style="border-radius:50%"><div><p class="muted" style="margin:0">Signed in as a <span data-role-name>client</span></p><h1 style="font-size:22px;margin:0;overflow-wrap:break-word" data-me-name></h1></div></div>
+<a class="btn btn-sm btn-ghost" href="{{ url('/profile/edit/') }}">Edit profile</a>
+</div>
+
+<a class="panel" data-msg-summary hidden style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);text-decoration:none;color:var(--ink);margin:10px 0 20px" href="{{ url('/messages/') }}"><span><b data-msg-count>0</b> <span data-msg-label>new message requests</span></span><span class="small" style="color:var(--brand);font-weight:600">Messages →</span></a>
 
 <section data-view="pro" hidden>
-<div class="stats"><div class="stat"><b>2</b><span>new requests</span></div><div class="stat"><b data-reply-rate>96%</b><span>reply rate</span></div><div class="stat"><b>$0</b><span>fees this month</span></div></div>
-<h2 style="font-size:20px">Requests</h2>
+<div class="stats"><div class="stat"><b data-req-count>0</b><span>new requests</span></div><div class="stat"><b data-reply-rate>–</b><span>reply rate</span></div><div class="stat"><b>$0</b><span>fees this month</span></div></div>
+<div data-pro-sample hidden>
+<h2 style="font-size:20px">Session requests</h2>
 <div class="panel request" style="border:1px solid var(--line)">
 <div><b>chris_d</b> <span class="badge">First session</span><div class="small muted">Sat, Jan 17 · 2:00 pm · 90 min</div></div>
 <div class="quote small">“First time trying this. Could we chat a bit first?”</div>
@@ -17,12 +29,15 @@
 </div>
 <h2 style="font-size:20px;margin-top:28px">Today</h2>
 <div class="panel" style="border:1px solid var(--line);display:flex;align-items:center;gap:14px"><b style="font-size:18px">6:00 pm</b><div style="flex:1"><b>lin_z · 60 min</b><div class="small muted">Repeat client · 4th session</div></div><a class="btn btn-sm btn-ghost" href="{{ url('/session/') }}">Check in</a></div>
-<p style="margin-top:24px"><a data-public-profile href="#">View my public profile →</a></p>
+</div>
+<div class="note" data-pro-empty hidden><b>No session requests yet.</b> Clients can find you once your ID check and live review are done. Answering messages quickly moves you up in search.</div>
+<p style="margin-top:24px"><a data-public-profile href="#" hidden>View my public profile →</a></p>
 </section>
 
 <section data-view="member" hidden>
 <h2 style="font-size:20px">Upcoming</h2>
-<div class="panel" style="border:1px solid var(--line);display:flex;align-items:center;gap:14px"><b style="font-size:18px">Sat 2:00 pm</b><div style="flex:1"><b>QuietCouchNadia · 90 min</b><div class="small muted">Waiting for a reply</div></div></div>
+<div class="panel" data-upcoming style="border:1px solid var(--line);display:flex;align-items:center;gap:14px" hidden><b style="font-size:18px" data-up-when></b><div style="flex:1"><b data-up-what></b><div class="small muted">Waiting for the Pro to accept</div></div><a class="btn btn-sm btn-ghost" href="{{ url('/session/') }}">Session day</a></div>
+<p class="muted" data-no-upcoming>Nothing booked yet.</p>
 <div class="grid-2" style="margin-top:24px"><a class="btn" href="{{ url('/find/') }}">Find a Cuddle Pro</a><a class="btn btn-ghost" href="{{ url('/peers/') }}">Browse Cuddle Peers</a></div>
 </section>
 
@@ -34,13 +49,23 @@
 {% block scripts %}<script>
 (function(){
   var r=TT.role(); document.querySelector('[data-signed-out-note]').hidden=!!r; if(!r) return;
-  TT.loadMembers().then(function(list){
-    var me=list.find(function(x){return x.slug===TT.viewing();}); var eff=TT.effectiveRole(list);
-    if(me){var w=document.querySelector('[data-me]');w.hidden=false;document.querySelector('[data-me-img]').src=me.avatar_url;document.querySelector('[data-me-name]').textContent=me.username;
-      if(me.reply_rate!=null)document.querySelector('[data-reply-rate]').textContent=me.reply_rate+'%';var pp=document.querySelector('[data-public-profile]'); if(pp) pp.href=TT.base+(me.role==='peer'?'/peers/':'/pros/')+me.slug+'/';}
-    document.querySelector('[data-view="pro"]').hidden=eff!=='pro';
-    document.querySelector('[data-view="member"]').hidden=!(eff==='client'||eff==='peer');
-    document.querySelector('[data-view="admin"]').hidden=eff!=='admin';
+  Promise.all([TT.loadMembers(),fetch(TT.base+'/assets/data/messages.json').then(function(x){return x.json();})]).then(function(res){
+    var list=res[0],convos=res[1],me=TT.me(list),eff=TT.effectiveRole(list),$=function(s){return document.querySelector(s);};
+    if(me){$('[data-me]').hidden=false;$('[data-me-img]').src=me.avatar_url;$('[data-me-name]').textContent=me.username;
+      if(me.reply_rate!=null)$('[data-reply-rate]').textContent=me.reply_rate+'%';
+      if(me.slug!=='me'&&(me.role==='pro'||me.role==='peer')){var pp=$('[data-public-profile]');pp.hidden=false;pp.href=TT.base+(me.role==='peer'?'/peers/':'/pros/')+me.slug+'/';}
+      if(me.dormant&&!TT.impersonating()){$('[data-dormant]').hidden=false;$('[data-reactivate]').onclick=function(){TT.reactivate(me.slug);location.hash='back';location.reload();};}
+      if(location.hash==='#back'&&!me.dormant)$('[data-reactivated]').hidden=false;
+      var reqs=convos.filter(function(c){return c.members.indexOf(me.slug)>=0&&c.status==='request'&&c.started_by!==me.slug;}).length;
+      if(reqs){$('[data-msg-summary]').hidden=false;$('[data-msg-count]').textContent=reqs;$('[data-msg-label]').textContent=reqs===1?'new message request':'new message requests';}
+    }
+    $('[data-view="pro"]').hidden=eff!=='pro';
+    $('[data-view="member"]').hidden=!(eff==='client'||eff==='peer');
+    $('[data-view="admin"]').hidden=eff!=='admin';
+    var sample=me&&me.slug!=='me';
+    $('[data-pro-sample]').hidden=!sample; $('[data-pro-empty]').hidden=!!sample; $('[data-req-count]').textContent=sample?'1':'0';
+    var b=TT.readJSON('tt_last_request',null);
+    if(b){$('[data-upcoming]').hidden=false;$('[data-no-upcoming]').hidden=true;$('[data-up-when]').textContent=b.day+' '+b.time;$('[data-up-what]').textContent=b.pro+' · '+b.mins+' min';}
   });
 })();
 </script>{% endblock %}

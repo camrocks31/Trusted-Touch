@@ -21,7 +21,7 @@
 <a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
 <div class="header-actions">
 <span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
-<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" href="/Trusted-Touch/messages/">Messages</a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
 </div>
 </div>
 </header>
@@ -30,6 +30,7 @@
 <a href="/Trusted-Touch/peers/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M12 17c.8-1.6 2.3-2.5 4-2.5 2.5 0 5 1.5 6 4.5"/></svg>Peers</a>
 <a href="/Trusted-Touch/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M8 10h8M8 14h5"/></svg>How it works</a>
 <a class="signed-out" href="/Trusted-Touch/join/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Join free</a>
+<a class="signed-in" hidden href="/Trusted-Touch/messages/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</a>
 <a class="signed-in" hidden data-home href="/Trusted-Touch/dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
 </nav><main id="main"><div class="admin-wrap">
 <div class="note" data-admin-gate>This area is for admins. <a href="/Trusted-Touch/signin/">Sign in as the God admin</a> to see it. (Prototype: in the real product this page would not load at all for other accounts.)</div>
@@ -41,10 +42,11 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <div class="eyebrow">Admin</div>
 <h1 style="font-size:34px">Everyone on Trusted Touch</h1>
 <div class="admin-tiles">
-<div><b>10</b><span>Cuddle Pros</span></div>
-<div><b>10</b><span>Cuddle Peers</span></div>
+<div><b>11</b><span>Cuddle Pros</span></div>
+<div><b>11</b><span>Cuddle Peers</span></div>
 <div><b>4</b><span>Clients</span></div>
 <a href="#members" data-filter-status="pending"><b>2</b><span>Waiting on ID check</span></a>
+<a href="#members" data-filter-status="dormant"><b>1</b><span>Dormant (12+ months)</span></a>
 <a href="/Trusted-Touch/admin/reports/"><b>2</b><span>Open reports →</span></a>
 </div>
 
@@ -52,7 +54,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <input class="field" style="max-width:280px;min-height:42px" placeholder="Search name, username, email" data-search aria-label="Search members">
 <button class="chip" type="button" aria-pressed="true" data-role="all">Everyone</button><button class="chip" type="button" aria-pressed="false" data-role="pro">Pros</button><button class="chip" type="button" aria-pressed="false" data-role="peer">Peers</button><button class="chip" type="button" aria-pressed="false" data-role="client">Clients</button><button class="chip" type="button" aria-pressed="false" data-role="admin">Admins</button></div>
 <div class="table-scroll"><table class="admin-table">
-<thead><tr><th>Member</th><th class="hide-sm">Real name</th><th>Role</th><th>Status</th><th class="hide-sm">City</th><th class="hide-sm">Reports</th><th></th></tr></thead>
+<thead><tr><th>Member</th><th class="hide-sm">Real name</th><th>Role</th><th>Status</th><th class="hide-sm">City</th><th class="hide-sm">Last active</th><th class="hide-sm">Reports</th><th></th></tr></thead>
 <tbody>
 <tr data-row data-role="pro" data-status="active" data-text="quietcouchnadia nadia r. nadia.r@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/nadia-r.svg" alt=""><div><b>QuietCouchNadia</b><div class="small muted">nadia.r@example.com</div></div></div></td>
@@ -60,7 +62,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Pro</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Langley</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/nadia-r/">Open</a></td>
 </tr><tr data-row data-role="pro" data-status="active" data-text="boardgamemarcus marcus t. marcus.t@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/marcus-t.svg" alt=""><div><b>BoardGameMarcus</b><div class="small muted">marcus.t@example.com</div></div></div></td>
@@ -68,7 +70,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Pro</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Surrey</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">yesterday</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/marcus-t/">Open</a></td>
 </tr><tr data-row data-role="pro" data-status="active" data-text="slowsundaypriya priya k. priya.k@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/priya-k.svg" alt=""><div><b>SlowSundayPriya</b><div class="small muted">priya.k@example.com</div></div></div></td>
@@ -76,7 +78,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Pro</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Abbotsford</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/priya-k/">Open</a></td>
 </tr><tr data-row data-role="pro" data-status="active" data-text="weightedblankettomas tomás v. tomas.v@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/tomas-v.svg" alt=""><div><b>WeightedBlanketTomas</b><div class="small muted">tomas.v@example.com</div></div></div></td>
@@ -84,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Pro</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Vancouver</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/tomas-v/">Open</a></td>
 </tr><tr data-row data-role="pro" data-status="active" data-text="morningteaaiyana aiyana w. aiyana.w@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/aiyana-w.svg" alt=""><div><b>MorningTeaAiyana</b><div class="small muted">aiyana.w@example.com</div></div></div></td>
@@ -92,7 +94,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Pro</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Burnaby</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/aiyana-w/">Open</a></td>
 </tr><tr data-row data-role="pro" data-status="active" data-text="backtobackjun jun l. jun.l@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/jun-l.svg" alt=""><div><b>BackToBackJun</b><div class="small muted">jun.l@example.com</div></div></div></td>
@@ -100,7 +102,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Pro</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Vancouver</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">yesterday</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/jun-l/">Open</a></td>
 </tr><tr data-row data-role="pro" data-status="active" data-text="bearhugdan daniel o. daniel.o@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/daniel-o.svg" alt=""><div><b>BearHugDan</b><div class="small muted">daniel.o@example.com</div></div></div></td>
@@ -108,7 +110,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Pro</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Coquitlam</td>
-<td class="hide-sm">1</td>
+<td class="hide-sm">3 days ago</td><td class="hide-sm">1</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/daniel-o/">Open</a></td>
 </tr><tr data-row data-role="pro" data-status="active" data-text="porchswingsofia sofia m. sofia.m@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/sofia-m.svg" alt=""><div><b>PorchSwingSofia</b><div class="small muted">sofia.m@example.com</div></div></div></td>
@@ -116,7 +118,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Pro</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Surrey</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/sofia-m/">Open</a></td>
 </tr><tr data-row data-role="pro" data-status="active" data-text="knittingruth ruth a. ruth.a@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/ruth-a.svg" alt=""><div><b>KnittingRuth</b><div class="small muted">ruth.a@example.com</div></div></div></td>
@@ -124,7 +126,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Pro</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Langley</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">yesterday</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/ruth-a/">Open</a></td>
 </tr><tr data-row data-role="pro" data-status="pending" data-text="slowsongskofi kofi b. kofi.b@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/kofi-b.svg" alt=""><div><b>SlowSongsKofi</b><div class="small muted">kofi.b@example.com</div></div></div></td>
@@ -132,15 +134,23 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Pro</td>
 <td><span class="status status-pending">Pending</span></td>
 <td class="hide-sm">Burnaby</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/kofi-b/">Open</a></td>
+</tr><tr data-row data-role="pro" data-status="active" data-text="latereplyluca luca f. luca.f@example.com">
+<td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/luca-f.svg" alt=""><div><b>LateReplyLuca</b><div class="small muted">luca.f@example.com</div></div></div></td>
+<td class="hide-sm">Luca F.</td>
+<td>Pro</td>
+<td><span class="status status-active">Active</span></td>
+<td class="hide-sm">Vancouver</td>
+<td class="hide-sm">7 weeks ago</td><td class="hide-sm">0</td>
+<td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/luca-f/">Open</a></td>
 </tr><tr data-row data-role="peer" data-status="active" data-text="movienightalex alex p. alex.p@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/alex-p.svg" alt=""><div><b>MovieNightAlex</b><div class="small muted">alex.p@example.com</div></div></div></td>
 <td class="hide-sm">Alex P.</td>
 <td>Peer</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Langley</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/alex-p/">Open</a></td>
 </tr><tr data-row data-role="peer" data-status="active" data-text="teaandquiet mei c. mei.c@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/mei-c.svg" alt=""><div><b>TeaAndQuiet</b><div class="small muted">mei.c@example.com</div></div></div></td>
@@ -148,7 +158,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Peer</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Surrey</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">yesterday</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/mei-c/">Open</a></td>
 </tr><tr data-row data-role="peer" data-status="active" data-text="coffeefirstj jordan s. jordan.s@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/jordan-s.svg" alt=""><div><b>CoffeeFirstJ</b><div class="small muted">jordan.s@example.com</div></div></div></td>
@@ -156,7 +166,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Peer</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Langley</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/jordan-s/">Open</a></td>
 </tr><tr data-row data-role="peer" data-status="active" data-text="longwalkshana hana y. hana.y@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/hana-y.svg" alt=""><div><b>LongWalksHana</b><div class="small muted">hana.y@example.com</div></div></div></td>
@@ -164,7 +174,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Peer</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Abbotsford</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">2 days ago</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/hana-y/">Open</a></td>
 </tr><tr data-row data-role="peer" data-status="active" data-text="puzzlesam sam k. sam.k@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/sam-k.svg" alt=""><div><b>PuzzleSam</b><div class="small muted">sam.k@example.com</div></div></div></td>
@@ -172,7 +182,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Peer</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Vancouver</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/sam-k/">Open</a></td>
 </tr><tr data-row data-role="peer" data-status="active" data-text="ukulelelei leilani k. leilani.k@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/leilani-k.svg" alt=""><div><b>UkuleleLei</b><div class="small muted">leilani.k@example.com</div></div></div></td>
@@ -180,7 +190,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Peer</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Burnaby</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/leilani-k/">Open</a></td>
 </tr><tr data-row data-role="peer" data-status="active" data-text="sundayfootyseun seun a. seun.a@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/oluwaseun-a.svg" alt=""><div><b>SundayFootySeun</b><div class="small muted">seun.a@example.com</div></div></div></td>
@@ -188,7 +198,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Peer</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Surrey</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">yesterday</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/oluwaseun-a/">Open</a></td>
 </tr><tr data-row data-role="peer" data-status="suspended" data-text="bookshopgreta greta n. greta.n@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/greta-n.svg" alt=""><div><b>BookshopGreta</b><div class="small muted">greta.n@example.com</div></div></div></td>
@@ -196,7 +206,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Peer</td>
 <td><span class="status status-suspended">Suspended</span></td>
 <td class="hide-sm">Coquitlam</td>
-<td class="hide-sm">2</td>
+<td class="hide-sm">4 days ago</td><td class="hide-sm">2</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/greta-n/">Open</a></td>
 </tr><tr data-row data-role="peer" data-status="active" data-text="newintownravi ravi s. ravi.s@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/ravi-s.svg" alt=""><div><b>NewInTownRavi</b><div class="small muted">ravi.s@example.com</div></div></div></td>
@@ -204,7 +214,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Peer</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Vancouver</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/ravi-s/">Open</a></td>
 </tr><tr data-row data-role="peer" data-status="active" data-text="planthoarderbea bea r. bea.r@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/bea-r.svg" alt=""><div><b>PlantHoarderBea</b><div class="small muted">bea.r@example.com</div></div></div></td>
@@ -212,15 +222,23 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Peer</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Langley</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/bea-r/">Open</a></td>
+</tr><tr data-row data-role="peer" data-status="dormant" data-text="summeronlysky skyler w. sky.w@example.com">
+<td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/sky-w.svg" alt=""><div><b>SummerOnlySky</b><div class="small muted">sky.w@example.com</div></div></div></td>
+<td class="hide-sm">Skyler W.</td>
+<td>Peer</td>
+<td><span class="status status-dormant">Dormant</span></td>
+<td class="hide-sm">Langley</td>
+<td class="hide-sm">over a year ago</td><td class="hide-sm">0</td>
+<td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/sky-w/">Open</a></td>
 </tr><tr data-row data-role="client" data-status="active" data-text="chris_d chris d. chris.d@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/chris-d.svg" alt=""><div><b>chris_d</b><div class="small muted">chris.d@example.com</div></div></div></td>
 <td class="hide-sm">Chris D.</td>
 <td>Client</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Langley</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/chris-d/">Open</a></td>
 </tr><tr data-row data-role="client" data-status="active" data-text="pat_g patricia g. patricia.g@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/patricia-g.svg" alt=""><div><b>pat_g</b><div class="small muted">patricia.g@example.com</div></div></div></td>
@@ -228,7 +246,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Client</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Surrey</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">yesterday</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/patricia-g/">Open</a></td>
 </tr><tr data-row data-role="client" data-status="pending" data-text="wes_h wes h. wes.h@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/wes-h.svg" alt=""><div><b>wes_h</b><div class="small muted">wes.h@example.com</div></div></div></td>
@@ -236,7 +254,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Client</td>
 <td><span class="status status-pending">Pending</span></td>
 <td class="hide-sm">Vancouver</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/wes-h/">Open</a></td>
 </tr><tr data-row data-role="client" data-status="active" data-text="lin_z lin z. lin.z@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/lin-z.svg" alt=""><div><b>lin_z</b><div class="small muted">lin.z@example.com</div></div></div></td>
@@ -244,7 +262,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Client</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Burnaby</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">6 days ago</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/lin-z/">Open</a></td>
 </tr><tr data-row data-role="admin" data-status="active" data-text="admin cameron (admin) admin@example.com">
 <td><div class="who"><img src="/Trusted-Touch/assets/img/avatars/cameron-admin.svg" alt=""><div><b>admin</b><div class="small muted">admin@example.com</div></div></div></td>
@@ -252,7 +270,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
 <td>Admin</td>
 <td><span class="status status-active">Active</span></td>
 <td class="hide-sm">Langley</td>
-<td class="hide-sm">0</td>
+<td class="hide-sm">today</td><td class="hide-sm">0</td>
 <td><a class="btn btn-sm btn-ghost" href="/Trusted-Touch/admin/members/cameron-admin/">Open</a></td>
 </tr></tbody></table></div>
 </div>
@@ -273,7 +291,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
   function apply(){rows.forEach(function(r){r.hidden=!((role==='all'||r.dataset.role===role)&&(!status||r.dataset.status===status)&&r.dataset.text.indexOf(q)>=0);});}
   document.querySelector('[data-search]').addEventListener('input',function(e){q=e.target.value.toLowerCase();apply();});
   document.querySelectorAll('[data-role]').forEach(function(c){if(c.tagName==='BUTTON')c.addEventListener('click',function(){role=c.dataset.role;status=null;apply();});});
-  var pend=document.querySelector('[data-filter-status]');pend.addEventListener('click',function(){status='pending';role='all';apply();});
+  document.querySelectorAll('[data-filter-status]').forEach(function(t){t.addEventListener('click',function(){status=t.dataset.filterStatus;role='all';apply();});});
 })();
 </script></body>
 </html>

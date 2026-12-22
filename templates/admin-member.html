@@ -12,7 +12,7 @@
 <div class="admin-actions" style="margin:18px 0 28px">
 {% if mb.role != "admin" %}<a class="btn btn-sm" href="#" data-impersonate="{{ mb.slug }}" data-landing="{{ landing }}">Impersonate (read-only)</a>{% endif %}
 {% if mb.role == "pro" %}<a class="btn btn-sm btn-ghost" href="{{ url('/pros/' ~ mb.slug ~ '/') }}">Public profile</a>{% elif mb.role == "peer" %}<a class="btn btn-sm btn-ghost" href="{{ url('/peers/' ~ mb.slug ~ '/') }}">Public profile</a>{% endif %}
-<button class="btn btn-sm btn-quiet" type="button" data-proto>Edit profile</button>
+<a class="btn btn-sm btn-quiet" href="{{ url('/profile/edit/') }}?member={{ mb.slug }}">Edit profile</a>
 <button class="btn btn-sm btn-quiet" type="button" data-proto>Resend ID check</button>
 <button class="btn btn-sm btn-quiet" type="button" data-proto>Reset course attempts</button>
 <button class="btn btn-sm btn-quiet" type="button" data-proto>Send password reset</button>
@@ -26,14 +26,14 @@
 <dt>Username</dt><dd>{{ mb.username }}</dd>
 <dt>Email</dt><dd>{{ mb.account.email }}</dd>
 <dt>Joined</dt><dd>{{ mb.account.joined }}</dd>
-<dt>Last active</dt><dd>{{ mb.account.last_active }}</dd>
+<dt>Last active</dt><dd>{{ mb.account.last_active }} ({{ mb.last_active_label | replace("Active ","") }}){% if mb.dormant %} · <b>dormant: hidden from search</b>{% endif %}</dd>
 </dl></div>
 <div class="rule-group"><h2>Trust and safety</h2><dl class="kv">
 <dt>ID check</dt><dd>{% if mb.account.verified %}Passed{% else %}<b>Waiting</b>{% endif %}</dd>
 <dt>Course</dt><dd>{% if mb.account.trained %}Passed {{ mb.account.trained }}{% else %}<b>Not started</b>{% endif %}</dd>
 <dt>Reports about them</dt><dd>{{ mb.account.reports }}{% if mb.account.reports %} · <a href="{{ url('/admin/reports/') }}">see reports</a>{% endif %}</dd>
 {% if mb.role == "peer" %}<dt>Photo visibility</dt><dd>{{ "Everyone" if mb.photo == "everyone" else "Members only" }}</dd>{% endif %}
-{% if mb.role == "pro" %}<dt>Reply rate</dt><dd>{{ mb.reply_rate }}%</dd><dt>Sessions</dt><dd>{{ mb.sessions }}</dd>{% endif %}
+{% if mb.get("reply_rate") is not none %}<dt>Reply rate</dt><dd>{{ mb.reply_rate }}% · {{ mb.reply_label }}</dd>{% endif %}{% if mb.role == "pro" %}<dt>Sessions</dt><dd>{{ mb.sessions }}</dd>{% endif %}
 </dl></div>
 </div>
 

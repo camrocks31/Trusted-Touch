@@ -13,13 +13,14 @@
 <div class="card split-card tint" style="padding:18px"><b>Cuddle Peer</b><span class="small">Free and mutual. Both people verified and trained.</span></div>
 <div class="card split-card" style="padding:18px"><b>Cuddle Pro</b><span class="small">Paid. A trained professional runs the session. <a href="{{ url('/for-clients/') }}">Book a Pro</a></span></div>
 </div>
-<a class="btn" href="{{ url('/join/') }}?role=peer">Join as a Cuddle Peer</a>
+<a class="btn so-only" href="{{ url('/join/') }}?role=peer">Join as a Cuddle Peer</a>
+<a class="btn si-only" href="#browse">Browse Peers near you</a> <a class="btn btn-ghost si-only" href="{{ url('/messages/') }}">Messages</a>
 </div>
 <div class="hero-art">{{ m.sofa() }}</div>
 </div>
 </section>
 
-<section class="section section-alt">
+<section class="section section-alt" id="browse">
 <div class="wrap">
 {% set listed = data.peers | selectattr("listed") | list %}
 <div class="section-head"><h2>{{ listed|length }} Cuddle Peers near you</h2><p class="muted so-only">Peers who keep their photo members-only show a lock until you join. Everyone shows a username, never a real name.</p></div>

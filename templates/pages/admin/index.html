@@ -12,6 +12,7 @@
 <div><b>{{ ms | selectattr("role","equalto","peer") | list | length }}</b><span>Cuddle Peers</span></div>
 <div><b>{{ ms | selectattr("role","equalto","client") | list | length }}</b><span>Clients</span></div>
 <a href="#members" data-filter-status="pending"><b>{{ ms | selectattr("account.status","equalto","pending") | list | length }}</b><span>Waiting on ID check</span></a>
+<a href="#members" data-filter-status="dormant"><b>{{ ms | selectattr("account.status","equalto","dormant") | list | length }}</b><span>Dormant (12+ months)</span></a>
 <a href="{{ url('/admin/reports/') }}"><b>{{ data.reports.reports | selectattr("status","equalto","open") | list | length }}</b><span>Open reports →</span></a>
 </div>
 
@@ -20,7 +21,7 @@
 {% for r in [("all","Everyone"),("pro","Pros"),("peer","Peers"),("client","Clients"),("admin","Admins")] %}<button class="chip" type="button" aria-pressed="{{ 'true' if r[0]=='all' else 'false' }}" data-role="{{ r[0] }}">{{ r[1] }}</button>{% endfor %}
 </div>
 <div class="table-scroll"><table class="admin-table">
-<thead><tr><th>Member</th><th class="hide-sm">Real name</th><th>Role</th><th>Status</th><th class="hide-sm">City</th><th class="hide-sm">Reports</th><th></th></tr></thead>
+<thead><tr><th>Member</th><th class="hide-sm">Real name</th><th>Role</th><th>Status</th><th class="hide-sm">City</th><th class="hide-sm">Last active</th><th class="hide-sm">Reports</th><th></th></tr></thead>
 <tbody>
 {% for mbr in ms %}<tr data-row data-role="{{ mbr.role }}" data-status="{{ mbr.account.status }}" data-text="{{ (mbr.username ~ ' ' ~ mbr.name ~ ' ' ~ mbr.account.email) | lower }}">
 <td><div class="who"><img src="{{ mbr.avatar_url }}" alt=""><div><b>{{ mbr.username }}</b><div class="small muted">{{ mbr.account.email }}</div></div></div></td>
@@ -28,7 +29,7 @@
 <td>{{ mbr.role | capitalize }}</td>
 <td><span class="status status-{{ mbr.account.status }}">{{ mbr.account.status | capitalize }}</span></td>
 <td class="hide-sm">{{ mbr.city_obj.name }}</td>
-<td class="hide-sm">{{ mbr.account.reports }}</td>
+<td class="hide-sm">{{ mbr.last_active_label | replace("Active ","") }}</td><td class="hide-sm">{{ mbr.account.reports }}</td>
 <td><a class="btn btn-sm btn-ghost" href="{{ url('/admin/members/' ~ mbr.slug ~ '/') }}">Open</a></td>
 </tr>{% endfor %}
 </tbody></table></div>
@@ -41,6 +42,6 @@
   function apply(){rows.forEach(function(r){r.hidden=!((role==='all'||r.dataset.role===role)&&(!status||r.dataset.status===status)&&r.dataset.text.indexOf(q)>=0);});}
   document.querySelector('[data-search]').addEventListener('input',function(e){q=e.target.value.toLowerCase();apply();});
   document.querySelectorAll('[data-role]').forEach(function(c){if(c.tagName==='BUTTON')c.addEventListener('click',function(){role=c.dataset.role;status=null;apply();});});
-  var pend=document.querySelector('[data-filter-status]');pend.addEventListener('click',function(){status='pending';role='all';apply();});
+  document.querySelectorAll('[data-filter-status]').forEach(function(t){t.addEventListener('click',function(){status=t.dataset.filterStatus;role='all';apply();});});
 })();
 </script>{% endblock %}

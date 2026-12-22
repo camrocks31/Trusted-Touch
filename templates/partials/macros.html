@@ -6,7 +6,8 @@
 <img class="photo" src="{{ p.avatar_url }}" alt="" width="96" height="118" loading="lazy">
 <div class="body">
 <div class="top"><span class="name">{{ p.username }}</span><span class="price">${{ p.rates.m60 }}<small>/hr</small></span></div>
-<div class="small muted">{{ p.city_obj.name }} · {{ p.km }} km · {{ p.reply }}</div>
+<div class="small muted">{{ p.city_obj.name }} · {{ p.km }} km · {{ p.last_active_label }}</div>
+<div class="small">{% if p.is_new %}New: no messages yet{% else %}{% if p.slow %}<span class="badge slow-flag">Rarely replies</span> {% endif %}Replies to {{ p.reply_rate }}% · {{ p.reply_label | replace("Usually replies ", "") }}{% endif %}</div>
 <div class="badges"><span class="badge">Verified</span><span class="badge">Trained</span></div>
 <div class="small">{% if p.reviews > 0 %}★ {{ p.rating }} · {{ p.sessions }} sessions · {{ p.repeat }}% come back{% else %}<span class="muted">No reviews yet</span>{% endif %}</div>
 </div>
@@ -16,7 +17,7 @@
 
 {% macro peer_card(p) %}<a class="peer-card" href="{{ url('/peers/' ~ p.slug ~ '/') }}" data-city="{{ p.city }}">
 {{ peer_photo(p) }}
-<div class="info"><b>{{ p.username }}</b><div class="small">{{ p.bio }}</div><div class="small muted">{{ p.city_obj.name }} · {{ p.km }} km</div>{% if p.photo == "everyone" %}<span class="badge">Photo verified</span>{% else %}<span class="badge badge-plain">Photo: members only</span>{% endif %}</div>
+<div class="info"><b>{{ p.username }}</b><div class="small">{{ p.bio }}</div><div class="small muted">{{ p.city_obj.name }} · {{ p.km }} km · {{ p.last_active_label }}</div><div class="small">Replies to {{ p.reply_rate }}%</div>{% if p.photo == "everyone" %}<span class="badge">Photo verified</span>{% else %}<span class="badge badge-plain">Photo: members only</span>{% endif %}</div>
 </a>{% endmacro %}
 
 {% macro rules_full(skip_peer=False) %}<div class="rules-list">

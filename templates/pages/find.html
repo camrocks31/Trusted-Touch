@@ -3,17 +3,18 @@
 {% block title %}Find a Cuddle Pro{% endblock %}
 {% block content %}
 <h1>Find a Cuddle Pro</h1>
-<p class="lead">Every Pro is ID-verified and consent-trained. Only Pros active in the last 30 days are shown.</p>
+<p class="lead">Every Pro is ID-verified and consent-trained. Pros who answer the most messages come first.</p>
 <div class="filters" data-group="city" role="group" aria-label="City">
 <button class="chip" type="button" aria-pressed="true" data-city="all">All cities</button>
 {% for c in data.cities if c.pros %}<button class="chip" type="button" aria-pressed="false" data-city="{{ c.slug }}">{{ c.name }}</button>{% endfor %}
 <a class="chip" href="{{ url('/peers/') }}">Cuddle Peers instead →</a>
 </div>
 {% set listed = data.pros | selectattr("listed") | list %}<p class="count" data-count><b>{{ listed|length }} Cuddle Pros</b> near you</p>
+<div class="note narrow" data-none hidden><b>No Cuddle Pros in <span data-none-city></span> yet.</b> Trusted Touch is live in {% for c in data.cities if c.pros %}{{ c.name }}{{ ", " if not loop.last }}{% endfor %}. <a href="{{ url('/for-pros/') }}">Know someone who'd be great?</a></div>
 <div class="results narrow">
 {% for p in listed %}<div data-city="{{ p.city }}">{{ m.pro_card(p) }}</div>{% endfor %}
 </div>
-<p class="small muted" style="margin-top:24px">Results are sorted by reply speed, then distance. Profiles without a reply in 48 hours drop out of search until they answer.</p>
+<p class="small muted" style="margin-top:24px">Pros who answer the most messages come first. Accounts with no sign-in for 12 months are hidden until their owner comes back.</p>
 {% endblock %}
 {% block scripts %}<script>
 (function(){
@@ -21,9 +22,12 @@
   var rows=document.querySelectorAll('.results [data-city]');
   function show(slug){var n=0;rows.forEach(function(r){var on=slug==="all"||r.dataset.city===slug;r.hidden=!on;if(on)n++;});
     document.querySelector('[data-count]').innerHTML='<b>'+n+' Cuddle Pro'+(n===1?'':'s')+'</b> '+(slug==='all'?'near you':'in this city');}
-  chips.forEach(function(c){c.addEventListener('click',function(){show(c.dataset.city);});});
+  chips.forEach(function(c){c.addEventListener('click',function(){document.querySelector('[data-none]').hidden=true;show(c.dataset.city);});});
   var q=new URLSearchParams(location.search).get('city');
   if(q){var hit=[].find.call(chips,function(c){return q.toLowerCase().indexOf(c.textContent.toLowerCase())===0;});
-    if(hit){chips.forEach(function(c){c.setAttribute('aria-pressed','false');});hit.setAttribute('aria-pressed','true');show(hit.dataset.city);}}
+    if(hit){chips.forEach(function(c){c.setAttribute('aria-pressed','false');});hit.setAttribute('aria-pressed','true');show(hit.dataset.city);}
+    else{chips.forEach(function(c){c.setAttribute('aria-pressed','false');});rows.forEach(function(r){r.hidden=true;});
+      var city=q.split(',')[0].trim();document.querySelector('[data-none-city]').textContent=city;document.querySelector('[data-none]').hidden=false;
+      document.querySelector('[data-count]').innerHTML='<b>0 Cuddle Pros</b> in '+city.replace(/[<>&]/g,'');}}
 })();
 </script>{% endblock %}

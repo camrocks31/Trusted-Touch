@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Edit profile · Trusted Touch</title>
+<meta name="description" content="Find verified, consent-trained Cuddle Pros and Cuddle Peers. Always platonic.">
+<link rel="icon" href="/Trusted-Touch/assets/img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Trusted-Touch/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto-bar">Prototype · sample data · sign-in is pretend</div>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="/Trusted-Touch/"><img src="/Trusted-Touch/assets/img/mark.png" alt="" width="34" height="34"><span>Trusted Touch</span></a>
+<nav class="main-nav" aria-label="Main">
+<a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
+<div class="header-actions">
+<span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" href="/Trusted-Touch/messages/">Messages</a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+</div>
+</div>
+</header>
+<nav class="tabbar" aria-label="App">
+<a href="/Trusted-Touch/find/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</a>
+<a href="/Trusted-Touch/peers/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M12 17c.8-1.6 2.3-2.5 4-2.5 2.5 0 5 1.5 6 4.5"/></svg>Peers</a>
+<a href="/Trusted-Touch/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M8 10h8M8 14h5"/></svg>How it works</a>
+<a class="signed-out" href="/Trusted-Touch/join/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Join free</a>
+<a class="signed-in" hidden href="/Trusted-Touch/messages/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</a>
+<a class="signed-in" hidden data-home href="/Trusted-Touch/dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
+</nav><main id="main"><div class="app">
+<a class="small" href="/Trusted-Touch/dashboard/" data-back>← My account</a>
+<h1 style="font-size:30px;margin-top:12px">Edit profile</h1>
+<p class="muted small" data-admin-note hidden>You're editing another member's profile as an admin. This change is recorded in the audit log.</p>
+<div data-need-signin class="note" hidden>Sign in to edit your profile. <a href="/Trusted-Touch/signin/">Sign in</a></div>
+<form data-edit hidden novalidate>
+<div class="feedback wrong" data-errors hidden style="margin-bottom:16px"></div>
+<div class="who" style="margin-bottom:18px"><img data-img src="" alt="" width="72" height="72" style="border-radius:50%"><p class="small muted" style="margin:0">Photo must match your ID selfie. Photo uploads come with the real app.</p></div>
+<div class="form-row"><label for="e-username">Username</label><input class="field" id="e-username" maxlength="20"></div>
+<div class="form-row"><label for="e-bio">About you</label><textarea class="field" id="e-bio" maxlength="280"></textarea><p class="small muted" style="margin:6px 0 0">Up to 280 characters. No phone numbers, social handles or health claims.</p></div>
+<div class="form-row"><label for="e-city">City</label><select class="field" id="e-city"><option value="vancouver-bc">Vancouver, BC</option><option value="burnaby-bc">Burnaby, BC</option><option value="coquitlam-bc">Coquitlam, BC</option><option value="surrey-bc">Surrey, BC</option><option value="langley-bc">Langley, BC</option><option value="abbotsford-bc">Abbotsford, BC</option></select></div>
+<fieldset class="form-row" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Comfortable with</legend>
+<p class="small muted" style="margin:0 0 8px">Tap to cycle: not listed → fine ✓ → ask first.</p>
+<div class="chip-row" data-comfort><button class="chip" type="button" data-name="Side by side" data-state="off">Side by side</button><button class="chip" type="button" data-name="Holding hands" data-state="off">Holding hands</button><button class="chip" type="button" data-name="Hugs" data-state="off">Hugs</button><button class="chip" type="button" data-name="Spooning" data-state="off">Spooning</button><button class="chip" type="button" data-name="Head on shoulder" data-state="off">Head on shoulder</button><button class="chip" type="button" data-name="Back to back" data-state="off">Back to back</button></div></fieldset>
+<div data-pro-only hidden>
+<fieldset class="form-row" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Rates (CAD)</legend>
+<div class="grid-3" style="gap:8px"><div><label for="e-r60">60 min</label><input class="field" id="e-r60" type="number" min="0" step="5" inputmode="numeric"></div><div><label for="e-r90">90 min</label><input class="field" id="e-r90" type="number" min="0" step="5" inputmode="numeric"></div><div><label for="e-r120">120 min</label><input class="field" id="e-r120" type="number" min="0" step="5" inputmode="numeric"></div></div></fieldset>
+</div>
+<div data-peer-only hidden>
+<fieldset class="form-row" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Open to meeting</legend>
+<div class="chip-row" data-open><button class="chip" type="button" aria-pressed="false" data-name="Women">Women</button><button class="chip" type="button" aria-pressed="false" data-name="Men">Men</button><button class="chip" type="button" aria-pressed="false" data-name="Non-binary">Non-binary</button></div></fieldset>
+<fieldset class="form-row role-pick" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Who can see your photo</legend>
+<label><input type="radio" name="photo" value="members"><span><b>Members only</b><br><span class="muted">Visitors who aren't signed in see a lock</span></span></label>
+<label><input type="radio" name="photo" value="everyone"><span><b>Everyone</b><br><span class="muted">Shown to visitors too</span></span></label></fieldset>
+</div>
+<button class="btn btn-block" type="submit">Save changes</button>
+<div class="feedback right" data-saved hidden style="margin-top:14px">Saved. <a data-view-link href="#">See your profile →</a> <span class="small muted">(Prototype: saved in this browser only.)</span></div>
+</form>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div><h2>Trusted Touch</h2><ul><li><a href="/Trusted-Touch/how-it-works/">How it works</a></li><li><a href="/Trusted-Touch/for-clients/">Book a Cuddle Pro</a></li><li><a href="/Trusted-Touch/safety/">Safety</a></li><li><a href="/Trusted-Touch/code-of-conduct/">Code of conduct</a></li><li><a href="/Trusted-Touch/pricing/">Pricing</a></li><li><a href="/Trusted-Touch/help/">Help</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/Trusted-Touch/how-it-works/platonic-touch/">What is platonic touch?</a></li><li><a href="/Trusted-Touch/how-it-works/consent/">Consent, explained</a></li><li><a href="/Trusted-Touch/how-it-works/first-session/">Your first session</a></li><li><a href="/Trusted-Touch/how-it-works/cuddle-therapy/">Cuddling vs cuddle therapy</a></li></ul></div><div><h2>For Pros</h2><ul><li><a href="/Trusted-Touch/for-pros/">List yourself free</a></li><li><a href="/Trusted-Touch/for-pros/switching/">Switching from another site</a></li><li><a href="/Trusted-Touch/for-pros/pricing/">Pro pricing</a></li><li><a href="/Trusted-Touch/for-pros/training/">Training standard</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/Trusted-Touch/about/">About</a></li><li><a href="/Trusted-Touch/press/">Press</a></li><li><a href="/Trusted-Touch/contact/">Contact</a></li><li><a href="/Trusted-Touch/terms/">Terms</a></li><li><a href="/Trusted-Touch/privacy/">Privacy</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/Trusted-Touch/professional-cuddlers/vancouver-bc/">Vancouver, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/burnaby-bc/">Burnaby, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/coquitlam-bc/">Coquitlam, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/surrey-bc/">Surrey, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/langley-bc/">Langley, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/abbotsford-bc/">Abbotsford, BC</a></li></ul></div>
+</div>
+<p class="footer-note">Trusted Touch is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
+</div>
+</footer><script>window.TT_BASE = "/Trusted-Touch";</script>
+<script src="/Trusted-Touch/assets/js/site.js"></script>
+<script>
+(function(){
+  if(!TT.role()){document.querySelector('[data-need-signin]').hidden=false;return;}
+  TT.loadMembers().then(function(list){
+    var target=new URLSearchParams(location.search).get('member'),asAdmin=target&&TT.role()==='admin'&&!TT.impersonating();
+    var m=asAdmin?Object.assign({},list.find(function(x){return x.slug===target;}),TT.overrides()[target]||{}):TT.me(list);
+    if(!m)return; var f=document.querySelector('[data-edit]'),$=function(s){return f.querySelector(s);}; f.hidden=false;
+    if(asAdmin){document.querySelector('[data-admin-note]').hidden=false;document.querySelector('[data-back]').href=TT.base+'/admin/members/'+m.slug+'/';document.querySelector('[data-back]').textContent='← Back to '+m.username;}
+    $('[data-img]').src=m.avatar_url;$('#e-username').value=m.username||'';$('#e-bio').value=m.bio||'';$('#e-city').value=m.city||'langley-bc';
+    var comfort={};(m.comfort||[]).forEach(function(c){comfort[c.name]=c.ok?'ok':'ask';});
+    function paintChip(b){var s=b.dataset.state;b.setAttribute('aria-pressed',s!=='off');b.textContent=b.dataset.name+(s==='ok'?' ✓':s==='ask'?': ask first':'');b.classList.toggle('on',s==='ok');}
+    f.querySelectorAll('[data-comfort] .chip').forEach(function(b){b.dataset.state=comfort[b.dataset.name]||'off';paintChip(b);b.onclick=function(){b.dataset.state={off:'ok',ok:'ask',ask:'off'}[b.dataset.state];paintChip(b);};});
+    if(m.role==='pro'){$('[data-pro-only]').hidden=false;var r=m.rates||{};$('#e-r60').value=r.m60||'';$('#e-r90').value=r.m90||'';$('#e-r120').value=r.m120||'';}
+    if(m.role==='peer'){$('[data-peer-only]').hidden=false;(m.open_to||[]).forEach(function(o){var b=f.querySelector('[data-open] [data-name="'+o+'"]');if(b)b.setAttribute('aria-pressed','true');});
+      f.querySelectorAll('[data-open] .chip').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');};});
+      var ph=f.querySelector('input[name=photo][value="'+(m.photo||'members')+'"]');if(ph)ph.checked=true;}
+    f.addEventListener('submit',function(e){
+      e.preventDefault();var errs=[],u=$('#e-username').value.trim(),bio=$('#e-bio').value.trim();
+      if(!/^[A-Za-z0-9_]{3,20}$/.test(u))errs.push('Username: 3–20 letters, numbers or underscores.');
+      if(/\d{3}[\s.-]?\d{3}[\s.-]?\d{4}|@[A-Za-z0-9_]{2,}|https?:\/\//.test(bio))errs.push('Keep phone numbers, handles and links out of your bio. Contact stays in the app.');
+      var out={username:u,bio:bio,city:$('#e-city').value,comfort:[].slice.call(f.querySelectorAll('[data-comfort] .chip')).filter(function(b){return b.dataset.state!=='off';}).map(function(b){return {name:b.dataset.name,ok:b.dataset.state==='ok'};})};
+      if(m.role==='pro'){out.rates={m60:+$('#e-r60').value,m90:+$('#e-r90').value,m120:+$('#e-r120').value};if(!(out.rates.m60>0&&out.rates.m90>0&&out.rates.m120>0))errs.push('Enter all three rates.');}
+      if(m.role==='peer'){out.open_to=[].slice.call(f.querySelectorAll('[data-open] [aria-pressed="true"]')).map(function(b){return b.dataset.name;});if(!out.open_to.length)errs.push('Pick at least one group you\'re open to meeting.');var ph=f.querySelector('input[name=photo]:checked');out.photo=ph?ph.value:'members';}
+      var box=$('[data-errors]');if(errs.length){box.hidden=false;box.innerHTML='<b>Please fix:</b><ul>'+errs.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';return;}
+      box.hidden=true;TT.saveProfile(m.slug,out);var s=$('[data-saved]');s.hidden=false;
+      var link=$('[data-view-link]');if(m.slug!=='me'&&(m.role==='pro'||m.role==='peer'))link.href=TT.base+(m.role==='pro'?'/pros/':'/peers/')+m.slug+'/';else{link.href=TT.base+'/dashboard/';link.textContent='Back to my account →';}
+    });
+  });
+})();
+</script></body>
+</html>
