@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Photos and intro{% endblock %}
+{% block main %}
+<div class="app">
+<a class="small" href="{{ url('/profile/edit/') }}">← Edit profile</a>
+<h1 style="font-size:30px;margin-top:12px">Photos and intro</h1>
+<div data-need-signin class="note" hidden>Sign in to manage your photos. <a href="{{ url('/signin/') }}">Sign in</a></div>
+<div data-body hidden>
+<p class="small muted">A person approves each new photo, video and voice intro before members see it. <a href="{{ url('/photo-rules/') }}">Photo rules</a>. Prototype: files stay in this browser and are never uploaded.</p>
+
+<h2 class="sub">Main photo</h2>
+<div class="media-row"><img data-main src="" alt="Your main photo" width="88" height="88" class="round"><div><span class="pill pill-ok" data-main-badge>Photo verified</span><p class="small muted" data-main-note style="margin:6px 0 0"></p>
+<label class="btn btn-sm btn-ghost" for="p-main" style="margin-top:8px">Choose a new main photo</label><input id="p-main" type="file" accept="image/*" class="sr-only"></div></div>
+<div class="panel" data-selfie hidden style="border:1px solid var(--line)">
+<div class="media-swap"><figure><img data-cur src="" alt="Current main photo" width="80" height="80" class="round"><figcaption><span class="pill pill-ok">Verified</span></figcaption></figure><span aria-hidden="true">→</span><figure><img data-new src="" alt="New main photo" width="80" height="80" class="round"><figcaption><span class="pill pill-wait">Not matched yet</span></figcaption></figure></div>
+<b>One quick selfie to match it</b>
+<p class="small">Only a new main photo needs this. Your current photo stays up and stays verified until the new one passes. About 10 seconds, no ID needed, and the selfie is deleted right after the match.</p>
+<button class="btn btn-sm" type="button" data-selfie-yes>Pretend the selfie matched</button>
+<button class="btn btn-sm btn-ghost" type="button" data-selfie-no>Pretend it didn't match</button>
+<button class="btn btn-sm btn-quiet" type="button" data-selfie-cancel>Keep my current main photo</button>
+</div>
+
+<h2 class="sub">More photos <span class="muted small" data-count></span></h2>
+<div class="photo-grid" data-grid></div>
+<label class="btn btn-sm btn-ghost" for="p-extra" data-add-label>Add a photo</label><input id="p-extra" type="file" accept="image/*" class="sr-only">
+
+<h2 class="sub">Intro</h2>
+<div class="media-row"><span class="media-icon" aria-hidden="true">▶</span><div><b>Intro video</b><p class="small muted" style="margin:2px 0 6px">30 or 60 seconds, optional</p><span data-video-state></span>
+<div class="chip-row" data-video-btns style="margin-top:8px"><button class="btn btn-sm btn-ghost" type="button" data-rec="video" data-len="30">Record 30 seconds</button><button class="btn btn-sm btn-ghost" type="button" data-rec="video" data-len="60">Record 60 seconds</button></div></div></div>
+<div class="media-row"><span class="media-icon" aria-hidden="true">♪</span><div><b>Voice intro</b><p class="small muted" style="margin:2px 0 6px">Up to {{ data.policy.voice_intro_seconds }} seconds, optional</p><span data-voice-state></span>
+<div class="chip-row" style="margin-top:8px"><button class="btn btn-sm btn-ghost" type="button" data-rec="voice" data-len="45">Pretend to record</button></div></div></div>
+<p class="small muted">Ideas for your intro: what a good session feels like to you, and how you like to check in. No contact details, prices or health claims.</p>
+<button class="btn btn-sm btn-quiet" type="button" data-reset>Reset this prototype page</button>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  if(!TT.role()){document.querySelector('[data-need-signin]').hidden=false;return;}
+  var KEY='tt_media_local',MAX=TT_POLICY.max_photos,M=TT.readJSON(KEY,{});M.extra=M.extra||[];
+  var $=function(s){return document.querySelector(s);},pending=null;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(M));}catch(e){alertBox('This browser is out of space for prototype photos. Reset the page.');}}
+  function alertBox(t){var n=$('[data-main-note]');n.textContent=t;}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function pill(st){return st==='approved'?'<span class="pill pill-ok">Approved</span>':st==='rejected'?'<span class="pill pill-no">Not approved</span>':'<span class="pill pill-wait">In review</span>';}
+  function read(file,cb){if(!file||!/^image\//.test(file.type))return;var r=new FileReader(),img=new Image();r.onload=function(){img.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,480/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8));};img.src=r.result;};r.readAsDataURL(file);}
+  TT.loadMembers().then(function(list){
+    var me=TT.me(list)||{};
+    if(!M.main)M.main={src:me.avatar_url,status:'approved',verified:me.verified_on||(me.account&&me.account.joined)||'at sign-up'};
+    $('[data-body]').hidden=false;paint();
+  });
+  function paint(){
+    $('[data-main]').src=M.main.src;$('[data-cur]').src=M.main.src;
+    $('[data-main-note]').textContent=M.mainPendingNote||('Matched to your ID check selfie on '+M.main.verified+'. It stays verified.');
+    var g=$('[data-grid]');g.innerHTML=M.extra.map(function(p,i){return '<figure><img src="'+p.src+'" alt="Extra photo '+(i+1)+'" width="96" height="96">'+pill(p.status)+(p.reason?'<figcaption class="small">'+esc(p.reason)+'</figcaption>':'')+'<button class="linkish small" type="button" data-del="'+i+'">Remove</button></figure>';}).join('')||'<p class="small muted">No extra photos yet.</p>';
+    var used=1+M.extra.length;$('[data-count]').textContent='('+used+' of '+MAX+')';$('[data-add-label]').hidden=used>=MAX;
+    g.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){M.extra.splice(+b.dataset.del,1);save();paint();};});
+    $('[data-video-state]').innerHTML=M.video?pill(M.video.status)+' <span class="small muted">'+M.video.len+' seconds</span>':'<span class="small muted">Not added</span>';
+    $('[data-voice-state]').innerHTML=M.voice?pill(M.voice.status)+' <span class="small muted">'+M.voice.len+' seconds</span>':'<span class="small muted">Not added</span>';
+  }
+  $('#p-main').addEventListener('change',function(e){read(e.target.files[0],function(src){pending=src;$('[data-new]').src=src;$('[data-selfie]').hidden=false;});e.target.value='';});
+  $('[data-selfie-yes]').onclick=function(){M.main={src:pending,status:'review',verified:new Date().toISOString().slice(0,10)};M.mainPendingNote='Matched to your new selfie. A person is reviewing it; your old photo shows until then.';$('[data-selfie]').hidden=true;
+    setTimeout(function(){M.main.status='approved';M.mainPendingNote=null;save();paint();},2500);save();paint();};
+  $('[data-selfie-no]').onclick=function(){M.mainPendingNote='The new photo didn\u2019t match your selfie, so a person will look at it. Nothing changes on your profile meanwhile.';$('[data-selfie]').hidden=true;save();paint();};
+  $('[data-selfie-cancel]').onclick=function(){pending=null;$('[data-selfie]').hidden=true;};
+  $('#p-extra').addEventListener('change',function(e){read(e.target.files[0],function(src){if(1+M.extra.length>=MAX)return;var item={src:src,status:'review'};M.extra.push(item);var bad=M.extra.length%3===0;save();paint();
+    setTimeout(function(){item.status=bad?'rejected':'approved';if(bad)item.reason='Shows swimwear. Profile photos need you fully clothed. (Prototype: every third photo is turned down to show this.)';save();paint();},2500);});e.target.value='';});
+  document.querySelectorAll('[data-rec]').forEach(function(b){b.onclick=function(){var k=b.dataset.rec;M[k]={status:'review',len:+b.dataset.len};save();paint();setTimeout(function(){M[k].status='approved';save();paint();},2500);};});
+  $('[data-reset]').onclick=function(){try{localStorage.removeItem(KEY);}catch(e){}location.reload();};
+})();
+</script>{% endblock %}

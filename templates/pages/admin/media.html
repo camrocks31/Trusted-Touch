@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Admin · Media review{% endblock %}
+{% block main %}
+<div class="admin-wrap" style="max-width:960px">
+{% include "partials/admin-gate.html" %}
+<div data-admin-body hidden>
+<a class="small" href="{{ url('/admin/') }}">← Admin</a>
+<h1 style="font-size:32px;margin-top:12px">Media review</h1>
+<p class="muted">Every photo, intro video and voice intro waits here until a person approves it. Flagged items are at the top. Prototype: decisions are not saved.</p>
+{% set byslug = {} %}{% for x in data.members %}{% set _ = byslug.update({x.slug: x}) %}{% endfor %}
+<div class="rules-list">
+{% set q = data.media_queue["items"] %}{% for it in (q | rejectattr("flag","equalto","none") | list) + (q | selectattr("flag","equalto","none") | list) %}{% set mb = byslug[it.member] %}
+<section class="rule-group" data-item>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div class="who" style="min-width:0"><img src="{{ mb.avatar_url }}" alt=""><div style="min-width:0;overflow-wrap:anywhere"><b>{{ it.kind }}</b><br><a href="{{ url('/admin/members/' ~ mb.slug ~ '/') }}">{{ mb.username }}</a><div class="small muted">{{ it.id }} · waiting {{ it.waiting }}</div></div></div>
+{% if it.flag != "none" %}<span class="status status-suspended">Flagged</span>{% else %}<span class="status status-pending">Waiting</span>{% endif %}</div>
+<p class="small" style="margin:10px 0">Automatic check: {{ it.check }}</p>
+<div class="chip-row" data-actions><button class="btn btn-sm" type="button" data-approve>Approve</button>
+<label class="sr-only" for="why-{{ it.id }}">Reason, if not approved</label><select class="field" id="why-{{ it.id }}" style="max-width:320px;min-height:40px"><option value="">Reason, if not approved</option>{% for r in data.media_queue.reasons %}<option>{{ r }}</option>{% endfor %}</select>
+<button class="btn btn-sm btn-ghost" type="button" data-reject>Not approved</button></div>
+<p class="small" data-result hidden></p>
+</section>
+{% endfor %}
+</div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+document.querySelectorAll('[data-item]').forEach(function(s){var out=s.querySelector('[data-result]'),sel=s.querySelector('select');
+  s.querySelector('[data-approve]').onclick=function(){out.hidden=false;out.textContent='Approved. The member gets an email, and this is written to the audit log.';s.querySelector('[data-actions]').hidden=true;};
+  s.querySelector('[data-reject]').onclick=function(){if(!sel.value){out.hidden=false;out.textContent='Pick a reason first.';return;}out.hidden=false;
+    out.textContent=/Nudity/.test(sel.value)?'Sent to the safety team. The account is held and the file is kept for review only.':'Not approved: \u201c'+sel.value+'\u201d. The member gets an email with this reason.';s.querySelector('[data-actions]').hidden=true;};});
+</script>{% endblock %}

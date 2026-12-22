@@ -8,3 +8,6 @@ dormant_months: 12          # no sign-in for this long = dormant, hidden from se
 min_age: 19                 # minimum age to join
 checkup_months: 6           # how often members re-confirm their city and the relationship question
 intro_call_minutes: 15     # suggested length of the free video intro call before a first session
+max_photos: 6               # main photo + up to 5 more (matches the mockups)
+intro_video_seconds: 60     # intro video: 30 or 60 seconds, optional
+voice_intro_seconds: 60     # voice intro: up to 60 seconds, optional

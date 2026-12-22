@@ -1,1 +1,1 @@
-{"cooling_off_days": 30, "request_expiry_days": 7, "weekly_request_cap": 5, "dormant_months": 12, "min_age": 19, "checkup_months": 6, "intro_call_minutes": 15, "dormant_days": 365}
+{"cooling_off_days": 30, "request_expiry_days": 7, "weekly_request_cap": 5, "dormant_months": 12, "min_age": 19, "checkup_months": 6, "intro_call_minutes": 15, "max_photos": 6, "intro_video_seconds": 60, "voice_intro_seconds": 60, "dormant_days": 365}

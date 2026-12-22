@@ -8,7 +8,7 @@
 <div data-need-signin class="note" hidden>Sign in to edit your profile. <a href="{{ url('/signin/') }}">Sign in</a></div>
 <form data-edit hidden novalidate>
 <div class="feedback wrong" data-errors hidden style="margin-bottom:16px"></div>
-<div class="who" style="margin-bottom:18px"><img data-img src="" alt="" width="72" height="72" style="border-radius:50%"><p class="small muted" style="margin:0">Photo must match your ID selfie. Photo uploads come with the real app.</p></div>
+<div class="who" style="margin-bottom:18px"><img data-img src="" alt="" width="72" height="72" style="border-radius:50%"><div><p class="small muted" style="margin:0 0 6px">Your main photo is matched to your ID check selfie.</p><a class="btn btn-sm btn-ghost" href="{{ url('/profile/photos/') }}">Photos and intro</a></div></div>
 <div class="form-row"><label for="e-username">Username</label><input class="field" id="e-username" maxlength="20"></div>
 <div class="form-row"><label for="e-bio">About you</label><textarea class="field" id="e-bio" maxlength="280"></textarea><p class="small muted" style="margin:6px 0 0">Up to 280 characters. No phone numbers, social handles or health claims.</p></div>
 <div class="form-row"><label for="e-city">City</label><select class="field" id="e-city">{% for c in data.cities %}<option value="{{ c.slug }}">{{ c.name }}, {{ c.province }}</option>{% endfor %}</select></div>

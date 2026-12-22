@@ -12,7 +12,7 @@
 - section: Safety
   items:
     - q: How do you verify people?
-      a: Every member scans a government ID and takes a selfie. Profile photos are matched to that selfie.
+      a: Every member scans a government ID and takes a live selfie. Your main photo is matched to that selfie once, then the ID scan and selfie are deleted. We keep only the result and the date.
     - q: What is check-in?
       a: You tap Check in when a session starts and Check out when it ends. If you haven't checked out 30 minutes after the end time, the trusted contact you chose gets a text with your session details.
     - q: Is check-in an emergency service?

@@ -13,6 +13,7 @@
 <div><b>{{ ms | selectattr("role","equalto","client") | list | length }}</b><span>Clients</span></div>
 <a href="#members" data-filter-status="pending"><b>{{ ms | selectattr("account.status","equalto","pending") | list | length }}</b><span>Waiting on ID check</span></a>
 <a href="#members" data-filter-status="dormant"><b>{{ ms | selectattr("account.status","equalto","dormant") | list | length }}</b><span>Dormant (12+ months)</span></a>
+<a href="{{ url('/admin/media/') }}"><b>{{ data.media_queue["items"] | length }}</b><span>Media to review →</span></a>
 <a href="{{ url('/admin/reports/') }}"><b>{{ data.reports.reports | selectattr("status","equalto","open") | list | length }}</b><span>Open reports →</span></a>
 </div>
 

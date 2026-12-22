@@ -141,7 +141,7 @@
       } else {
         TT.signIn(r, picked ? picked.dataset.member : null);
       }
-      var next = form.dataset.next === "onboarding" ? "/onboarding/?course=" + r : (r === "admin" ? "/admin/" : "/dashboard/");
+      var next = form.dataset.next === "onboarding" ? "/verify/?course=" + r : (r === "admin" ? "/admin/" : "/dashboard/");
       window.location.href = base + next;
     });
   });

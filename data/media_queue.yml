@@ -1,0 +1,14 @@
+# Sample items in the admin media review queue (prototype only).
+reasons:
+  - Main photo doesn't show a face
+  - Swimwear, underwear or see-through clothing
+  - Suggestive pose or setting
+  - Other people or children
+  - Contact details in the photo
+  - Nudity (send to safety team)
+items:
+  - { id: M-2041, member: priya-k, kind: Main photo, check: "No nudity found · face matched to ID selfie", flag: none, waiting: 2 hours }
+  - { id: M-2042, member: jordan-s, kind: Extra photo, check: "No nudity found", flag: none, waiting: 3 hours }
+  - { id: M-2043, member: kofi-b, kind: Main photo, check: "Face did not match the ID selfie", flag: match, waiting: 5 hours }
+  - { id: M-2044, member: tomas-v, kind: Intro video, check: "60 seconds · automatic check found no nudity", flag: none, waiting: 6 hours }
+  - { id: M-2045, member: ravi-s, kind: Voice intro, check: "48 seconds · audio, listen before approving", flag: none, waiting: 1 day }

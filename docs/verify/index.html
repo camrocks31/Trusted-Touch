@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Main photo and ID check · ClearCuddle</title>
+<meta name="description" content="Find verified, consent-trained Cuddle Pros and Cuddle Peers. Always platonic.">
+<link rel="icon" href="/Trusted-Touch/assets/img/mark.png">
+<link rel="apple-touch-icon" href="/Trusted-Touch/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1D6F6A">
+<meta property="og:title" content="Main photo and ID check · ClearCuddle">
+<meta property="og:description" content="Find verified, consent-trained Cuddle Pros and Cuddle Peers. Always platonic.">
+<meta property="og:image" content="https://camrocks31.github.io/Trusted-Touch/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Trusted-Touch/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto-bar">Prototype · sample data · sign-in is pretend</div>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="/Trusted-Touch/"><img src="/Trusted-Touch/assets/img/mark.png" alt="" width="34" height="34"><span>ClearCuddle</span></a>
+<nav class="main-nav" aria-label="Main">
+<a href="/Trusted-Touch/for-clients/">Book a Pro</a><a href="/Trusted-Touch/peers/">Cuddle Peers</a><a href="/Trusted-Touch/for-pros/">Become a Pro</a><a href="/Trusted-Touch/how-it-works/">How it works</a></nav>
+<div class="header-actions">
+<span class="signed-out"><a class="link-plain" href="/Trusted-Touch/signin/">Sign in</a><a class="btn btn-sm" href="/Trusted-Touch/join/">Join free</a></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/Trusted-Touch/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" href="/Trusted-Touch/messages/">Messages</a><a class="link-plain" data-home href="/Trusted-Touch/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+</div>
+</div>
+</header>
+<nav class="tabbar" aria-label="App">
+<a href="/Trusted-Touch/find/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</a>
+<a href="/Trusted-Touch/peers/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M12 17c.8-1.6 2.3-2.5 4-2.5 2.5 0 5 1.5 6 4.5"/></svg>Peers</a>
+<a href="/Trusted-Touch/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M8 10h8M8 14h5"/></svg>How it works</a>
+<a class="signed-out" href="/Trusted-Touch/join/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Join free</a>
+<a class="signed-in" hidden href="/Trusted-Touch/messages/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</a>
+<a class="signed-in" hidden data-home href="/Trusted-Touch/dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
+</nav><main id="main"><div class="app" id="verify">
+<div data-need-signin class="note" hidden>Start by joining. <a href="/Trusted-Touch/join/">Join ClearCuddle</a></div>
+<section data-stage="photo" hidden>
+<div class="eyebrow">Step 2 of 4 · main photo</div>
+<div class="progress"><span class="done"></span><span class="done"></span><span></span><span></span></div>
+<h1 style="font-size:30px">Add your main photo</h1>
+<p>Next you'll scan your ID and take a live selfie. We match this photo to that selfie once, so members know your photo is really you.</p>
+<div class="photo-pick">
+<img data-preview src="/Trusted-Touch/assets/img/avatars/new-member.svg" alt="Your main photo" width="160" height="160">
+<label class="btn btn-ghost" for="v-file">Choose a photo</label>
+<input id="v-file" type="file" accept="image/*" class="sr-only">
+<p class="small muted" data-file-note>Prototype: the photo stays in this browser and is never uploaded.</p>
+</div>
+<ul class="ticks">
+<li>Your face, clear and front-on, no sunglasses</li>
+<li>Fully clothed, just you</li>
+<li>Once it's verified, it stays verified</li>
+</ul>
+<p class="small"><a href="/Trusted-Touch/photo-rules/">Read the photo rules</a></p>
+<div class="feedback wrong" data-photo-err hidden>Choose a photo first.</div>
+<button class="btn btn-block" type="button" data-to-id>Continue to ID check</button>
+</section>
+
+<section data-stage="id" hidden>
+<div class="eyebrow">Step 3 of 4 · ID check</div>
+<div class="progress"><span class="done"></span><span class="done"></span><span class="done"></span><span></span></div>
+<h1 style="font-size:30px">Check your ID</h1>
+<p>Scan a government photo ID, then take a live selfie. Our ID partner, Didit, does the check. Your ID scan and selfie are deleted as soon as the result comes back.</p>
+<div class="panel" style="background:var(--surface-alt)"><b>In the real app</b><p class="small muted" style="margin:6px 0 0">This opens Didit's secure check on your phone. In this prototype, tap the button to pretend it passed.</p></div>
+<button class="btn btn-block" type="button" data-pass style="margin-top:18px">Pretend the ID check passed</button>
+</section>
+
+<section data-stage="done" hidden>
+<div class="eyebrow">Step 3 of 4 · done</div>
+<div class="progress"><span class="done"></span><span class="done"></span><span class="done"></span><span></span></div>
+<div style="text-align:center"><span class="verified-photo"><img data-preview src="" alt="Your main photo" width="140" height="140"><span aria-hidden="true">✓</span></span>
+<h1 style="font-size:30px">You're verified</h1></div>
+<div class="check-row"><b>ID checked</b><span>Adult, real ID, not on the ban list</span></div>
+<div class="check-row"><b>Photo verified</b><span>Your main photo matches your live selfie</span></div>
+<p class="small muted panel" style="background:var(--surface-alt)">Your ID scan and selfie are deleted now. We keep only the result and the date. This photo stays verified: you'll never be asked to upload it again.</p>
+<a class="btn btn-block" data-next href="#">Last step: the consent course</a>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div><h2>ClearCuddle</h2><ul><li><a href="/Trusted-Touch/how-it-works/">How it works</a></li><li><a href="/Trusted-Touch/for-clients/">Book a Cuddle Pro</a></li><li><a href="/Trusted-Touch/safety/">Safety</a></li><li><a href="/Trusted-Touch/code-of-conduct/">Code of conduct</a></li><li><a href="/Trusted-Touch/pricing/">Pricing</a></li><li><a href="/Trusted-Touch/help/">Help</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/Trusted-Touch/how-it-works/platonic-touch/">What is platonic touch?</a></li><li><a href="/Trusted-Touch/how-it-works/consent/">Consent, explained</a></li><li><a href="/Trusted-Touch/how-it-works/first-session/">Your first session</a></li><li><a href="/Trusted-Touch/how-it-works/cuddle-therapy/">Cuddling vs cuddle therapy</a></li><li><a href="/Trusted-Touch/how-it-works/feelings/">When feelings develop</a></li></ul></div><div><h2>For Pros</h2><ul><li><a href="/Trusted-Touch/for-pros/">List yourself free</a></li><li><a href="/Trusted-Touch/for-pros/switching/">Switching from another site</a></li><li><a href="/Trusted-Touch/for-pros/pricing/">Pro pricing</a></li><li><a href="/Trusted-Touch/for-pros/training/">Training standard</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/Trusted-Touch/about/">About</a></li><li><a href="/Trusted-Touch/press/">Press</a></li><li><a href="/Trusted-Touch/contact/">Contact</a></li><li><a href="/Trusted-Touch/terms/">Terms</a></li><li><a href="/Trusted-Touch/privacy/">Privacy</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/Trusted-Touch/professional-cuddlers/vancouver-bc/">Vancouver, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/burnaby-bc/">Burnaby, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/coquitlam-bc/">Coquitlam, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/surrey-bc/">Surrey, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/langley-bc/">Langley, BC</a></li><li><a href="/Trusted-Touch/professional-cuddlers/abbotsford-bc/">Abbotsford, BC</a></li></ul></div>
+</div>
+<p class="footer-note">ClearCuddle is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
+</div>
+</footer><script>window.TT_BASE = "/Trusted-Touch"; window.TT_POLICY = {"checkup_months": 6, "cooling_off_days": 30, "dormant_days": 365, "dormant_months": 12, "intro_call_minutes": 15, "intro_video_seconds": 60, "max_photos": 6, "min_age": 19, "request_expiry_days": 7, "voice_intro_seconds": 60, "weekly_request_cap": 5};</script>
+<script src="/Trusted-Touch/assets/js/site.js"></script>
+<script>
+(function(){
+  var KEY='tt_media_local',course=new URLSearchParams(location.search).get('course')||TT.role()||'client';
+  if(!TT.role()){document.querySelector('[data-need-signin]').hidden=false;return;}
+  var media=TT.readJSON(KEY,{}),photo=media.main&&media.main.src;
+  function show(s){document.querySelectorAll('[data-stage]').forEach(function(x){x.hidden=x.dataset.stage!==s;});window.scrollTo(0,0);}
+  function paint(){document.querySelectorAll('[data-preview]').forEach(function(i){if(photo)i.src=photo;});}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(media));}catch(e){}}
+  document.getElementById('v-file').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
+    if(!/^image\//.test(f.type)){document.querySelector('[data-file-note]').textContent='That file isn\u2019t a photo.';return;}
+    var img=new Image(),r=new FileReader();r.onload=function(){img.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,480/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.82);paint();document.querySelector('[data-photo-err]').hidden=true;};img.src=r.result;};r.readAsDataURL(f);});
+  document.querySelector('[data-to-id]').onclick=function(){if(!photo){document.querySelector('[data-photo-err]').hidden=false;return;}media.main={src:photo,status:'approved',verified:new Date().toISOString().slice(0,10)};save();show('id');};
+  document.querySelector('[data-pass]').onclick=function(){TT.saveProfile('me',{avatar_url:photo,verified_on:new Date().toISOString().slice(0,10)});show('done');};
+  document.querySelector('[data-next]').href=TT.base+'/onboarding/?course='+course;
+  paint();show(media.main&&media.main.verified&&location.hash==='#done'?'done':'photo');
+})();
+</script></body>
+</html>

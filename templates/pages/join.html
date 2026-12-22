@@ -2,10 +2,10 @@
 {% block title %}Join free{% endblock %}
 {% block main %}
 <div class="app">
-<div class="eyebrow">Step 1 of 3 · about 8–10 minutes in all</div>
-<div class="progress"><span class="done"></span><span></span><span></span></div>
+<div class="eyebrow">Step 1 of 4 · about 8–10 minutes in all</div>
+<div class="progress"><span class="done"></span><span></span><span></span><span></span></div>
 <h1 style="font-size:32px">Join ClearCuddle</h1>
-<p class="muted">Account, then an ID check, then a short consent course. Prototype: what you type stays in this browser only.</p>
+<p class="muted">Account, then your main photo and an ID check, then a short consent course. Prototype: what you type stays in this browser only.</p>
 <form data-demo-auth data-next="onboarding" novalidate>
 <div class="feedback wrong" data-errors hidden style="margin-bottom:16px"></div>
 <fieldset style="border:0;padding:0;margin:0 0 20px"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">I want to</legend>
@@ -19,7 +19,7 @@
 <div class="form-row"><label for="j-pass">Password</label><input class="field" id="j-pass" type="password" autocomplete="new-password"></div>
 <div class="form-row"><label for="j-dob">Date of birth <span class="muted">({{ data.policy.min_age }}+)</span></label><input class="field" id="j-dob" type="date"></div>
 {% include "partials/relationship.html" %}
-<div class="panel" style="background:var(--surface-alt);margin-bottom:20px"><b>Next: verify your ID</b><p class="small muted" style="margin:6px 0 0">Scan a government ID and take a selfie. Only a Verified badge is shown on your profile. Your ID stays private. (Skipped in this prototype.)</p></div>
+<div class="panel" style="background:var(--surface-alt);margin-bottom:20px"><b>Next: your main photo and ID check</b><p class="small muted" style="margin:6px 0 0">Add your main photo, then scan a government ID and take a live selfie. Your photo is matched to the selfie once. Only the Verified and Photo verified badges show on your profile; your ID stays private.</p></div>
 <button class="btn btn-block" type="submit">Continue</button>
 <p class="small muted" style="text-align:center;margin-top:14px">Already a member? <a href="{{ url('/signin/') }}">Sign in</a></p>
 </form>
