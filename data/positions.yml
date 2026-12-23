@@ -1,0 +1,54 @@
+# The cuddle positions guide. One entry per position; profiles, search and the guide all read this list.
+# closeness: 1 gentle, 2 cozy, 3 close. made_up: true = a ClearCuddle name for something people already do.
+# Every position is fully clothed and platonic. Anyone can stop or change position at any time.
+- { slug: holding-hands, name: Holding hands, closeness: 1, made_up: false,
+    blurb: "The classic opener. Easy to start, easy to stop.",
+    tip: "Good for a first meet or a first few minutes." }
+- { slug: side-by-side, name: Side by side, closeness: 1, made_up: false,
+    blurb: "Shoulders and arms touching, both facing the same way. Like watching a movie with a friend.",
+    tip: "Great when you want company more than contact." }
+- { slug: starfish, name: The Starfish, closeness: 1, made_up: true,
+    blurb: "Lying on your backs, arms out, just your hands touching. Lots of space, a little connection.",
+    tip: "Good for people who run warm or want room to breathe." }
+- { slug: back-to-back, name: Back to back, closeness: 1, made_up: false,
+    blurb: "Sitting back to back and leaning on each other. Support without eye contact.",
+    tip: "Surprisingly grounding. Good for talking or quiet." }
+- { slug: tea-cozy, name: The Tea Cozy, closeness: 1, made_up: true,
+    blurb: "Side by side under one blanket, warm drinks in hand. Cuddling, mostly by blanket.",
+    tip: "Hands busy, nothing to figure out." }
+- { slug: head-on-shoulder, name: Head on shoulder, closeness: 2, made_up: false,
+    blurb: "One person rests their head on the other's shoulder.",
+    tip: "Say which side works for you." }
+- { slug: sidekick, name: The Sidekick, closeness: 2, made_up: true,
+    blurb: "An arm around the shoulders while you sit side by side.",
+    tip: "Check the arm is welcome, not heavy." }
+- { slug: koala, name: The Koala, closeness: 2, made_up: true,
+    blurb: "Hugging the other person's arm like a koala on a branch.",
+    tip: "Cozy for the koala; the branch keeps a free hand." }
+- { slug: bear-hug, name: Bear hug, closeness: 2, made_up: false,
+    blurb: "A standing, full-arm hug. Long or short, your call.",
+    tip: "Agree how long before you start, or tap to end." }
+- { slug: footrest, name: The Footrest, closeness: 2, made_up: true,
+    blurb: "One person stretches out on the couch with their feet in the other's lap.",
+    tip: "Socks on. Ask before any foot rubs." }
+- { slug: burrito, name: The Burrito, closeness: 2, made_up: true,
+    blurb: "One person is wrapped up snug in a blanket; the other hugs the burrito.",
+    tip: "Good for people who like pressure but not skin contact." }
+- { slug: head-on-lap, name: Head on lap, closeness: 3, made_up: false,
+    blurb: "One person lies down with their head on the other's lap.",
+    tip: "Say if hair touching is welcome." }
+- { slug: armchair, name: The Armchair, closeness: 3, made_up: true,
+    blurb: "Sitting on the floor, one person leans back against the other's chest like a comfy chair.",
+    tip: "The chair can always ask to shift." }
+- { slug: heartbeat, name: The Heartbeat, closeness: 3, made_up: true,
+    blurb: "Lying down, one person rests their head on the other's chest.",
+    tip: "Very calming. Check breathing room for both." }
+- { slug: little-spoon, name: Little spoon, closeness: 3, made_up: false,
+    blurb: "Lying on your side, held from behind.",
+    tip: "Say if you'd like an arm over you or not." }
+- { slug: big-spoon, name: Big spoon, closeness: 3, made_up: false,
+    blurb: "Lying on your side, holding someone from behind.",
+    tip: "Keep a pillow between you if that feels better." }
+- { slug: spaghetti, name: Spaghetti, closeness: 3, made_up: false,
+    blurb: "Lying side by side with arms and legs loosely tangled, like a bowl of noodles.",
+    tip: "Easy to untangle: just say the word." }

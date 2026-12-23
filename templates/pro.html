@@ -25,7 +25,7 @@
 <h2 style="font-size:20px">Rates</h2>
 <div class="rates"><div class="rate"><span>60 min</span><b>${{ p.rates.m60 }}</b></div><div class="rate"><span>90 min</span><b>${{ p.rates.m90 }}</b></div><div class="rate"><span>120 min</span><b>${{ p.rates.m120 }}</b></div></div>
 <h2 style="font-size:20px">Comfortable with</h2>
-<div class="comfort">{% for x in p.comfort %}<span class="badge{% if not x.ok %} badge-plain{% endif %}">{{ x.name }}{% if x.ok %} ✓{% else %}: ask first{% endif %}</span>{% endfor %}</div>
+<div class="comfort">{% for lv, label, cls in [("fine","Fine","badge"),("ask_first","Ask first","badge badge-plain"),("hard_no","Hard no","badge badge-no")] %}{% set xs = p.comfort | selectattr("level","equalto",lv) | list %}{% if xs %}<div class="comfort-row"><b class="small">{{ label }}</b> {% for x in xs %}<a class="{{ cls }}" href="{{ url('/cuddle-positions/') }}#{{ x.slug }}">{{ x.name }}</a>{% endfor %}</div>{% endif %}{% endfor %}</div>
 <h2 style="font-size:20px">Session style</h2>
 <p>{{ p.style }}</p>
 <dl class="facts">

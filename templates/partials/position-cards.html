@@ -1,0 +1,16 @@
+{# Position cards. compact=true for Edit profile. Buttons are added by positions.js #}
+{% set close_names = {1: "Gentle", 2: "Cozy", 3: "Close"} %}
+<div class="pos-grid{% if compact %} pos-compact{% endif %}" data-pos-grid>
+{% for p in data.positions %}
+<article class="pos-card" data-pos="{{ p.slug }}" data-close="{{ p.closeness }}" id="{{ p.slug }}">
+<img src="{{ url(p.img) }}" alt="" width="240" height="160" loading="lazy">
+<div class="pos-body">
+<div class="pos-tags"><span class="pos-close pos-close-{{ p.closeness }}">{{ close_names[p.closeness] }}</span>{% if p.made_up %}<span class="pos-made">ClearCuddle name</span>{% endif %}</div>
+<h3>{{ p.name }}</h3>
+{% if not compact %}<p>{{ p.blurb }}</p><p class="small muted">{{ p.tip }}</p>{% else %}<p class="small muted">{{ p.blurb }}</p>{% endif %}
+<div class="lvl-row" role="group" aria-label="{{ p.name }}: your answer" data-levels></div>
+<p class="small muted pos-picked" data-picked aria-live="polite"></p>
+</div>
+</article>
+{% endfor %}
+</div>

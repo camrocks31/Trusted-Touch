@@ -3,6 +3,7 @@
 # role: pro | peer | client | admin
 # account.last_active: date of last sign-in. 12+ months ago = dormant (hidden from search; build.py works it out).
 # reply_rate: % of message requests answered. reply_time: typical hours to reply.
+# comfort: [position slug, fine | ask_first | hard_no] — slugs from data/positions.yml.
 # avatar: drawn by build.py (no real photos). skin 1-6, hair style, hair colour, shirt colour, extras.
 # Pros, Peers, clients, admin views, city pages and search all read from this one list.
 
@@ -22,7 +23,7 @@
   reviews: 31
   rates: { m60: 90, m90: 130, m120: 170 }
   where: [Home studio, Public first meet]
-  comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, false]]
+  comfort: [[side-by-side, fine], [holding-hands, fine], [bear-hug, fine], [little-spoon, ask_first], [big-spoon, ask_first], [armchair, hard_no]]
   bio: Calm, quiet sessions with lots of talking first. Big couch, plenty of tea, no rush.
   languages: "English"
   style: "Quiet and slow. Lots of check-ins, and silence is welcome."
@@ -48,7 +49,7 @@
   reviews: 14
   rates: { m60: 80, m90: 115, m120: 150 }
   where: [Home studio]
-  comfort: [[Side by side, true], [Hugs, true], [Holding hands, false], [Spooning, false]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [holding-hands, ask_first], [little-spoon, ask_first], [big-spoon, ask_first], [heartbeat, hard_no]]
   bio: Big on conversation and a relaxed pace. Board games are welcome if you'd like to ease in.
   languages: "English, French"
   style: "Talk first, then settle in. Board games if you want to ease in."
@@ -74,7 +75,7 @@
   reviews: 0
   rates: { m60: 95, m90: 135, m120: 175 }
   where: [Home studio, Your place]
-  comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, true]]
+  comfort: [[side-by-side, fine], [holding-hands, fine], [bear-hug, fine], [little-spoon, fine], [big-spoon, fine], [head-on-lap, hard_no]]
   bio: New to ClearCuddle. Gentle, unhurried sessions, with as much or as little talking as you like.
   languages: "English, Hindi, Punjabi"
   style: "Warm and chatty. Good for first-timers."
@@ -99,7 +100,7 @@
   reviews: 64
   rates: { m60: 110, m90: 155, m120: 200 }
   where: [Home studio, Public first meet]
-  comfort: [[Side by side, true], [Hugs, true], [Spooning, true], [Holding hands, true]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [little-spoon, fine], [big-spoon, fine], [holding-hands, fine], [spaghetti, hard_no]]
   bio: Former dance teacher. Grounded, playful and very clear about boundaries. Weighted blankets on request.
   languages: "English, Spanish"
   style: "Calm, weighted blankets, low light. Mostly quiet."
@@ -125,7 +126,7 @@
   reviews: 22
   rates: { m60: 100, m90: 140, m120: 180 }
   where: [Home studio]
-  comfort: [[Side by side, true], [Hugs, true], [Holding hands, true], [Spooning, false]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [holding-hands, fine], [little-spoon, ask_first], [big-spoon, ask_first], [spaghetti, hard_no]]
   bio: Slow mornings, warm drinks and quiet company. I'm a good fit if you're nervous about trying this for the first time.
   languages: "English"
   style: "Gentle pace, lots of talking first."
@@ -151,7 +152,7 @@
   reviews: 18
   rates: { m60: 95, m90: 135, m120: 170 }
   where: [Home studio, Public first meet]
-  comfort: [[Side by side, true], [Holding hands, true], [Hugs, false], [Spooning, false]]
+  comfort: [[side-by-side, fine], [holding-hands, fine], [bear-hug, ask_first], [little-spoon, ask_first], [big-spoon, ask_first], [footrest, hard_no]]
   bio: Queer-friendly, neurodivergent-friendly, low-pressure. We can sit back to back and just read if that's what feels good.
   languages: "English, Cantonese"
   style: "Calm and structured. Clear check-ins every 15 minutes."
@@ -177,7 +178,7 @@
   reviews: 33
   rates: { m60: 85, m90: 120, m120: 160 }
   where: [Home studio, Your place]
-  comfort: [[Side by side, true], [Hugs, true], [Spooning, true], [Holding hands, false]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [little-spoon, fine], [big-spoon, fine], [holding-hands, ask_first], [spaghetti, hard_no]]
   bio: Dad energy, in the best way. Movies, couch time and a big bear hug if you want one.
   languages: "English, Yoruba"
   style: "Easygoing. Happy to watch a movie side by side."
@@ -203,7 +204,7 @@
   reviews: 45
   rates: { m60: 100, m90: 145, m120: 185 }
   where: [Home studio]
-  comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, true]]
+  comfort: [[side-by-side, fine], [holding-hands, fine], [bear-hug, fine], [little-spoon, fine], [big-spoon, fine], [armchair, hard_no]]
   bio: Bilingual (English and Spanish). Gentle, chatty and big on laughter. My studio has a porch swing for summer sessions.
   languages: "English, Portuguese"
   style: "Nurturing and unhurried."
@@ -229,7 +230,7 @@
   reviews: 11
   rates: { m60: 85, m90: 120, m120: 155 }
   where: [Home studio]
-  comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, false]]
+  comfort: [[side-by-side, fine], [holding-hands, fine], [bear-hug, fine], [little-spoon, ask_first], [big-spoon, ask_first], [footrest, hard_no]]
   bio: Retired nurse, grandmother of four. Quiet company, knitting optional. Many of my clients are older adults.
   languages: "English"
   style: "Grandmotherly and calm. Tea first, always."
@@ -255,7 +256,7 @@
   reviews: 0
   rates: { m60: 90, m90: 125, m120: 160 }
   where: [Home studio]
-  comfort: [[Side by side, true], [Hugs, true], [Holding hands, true], [Spooning, false]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [holding-hands, fine], [little-spoon, ask_first], [big-spoon, ask_first], [spaghetti, hard_no]]
   bio: Musician and yoga teacher. Unhurried sessions with music if you'd like it.
   languages: "English, Twi"
   style: "Relaxed and talkative."
@@ -280,7 +281,7 @@
   reviews: 6
   rates: { m60: 75, m90: 105, m120: 140 }
   where: [Your place]
-  comfort: [[Side by side, true], [Hugs, true], [Spooning, true], [Holding hands, true]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [little-spoon, fine], [big-spoon, fine], [holding-hands, fine], [footrest, hard_no]]
   bio: Laid-back sessions, flexible hours. Message me and I'll get back to you.
   languages: "English, Italian"
   style: "Relaxed and quiet. Comes to your place."
@@ -303,7 +304,7 @@
   reply_rate: 92
   photo: everyone
   open_to: [Women, Men, Non-binary]
-  comfort: [[Side by side, true], [Hugs, true], [Spooning, false]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [little-spoon, ask_first], [big-spoon, ask_first], [heartbeat, hard_no]]
   bio: Movie nights, big on hugs.
   avatar: { skin: 2, hair: short, hair_color: "#A0672E", shirt: "#1D6F6A", bg: "#F6D9D0", extras: [] }
   account: { email: alex.p@example.com, joined: 2026-11-02, last_active: 2026-12-21, status: active, verified: true, trained: 2026-11-02, reports: 0 }
@@ -320,7 +321,7 @@
   reply_rate: 97
   photo: everyone
   open_to: [Women, Non-binary]
-  comfort: [[Side by side, true], [Holding hands, true], [Hugs, true]]
+  comfort: [[side-by-side, fine], [holding-hands, fine], [bear-hug, fine], [spaghetti, hard_no]]
   bio: Quiet, calm, loves tea.
   avatar: { skin: 2, hair: long, hair_color: "#141010", shirt: "#F4B860", bg: "#E6F2F0", extras: [glasses] }
   account: { email: mei.c@example.com, joined: 2026-10-27, last_active: 2026-12-20, status: active, verified: true, trained: 2026-10-27, reports: 0 }
@@ -337,7 +338,7 @@
   reply_rate: 75
   photo: members
   open_to: [Women, Men, Non-binary]
-  comfort: [[Side by side, true], [Holding hands, true], [Spooning, false]]
+  comfort: [[side-by-side, fine], [holding-hands, fine], [little-spoon, ask_first], [big-spoon, ask_first], [spaghetti, hard_no]]
   bio: New to this, coffee first.
   avatar: { skin: 3, hair: mohawk, hair_color: "#7A3B2E", shirt: "#B5D8D2", bg: "#F4E3C1", extras: [earrings] }
   account: { email: jordan.s@example.com, joined: 2026-12-10, last_active: 2026-12-21, status: active, verified: true, trained: 2026-12-10, reports: 0 }
@@ -354,7 +355,7 @@
   reply_rate: 88
   photo: members
   open_to: [Women]
-  comfort: [[Side by side, true], [Hugs, true]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [head-on-lap, hard_no]]
   bio: Walks and couch time.
   avatar: { skin: 4, hair: hijab, hair_color: "#1D6F6A", shirt: "#E3B4A6", bg: "#E6F2F0", extras: [] }
   account: { email: hana.y@example.com, joined: 2026-11-18, last_active: 2026-12-19, status: active, verified: true, trained: 2026-11-18, reports: 0 }
@@ -371,7 +372,7 @@
   reply_rate: 94
   photo: everyone
   open_to: [Women, Men, Non-binary]
-  comfort: [[Side by side, true], [Hugs, true], [Holding hands, true], [Spooning, true]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [holding-hands, fine], [little-spoon, fine], [big-spoon, fine], [head-on-lap, hard_no]]
   bio: Software dev who forgets to touch grass. Puzzles, documentaries, a good hug.
   avatar: { skin: 1, hair: curly, hair_color: "#C98A3E", shirt: "#1F2A37", bg: "#F6D9D0", extras: [glasses, beard] }
   account: { email: sam.k@example.com, joined: 2026-11-08, last_active: 2026-12-21, status: active, verified: true, trained: 2026-11-08, reports: 0 }
@@ -388,7 +389,7 @@
   reply_rate: 90
   photo: everyone
   open_to: [Women, Men]
-  comfort: [[Side by side, true], [Hugs, true], [Holding hands, true]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [holding-hands, fine], [spaghetti, hard_no]]
   bio: Beach walks, ukulele, and the occasional nap.
   avatar: { skin: 4, hair: wavy, hair_color: "#2B1A10", shirt: "#F4B860", bg: "#F4E3C1", extras: [earrings] }
   account: { email: leilani.k@example.com, joined: 2026-10-15, last_active: 2026-12-21, status: active, verified: true, trained: 2026-10-15, reports: 0 }
@@ -405,7 +406,7 @@
   reply_rate: 68
   photo: members
   open_to: [Men, Non-binary]
-  comfort: [[Side by side, true], [Hugs, true]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [heartbeat, hard_no]]
   bio: Football on Sundays, cooking every other day. Big hugger, small talker.
   avatar: { skin: 6, hair: buzz, hair_color: "#120E0C", shirt: "#B5D8D2", bg: "#E6F2F0", extras: [] }
   account: { email: seun.a@example.com, joined: 2026-12-01, last_active: 2026-12-20, status: active, verified: true, trained: 2026-12-01, reports: 0 }
@@ -422,7 +423,7 @@
   reply_rate: 81
   photo: everyone
   open_to: [Women, Non-binary]
-  comfort: [[Side by side, true], [Holding hands, true], [Spooning, true]]
+  comfort: [[side-by-side, fine], [holding-hands, fine], [little-spoon, fine], [big-spoon, fine], [spaghetti, hard_no]]
   bio: Bookshop hours, cat person, extremely good at sitting quietly.
   avatar: { skin: 1, hair: ponytail, hair_color: "#D9A84E", shirt: "#1D6F6A", bg: "#F6D9D0", extras: [] }
   account: { email: greta.n@example.com, joined: 2026-09-22, last_active: 2026-12-17, status: suspended, verified: true, trained: 2026-09-22, reports: 2 }
@@ -439,7 +440,7 @@
   reply_rate: 99
   photo: members
   open_to: [Women, Men, Non-binary]
-  comfort: [[Side by side, true], [Hugs, true], [Holding hands, true]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [holding-hands, fine], [footrest, hard_no]]
   bio: Recently moved here. Looking for friendly, calm company while I find my feet.
   avatar: { skin: 4, hair: short, hair_color: "#141010", shirt: "#E3B4A6", bg: "#F4E3C1", extras: [beard, glasses] }
   account: { email: ravi.s@example.com, joined: 2026-12-14, last_active: 2026-12-21, status: active, verified: true, trained: 2026-12-14, reports: 0 }
@@ -456,7 +457,7 @@
   reply_rate: 93
   photo: everyone
   open_to: [Women, Men, Non-binary]
-  comfort: [[Side by side, true], [Holding hands, true], [Hugs, true], [Spooning, false]]
+  comfort: [[side-by-side, fine], [holding-hands, fine], [bear-hug, fine], [little-spoon, ask_first], [big-spoon, ask_first], [head-on-lap, hard_no]]
   bio: Art school dropout, plant hoarder, great listener.
   avatar: { skin: 5, hair: afro, hair_color: "#2B1A10", shirt: "#F4B860", bg: "#E6F2F0", extras: [earrings] }
   account: { email: bea.r@example.com, joined: 2026-11-25, last_active: 2026-12-21, status: active, verified: true, trained: 2026-11-25, reports: 0 }
@@ -473,7 +474,7 @@
   reply_rate: 85
   photo: everyone
   open_to: [Women, Men, Non-binary]
-  comfort: [[Side by side, true], [Hugs, true]]
+  comfort: [[side-by-side, fine], [bear-hug, fine], [spaghetti, hard_no]]
   bio: Here for summer picnic cuddles. Back in the fall, maybe.
   avatar: { skin: 1, hair: long, hair_color: "#E0B36A", shirt: "#B5D8D2", bg: "#F4E3C1", extras: [] }
   account: { email: sky.w@example.com, joined: 2025-06-02, last_active: 2025-09-14, status: active, verified: true, trained: 2025-06-02, reports: 0 }

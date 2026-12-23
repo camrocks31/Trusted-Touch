@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Cuddle positions guide{% endblock %}
+{% block description %}A friendly guide to platonic cuddle positions, from Holding hands to The Burrito. Mark each one Fine, Ask first or Hard no.{% endblock %}
+{% block content %}
+<div class="eyebrow">Guide</div>
+<h1>The cuddle positions guide</h1>
+<p class="lead">From a simple hand hold to The Burrito. Some names are classics; some we made up because they deserved one. Every position is fully clothed and platonic, and anyone can stop or change position at any time.</p>
+
+<div class="pos-how">
+<div><span class="lvl lvl-fine" aria-hidden="true">Fine</span><p class="small">Happy to do this without being asked each time.</p></div>
+<div><span class="lvl lvl-ask_first" aria-hidden="true">Ask first</span><p class="small">Maybe. Check with me in the moment.</p></div>
+<div><span class="lvl lvl-hard_no" aria-hidden="true">Hard no</span><p class="small">Not for me. Please don't ask.</p></div>
+</div>
+<p class="small muted">Your answers show on your profile so the other person knows before you meet. You can change them any time, and a "fine" is never a promise: you can still say no on the day.</p>
+
+<div class="filters" role="group" aria-label="Show positions" data-close-filter style="margin:22px 0 8px">
+<button class="chip" type="button" aria-pressed="true" data-close="all">All</button>
+<button class="chip" type="button" aria-pressed="false" data-close="1">Gentle</button>
+<button class="chip" type="button" aria-pressed="false" data-close="2">Cozy</button>
+<button class="chip" type="button" aria-pressed="false" data-close="3">Close</button>
+</div>
+
+<div class="pos-summary" data-summary aria-live="polite"></div>
+{% set compact = false %}{% include "partials/position-cards.html" %}
+
+<div class="note" style="margin-top:28px"><span data-note-in hidden>Your answers save to your profile as you tap.</span><span data-note-out hidden>Just looking? Your answers stay in this browser. <a href="{{ url('/join/') }}">Join</a> to put them on your profile.</span></div>
+<p class="small muted">Illustrations are drawn for ClearCuddle. Names marked "ClearCuddle name" are ours; the positions themselves are common in platonic cuddling.</p>
+{% endblock %}
+{% block scripts %}<script src="{{ url('/assets/js/positions.js') }}"></script><script>
+(function(){
+  var TRY='tt_positions_try',root=document.querySelector('[data-pos-grid]');
+  function readTry(){try{return JSON.parse(localStorage.getItem(TRY))||{};}catch(e){return {};}}
+  function summary(map){var n={fine:0,ask_first:0,hard_no:0};Object.keys(map).forEach(function(k){n[map[k]]++;});
+    document.querySelector('[data-summary]').textContent=n.fine+' fine · '+n.ask_first+' ask first · '+n.hard_no+' hard no';}
+  var signedIn=!!TT.role()&&!TT.impersonating();
+  function start(initial,save){summary(initial);PositionPicker(root,initial,function(map){summary(map);save(map);});}
+  if(signedIn){
+    TT.loadMembers().then(function(list){fetch(TT.base+'/assets/data/positions.json').then(function(r){return r.json();}).then(function(positions){
+      var me=TT.me(list)||{};document.querySelector('[data-note-in]').hidden=false;
+      start(PositionPicker.toMap(me.comfort),function(map){TT.saveProfile(me.slug,{comfort:PositionPicker.toList(map,positions)});});
+    });});
+  } else {
+    document.querySelector('[data-note-out]').hidden=false;
+    start(readTry(),function(map){try{localStorage.setItem(TRY,JSON.stringify(map));}catch(e){}});
+  }
+  document.querySelectorAll('[data-close-filter] .chip').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('[data-close-filter] .chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});var c=b.dataset.close;root.querySelectorAll('[data-pos]').forEach(function(card){card.hidden=c!=='all'&&card.dataset.close!==c;});});});
+})();
+</script>{% endblock %}

@@ -17,6 +17,7 @@ BASE = "" if "--local" in sys.argv else "/Trusted-Touch"
 
 sys.path.insert(0, str(ROOT))
 import avatar  # noqa: E402
+import positions_svg  # noqa: E402
 
 
 class NoDates(yaml.SafeLoader):
@@ -59,7 +60,13 @@ def reply_label(h):
     return f"Usually replies within {round(h / 24)} days"
 
 
+POS = {p["slug"]: p for p in data["positions"]}
+POS_ORDER = {p["slug"]: i for i, p in enumerate(data["positions"])}
+for p in data["positions"]:
+    p["img"] = f"/assets/img/positions/{p['slug']}.svg"
 for m in data["members"]:
+    for c in m.get("comfort", []):
+        assert c[0] in POS and c[1] in ("fine", "ask_first", "hard_no"), (m["slug"], c)
     m["city_obj"] = cities[m["city"]]
     acct = m["account"]
     m["days_inactive"] = (TODAY - date.fromisoformat(acct["last_active"])).days
@@ -71,7 +78,8 @@ for m in data["members"]:
         m["reply_label"] = reply_label(m["reply_time"])
         m["is_new"] = m["reply_time"] is None
         m["slow"] = m.get("reply_rate") is not None and m["reply_rate"] < 50 and m["reply_time"] is not None
-    m["comfort"] = [{"name": c[0], "ok": c[1]} for c in m.get("comfort", [])]
+    m["comfort"] = [{"slug": c[0], "name": POS[c[0]]["name"], "level": c[1], "ok": c[1] == "fine"}
+                    for c in sorted(m.get("comfort", []), key=lambda c: POS_ORDER[c[0]])]
     m["avatar_url"] = BASE + f"/assets/img/avatars/{m['slug']}.svg"
     m["listed"] = m["account"]["status"] == "active" and m["account"]["verified"]
 data["pros"] = sorted([m for m in data["members"] if m["role"] == "pro"], key=lambda m: (-(m["reply_rate"] if m.get("reply_time") is not None else 60), m["km"]))
@@ -134,6 +142,9 @@ for m in data["members"]:
     (OUT / "assets" / "img" / "avatars" / f"{m['slug']}.svg").write_text(avatar.svg(m["avatar"]))
 (OUT / "assets" / "img" / "avatars" / "new-member.svg").write_text(
     avatar.svg({"skin": 3, "hair": "buzz", "hair_color": "#5B6472", "shirt": "#B5D8D2", "bg": "#E6F2F0", "extras": []}))
+(OUT / "assets" / "img" / "positions").mkdir(parents=True, exist_ok=True)
+for p in data["positions"]:
+    (OUT / "assets" / "img" / "positions" / f"{p['slug']}.svg").write_text(positions_svg.svg(p["slug"], p["closeness"], p["name"]))
 (OUT / "assets" / "data").mkdir(exist_ok=True)
 (OUT / "assets" / "data" / "members.json").write_text(json.dumps(
     [{k: m.get(k) for k in ("slug", "username", "name", "first", "role", "avatar_url", "reply_rate", "reply_label",
@@ -141,7 +152,7 @@ for m in data["members"]:
      | {"city_name": m["city_obj"]["name"], "status": m["account"]["status"],
         "verified_on": str(m["account"]["joined"]) if m["account"].get("verified") else None}
      for m in data["members"]], ensure_ascii=False))
-for name in ("questions", "courses", "rules", "messages", "policy"):
+for name in ("questions", "courses", "rules", "messages", "policy", "positions"):
     (OUT / "assets" / "data" / f"{name}.json").write_text(json.dumps(data[name], ensure_ascii=False))
 (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
 (OUT / ".nojekyll").write_text("")
