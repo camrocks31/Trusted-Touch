@@ -77,7 +77,7 @@
 <div style="text-align:center"><span class="verified-photo"><img data-preview src="" alt="Your main photo" width="140" height="140"><span aria-hidden="true">✓</span></span>
 <h1 style="font-size:30px">You're verified</h1></div>
 <div class="check-row"><b>ID checked</b><span>Adult, real ID, not on the ban list</span></div>
-<div class="check-row"><b>Photo verified</b><span>Your main photo matches your live selfie</span></div>
+<div class="check-row"><b>Photo verified</b><span>Your main photo matches your live selfie. A person approves it before members see it.</span></div>
 <p class="small muted panel" style="background:var(--surface-alt)" data-done-note>Your ID scan and selfie are deleted now. We keep only the result and the date. This photo stays verified: you'll never be asked to upload it again.</p>
 <a class="btn btn-block" data-next href="#">Last step: the consent course</a>
 </section>
@@ -114,7 +114,7 @@
   document.querySelector('[data-to-id]').onclick=function(){if(!pending){document.querySelector('[data-photo-err]').hidden=false;return;}show('id');};
   document.querySelector('[data-pass]').onclick=function(){
     // Verified only now, after the (pretend) ID check and face match.
-    media.main={src:pending,status:'approved',verified:new Date().toISOString().slice(0,10)};
+    media.main={src:pending,status:'review',at:Date.now(),verified:new Date().toISOString().slice(0,10)};   // verified now; a person still approves it before members see it
     if(!save()){var er=document.querySelector('[data-photo-err]');er.textContent='This browser is out of space for prototype photos. Try a smaller photo.';er.hidden=false;show('photo');return;}
     TT.saveProfile(slug,{avatar_url:pending,verified_on:media.main.verified});show('done');};
   show('photo');

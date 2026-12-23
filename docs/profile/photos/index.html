@@ -94,7 +94,7 @@
   var M=TT.readJSON(KEY,{});M.extra=M.extra||[];
   var today=function(){return new Date().toISOString().slice(0,10);};
   function safeSrc(s){return typeof s==='string'&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s)||s.indexOf(TT.base+'/assets/')===0)?s:'';}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(M));return true;}catch(e){say('This browser is out of space for prototype photos. Remove some or reset the page.');return false;}}
+  function save(){if(ro)return true;try{localStorage.setItem(KEY,JSON.stringify(M));return true;}catch(e){say('This browser is out of space for prototype photos. Remove some or reset the page.');return false;}}
   function say(t){$('[data-live]').textContent=t;}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
   function pill(st){return st==='approved'?el('span','pill pill-ok','Approved'):st==='rejected'?el('span','pill pill-no','Not approved'):el('span','pill pill-wait','In review');}
@@ -102,6 +102,7 @@
   function settle(){var now=Date.now(),changed=false;
     M.extra.forEach(function(p){if(p.status==='review'&&now-p.at>=REVIEW_MS){p.status=p.reject?'rejected':'approved';changed=true;say(p.status==='approved'?'A photo was approved.':'A photo was not approved.');}});
     ['video','voice'].forEach(function(k){var x=M[k];if(x&&x.status==='review'&&now-x.at>=REVIEW_MS){x.status='approved';changed=true;say('Your '+(k==='video'?'intro video':'voice intro')+' was approved.');}});
+    if(M.main&&M.main.status==='review'&&now-(M.main.at||0)>=REVIEW_MS){M.main.status='approved';changed=true;say('Your main photo was approved.');}
     var pm=M.pendingMain;if(pm&&pm.matched&&now-pm.at>=REVIEW_MS){var old=M.main;M.main={src:pm.src,status:'approved',verified:today()};M.pendingMain=null;
       if(old&&old.src&&live()<MAX)M.extra.unshift({src:old.src,status:'approved',at:0});   // old main stays as an extra photo while there's room
       changed=true;say('Your new main photo is live and verified.');}
@@ -112,9 +113,9 @@
     settle();
     var main=M.main||{};$('[data-main]').src=safeSrc(main.src);$('[data-cur]').src=safeSrc(main.src);
     var badge=$('[data-main-badge]');badge.textContent='';
-    if(main.verified){badge.appendChild(el('span','pill pill-ok','Photo verified'));}else{badge.appendChild(el('span','pill pill-wait','Not verified yet'));}
+    if(main.verified){badge.appendChild(el('span','pill pill-ok','Photo verified'));if(main.status==='review')badge.appendChild(el('span','pill pill-wait',' In review'));}else{badge.appendChild(el('span','pill pill-wait','Not verified yet'));}
     var note=main.verified?'Matched to your live selfie on '+main.verified+'. It stays verified.':'Your main photo is verified when you finish the ID check.';
-    if(M.pendingMain)note=M.pendingMain.matched?'Your new photo matched. A person is reviewing it; this photo shows until then.':'Your new photo didn\u2019t match your selfie, so a person will look at it. Nothing changes on your profile meanwhile.';
+    if(M.pendingMain)note=M.pendingMain.matched?'Your new photo matched. A person is reviewing it; this photo shows until then.':'Your new photo didn\u2019t match your selfie. Try again with a clear, front-on photo, or withdraw it. Your current photo stays up.';
     $('[data-main-note]').textContent=note;
     // A new main photo is matched to the CURRENT verified photo, so it needs one first.
     $('[data-pick="p-main"]').hidden=!main.verified||!!M.pendingMain;
