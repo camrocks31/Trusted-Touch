@@ -4,6 +4,7 @@ modules:
   client: { title: "Booking a Pro", length: "About 3 minutes" }
   peer: { title: "Peer meetups", length: "About 5 minutes" }
   pro: { title: "Running a practice", length: "2–3 hours" }
+  cuddle: { title: "CUDDLE: the first five minutes", length: "About 3 minutes" }
 
 courses:
   client:
@@ -12,12 +13,14 @@ courses:
     steps:
       - { module: core, draw: 5, pass: 5 }
       - { module: client, draw: 3, pass: 3 }
+      - { module: cuddle, draw: 2, pass: 2 }
   peer:
     title: Cuddle Peer course
     who: Members meeting other Peers for free
     steps:
       - { module: core, draw: 5, pass: 5 }
       - { module: peer, draw: 4, pass: 4 }
+      - { module: cuddle, draw: 2, pass: 2 }
   pro:
     title: Cuddle Pro course
     who: Paid, listed professionals
@@ -25,3 +28,4 @@ courses:
     steps:
       - { module: core, draw: 5, pass: 5 }
       - { module: pro, draw: 5, pass: 5 }  # target 10 once the pool has 30 questions
+      - { module: cuddle, draw: 2, pass: 2 }

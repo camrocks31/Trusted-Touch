@@ -30,6 +30,11 @@
   space: "Ground-floor studio, step-free entrance"
   cancellation: "Free to cancel up to 24 hours before. Later: 50% of the rate."
   review: { text: "Felt safe from the first message. She checked in on every change.", when: Nov }
+  settings: { cuddle_guide: true, video_first: true, no_first_home: false, req_reviewed: false }
+  space_photos:
+    - { img: entrance, note: "Ground-floor door on the side of the building. Ring once." }
+    - { img: couch, note: "We start here: big couch, tea, and the talk." }
+    - { img: bed, note: "Only if we both feel okay with it: lying down here." }
   avatar: { skin: 2, hair: bob, hair_color: "#8C4A2F", shirt: "#B5D8D2", bg: "#F4E3C1", extras: [glasses] }
   account: { email: maren.l@example.com, joined: 2026-09-14, last_active: 2026-12-21, status: active, verified: true, trained: 2026-09-15, reports: 0 }
 
@@ -421,7 +426,8 @@
   km: 15
   reply_time: 20
   reply_rate: 81
-  photo: everyone
+  photo: connected
+  requirements: [established, photo_verified]
   open_to: [Women, Non-binary]
   comfort: [[side-by-side, fine], [holding-hands, fine], [little-spoon, fine], [big-spoon, fine], [spaghetti, hard_no]]
   bio: Bookshop hours, cat person, extremely good at sitting quietly.

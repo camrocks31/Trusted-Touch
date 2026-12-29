@@ -4,6 +4,7 @@
   var esc = function (s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
   var local = TT.readJSON(KEY, { added: {}, status: {}, created: [], seen: {} });
   local.seen = local.seen || {}; local.calls = local.calls || {}; local.reports = local.reports || [];
+  var MIN_FIRST = TT_POLICY.first_message_min_chars || 80;
   var EXPIRE_DAYS = TT_POLICY.request_expiry_days, WEEKLY_CAP = TT_POLICY.weekly_request_cap, INTRO_MIN = TT_POLICY.intro_call_minutes; // from data/policy.yml
   // Phone numbers, emails, @handles and links are never sent: calls and messages stay in the app.
   var CONTACT = /(\+?\d[\d\s().-]{6,}\d)|([\w.+-]+@[\w-]+\.[\w.]+)|(^|\s)@\w{2,}|(https?:\/\/|www\.)\S+|\b[\w-]+\.(com|ca|net|org|io|me|app|ly)\b/i;
@@ -41,8 +42,11 @@
 
     function inbox() {
       if (!mine.length) { root.innerHTML = "<p class='muted'>No messages yet. <a href='" + base + "/find/'>Find a Pro</a> or <a href='" + base + "/peers/'>browse Peers</a> and say hi.</p>"; return; }
-      mine.sort(function (a, b) { return a.messages[a.messages.length - 1].at < b.messages[b.messages.length - 1].at ? 1 : -1; });
-      root.innerHTML = "<div class='inbox'>" + mine.map(function (c) {
+      var score = function (c) { var o = other(c), s = (o.reply_rate || 0) + (o.reviews || 0) * 2 + (o.joined && days(o.joined + " 00:00") >= 30 ? 20 : 0); return s; };
+      var inReq = function (c) { return c.status === "request" && c.started_by !== me.slug; };
+      mine.sort(function (a, b) { var ia = inReq(a), ib = inReq(b); if (ia !== ib) return ia ? -1 : 1; if (ia && ib) return score(b) - score(a); return a.messages[a.messages.length - 1].at < b.messages[b.messages.length - 1].at ? 1 : -1; });
+      var nReq = mine.filter(inReq).length;
+      root.innerHTML = (nReq > 1 ? "<p class='small muted' style='margin:0 0 8px'>New requests first, most trusted senders at the top: reply rate, reviews from real sessions, time on ClearCuddle.</p>" : "") + "<div class='inbox'>" + mine.map(function (c) {
         var o = other(c), last = c.messages[c.messages.length - 1];
         var tag = c.status === "request" ? (c.started_by === me.slug ? "<span class='badge badge-plain'>" + (c.seen_at ? "Seen" : "Request sent") + "</span>" : "<span class='badge'>New request</span>") : c.status === "declined" ? "<span class='badge badge-plain'>Not interested</span>" : c.status === "expired" ? "<span class='badge badge-plain'>No reply</span>" : c.status === "blocked" ? "<span class='badge badge-plain'>Blocked</span>" : "";
         return "<a class='inbox-row' href='" + base + "/messages/thread/?with=" + o.slug + "'><img src='" + o.avatar_url + "' alt=''><div class='inbox-body'><div class='inbox-top'><b>" + esc(o.username) + "</b>" + tag + "</div><div class='small muted inbox-last'>" + (last.from === me.slug ? "You: " : "") + esc(last.text) + "</div></div><span class='small muted'>" + esc(last.at.slice(5, 10)) + "</span></a>";
@@ -57,6 +61,14 @@
       var profileUrl = base + (o.role === "pro" ? "/pros/" : o.role === "peer" ? "/peers/" : "/") + (o.role === "pro" || o.role === "peer" ? o.slug + "/" : "");
       var head = "<a class='small' href='" + base + "/messages/'>← Messages</a><div class='thread-head'><img src='" + o.avatar_url + "' alt=''><div><a href='" + profileUrl + "'><b>" + esc(o.username) + "</b></a><div class='small muted'>" + esc(o.reply_label || "") + (o.reply_rate != null ? " · replies to " + o.reply_rate + "% of messages" : "") + "</div><div class='small muted'>" + esc(o.last_active_label || "") + "</div></div></div>";
       if (isNew && (TT.hiddenSlug(o.slug) || o.status === "dormant" || o.dormant)) { root.innerHTML = head + "<div class='note small'><b>" + esc(o.username) + " isn't taking new requests right now.</b></div>"; return; }
+      var oo = Object.assign({}, o, TT.overrides()[o.slug] || {});
+      if (isNew && (oo.requirements || []).length) {
+        var media = TT.readJSON("tt_media_local:" + me.slug, {}), photoOk = me.slug !== "me" || !!(media.main && media.main.verified);
+        var est = !!me.joined && days(me.joined + " 00:00") >= 7;
+        var need = { photo_verified: ["a verified main photo", photoOk], established: ["been a member for at least 7 days", est] };
+        var miss = oo.requirements.filter(function (k) { return need[k] && !need[k][1]; });
+        if (miss.length) { root.innerHTML = head + "<div class='note small'><b>" + esc(o.username) + " only accepts requests from members with " + oo.requirements.map(function (k) { return need[k] ? need[k][0] : k; }).join(" and ") + ".</b> You haven't met " + (miss.length > 1 ? "these" : "this") + " yet, so you can't send a request. Nothing was sent.</div>"; return; }
+      }
       var body = "";
       if (isNew) body = "<div class='note small'>Your first message goes as a request. " + esc(o.username) + " can accept, suggest another time, or say not interested. Keep contact details in the app.</div>";
       else body = "<div class='bubbles'>" + c.messages.map(function (m) {
@@ -70,8 +82,8 @@
       if (incomingReq && !c.seen_at) { c.seen_at = now(); local.seen[c.id] = c.seen_at; save(); }
       var status = "";
       if (outgoingReq) status = "<div class='note small'>" + (c.seen_at ? "<b>Seen " + esc(c.seen_at.slice(5)) + ".</b> " : "<b>Not seen yet.</b> ") + esc(o.username) + " has until " + addDays(c.messages[0].at, EXPIRE_DAYS) + " to accept or say not interested. After that the request closes and counts as a missed reply on their profile.</div>";
-      if (incomingReq) status = "<div class='note small'><b>Please answer.</b> Accept, suggest another time, or tap Not interested. It's one tap, and kinder than silence. This request closes on " + addDays(c.messages[0].at, EXPIRE_DAYS) + ", and an unanswered request counts against your reply rate.</div>";
-      if (c && c.status === "declined") status = "<div class='note small'>" + (iStarted ? "<b>" + esc(o.username) + " isn't interested.</b> No hard feelings. You can't message them again." : "<b>You said not interested.</b> " + esc(o.username) + " has been told and can't message you again.") + "</div>";
+      if (incomingReq) status = "<div class='note small'><b>Please answer.</b> Accept, suggest another time, or tap Not interested. It's one tap, and kinder than silence. Not interested counts as a reply, so it never lowers your reply rate. This request closes on " + addDays(c.messages[0].at, EXPIRE_DAYS) + ", and an unanswered request counts against your reply rate.</div>";
+      if (c && c.status === "declined") status = "<div class='note small'>" + (iStarted ? "<b>" + esc(o.username) + " isn't interested.</b> No hard feelings. You can't message them again." : "<b>You said not interested.</b> " + esc(o.username) + " has been told and can't message you again. This counts as a reply.") + "</div>";
       if (c && c.status === "blocked") status = "<div class='note small'><b>You blocked " + esc(o.username) + ".</b> They can't message or call you. Your report went to the safety team.</div>";
       if (c && c.status === "expired") status = "<div class='note small'>" + (iStarted ? "<b>No answer in " + EXPIRE_DAYS + " days, so this request closed.</b> You can't send " + esc(o.username) + " another request for <b>[period to be decided]</b>." : "<b>You didn't answer within " + EXPIRE_DAYS + " days, so this request closed.</b> It counts as a missed reply on your profile.") + "</div>";
       var capNote = "", capped = false;
@@ -85,7 +97,8 @@
       var compose = closed ? "" : capped ? "<p class='muted small'>You've reached this week's limit for new requests. Try again in a few days.</p>" :
         incomingReq ? "<p class='muted small'>Accept the request to reply.</p>" :
         outgoingReq ? "<p class='muted small'>Request sent. You can send more once " + esc(o.username) + " accepts.</p>" :
-        "<form class='compose' data-compose><label class='skip' for='msg'>Message</label><textarea class='field' id='msg' rows='2' placeholder='Write a message' required></textarea><button class='btn' type='submit'>Send</button></form>" + (isNew ? "<p class='small muted' style='margin:6px 0 0'>By sending this, you agree to the <a href='" + base + "/code-of-conduct/'>code of conduct</a>.</p>" : "");
+        (isNew ? "<div class='guided' data-guided><b>A good first message</b> says why their profile caught your eye, what you're hoping for, and a position they marked Fine. At least " + MIN_FIRST + " characters. <div class='chip-row' style='margin-top:8px'><button type='button' class='chip' data-start='What caught my eye on your profile: '>Why their profile</button><button type='button' class='chip' data-start='What I\u2019m hoping for: '>What you're hoping for</button>" + ((oo.comfort || []).filter(function (x) { return x.level === "fine"; }).slice(0, 2).map(function (x) { return "<button type='button' class='chip' data-start='I saw you marked " + esc(x.name) + " as Fine. '>" + esc(x.name) + "</button>"; }).join("")) + "</div></div>" : "") +
+        "<form class='compose' data-compose><label class='skip' for='msg'>Message</label><textarea class='field' id='msg' rows='" + (isNew ? 4 : 2) + "' placeholder='Write a message' required></textarea><button class='btn' type='submit'>Send</button></form>" + (isNew ? "<p class='small muted' style='margin:4px 0 0' data-count-chars>0 / " + MIN_FIRST + " characters</p>" : "") + (isNew ? "<p class='small muted' style='margin:6px 0 0'>By sending this, you agree to the <a href='" + base + "/code-of-conduct/'>code of conduct</a>.</p>" : "");
       var calls = "";
       if (open) {
         var theyAllow = c.calls_allowed_by.indexOf(o.slug) >= 0, iAllow = c.calls_allowed_by.indexOf(me.slug) >= 0;
@@ -95,8 +108,10 @@
           "</div><label class='calls-allow small'><input type='checkbox' data-allow" + (iAllow ? " checked" : "") + "> Allow calls from " + esc(o.username) + " <span class='muted'>(only them, only in this chat; turn off any time)</span></label>" +
           "<p class='small muted' style='margin:6px 0 0'>Calls ring only while ClearCuddle is open. Otherwise you get a notification. It never rings your real phone. A free video intro before a first session runs about " + INTRO_MIN + " minutes.</p></div>";
       }
+      var space = "";
+      if (open && oo.role === "pro" && (oo.space_photos || []).length) space = "<div class='space-card'><b>Where we'll cuddle</b><div class='small muted'>Shared by " + esc(oo.first || oo.username) + " because your booking is confirmed. Address: [shared here on confirmation]</div><div class='space-grid'>" + oo.space_photos.map(function (p) { var src = p.src || (base + "/assets/img/space/" + p.img + ".svg"); return "<figure><img src='" + esc(src) + "' alt='" + esc(p.note || "Photo of the space") + "'><figcaption>" + esc(p.note || "") + "</figcaption></figure>"; }).join("") + "</div></div>";
       var report = c && !closed ? "<p class='small' style='margin:14px 0 0'><button class='linkish' data-report>Report or block " + esc(o.username) + "</button></p>" : "";
-      root.innerHTML = head + capNote + body + status + calls + actions + compose + report;
+      root.innerHTML = head + capNote + body + status + space + calls + actions + compose + report;
       var allow = root.querySelector("[data-allow]");
       if (allow) allow.onchange = function () { (local.calls[c.id] = local.calls[c.id] || {})[me.slug] = allow.checked; save(); location.reload(); };
       var ask = root.querySelector("[data-ask]");
@@ -118,10 +133,14 @@
         form.querySelector("textarea").value = "Hi! Before booking, could we do a free 15-minute video intro?";
         form.insertAdjacentHTML("beforebegin", "<p class='note small'><b>Video intros</b> run inside the app, without sharing phone numbers. Once " + esc(o.username) + " accepts your request, they can allow calls from you.</p>");
       }
+      var ta = form && form.querySelector("textarea"), cc = root.querySelector("[data-count-chars]");
+      if (ta && cc) ta.addEventListener("input", function () { cc.textContent = ta.value.trim().length + " / " + MIN_FIRST + " characters"; });
+      root.querySelectorAll("[data-start]").forEach(function (b) { b.onclick = function () { ta.value = (ta.value ? ta.value.trim() + " " : "") + b.dataset.start; ta.focus(); ta.dispatchEvent(new Event("input")); }; });
       if (form) form.addEventListener("submit", function (e) {
         e.preventDefault();
         var text = form.querySelector("textarea").value.trim(); if (!text) return;
         var err = root.querySelector("[data-contact-err]"); if (err) err.remove();
+        if (isNew && text.length < MIN_FIRST) { form.insertAdjacentHTML("afterend", "<p class='note small note-danger' data-contact-err role='alert'><b>Tell them a bit more first.</b> A first message needs at least " + MIN_FIRST + " characters: why their profile, what you're hoping for. \u201cHey, want to cuddle?\u201d isn't enough to answer.</p>"); return; }
         if (CONTACT.test(text)) { form.insertAdjacentHTML("afterend", "<p class='note small note-danger' data-contact-err role='alert'><b>Not sent: it had a phone number, email, handle or link.</b> Calls and messages stay in the app, so neither of you has to share contact details.</p>"); return; }
         if (isNew) { local.created.push({ id: "c-local-" + slug, members: [me.slug, slug], started_by: me.slug, status: "request", messages: [{ from: me.slug, at: now(), text: text }] }); }
         else (local.added[c.id] = local.added[c.id] || []).push({ from: me.slug, at: now(), text: text });

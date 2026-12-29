@@ -11,6 +11,8 @@
 <ol class="guide-list">
 {% for s in data.cuddle %}<li><label class="guide-item"><input type="checkbox" data-guide-step><span class="guide-letter" aria-hidden="true">{{ s.letter }}</span><span><b>{{ s.word }}</b><span class="small muted">{{ s.lead }}</span>{% if loop.index == 4 %}<span class="guide-pos small" data-guide-pos></span>{% endif %}{% if loop.index == 5 %}<span class="guide-words small">Pause · Change · <b>Stop</b> (let go and sit up) · More · Less · "Is this okay?" · two taps on the arm = pause</span>{% endif %}</span></label></li>
 {% endfor %}</ol>
+<label class="guide-nudge small"><input type="checkbox" data-nudge-on> Quiet "Still feel good?" nudge every 20 minutes <span class="muted">(off by default)</span></label>
+<p class="small" style="margin:8px 0 0" data-nudge-preview hidden><button class="linkish" type="button" data-nudge-show>Preview the nudge</button></p>
 <p class="small" style="margin:8px 0 0"><a href="{{ url('/how-it-works/cuddle/') }}">What CUDDLE means</a></p>
 </section>
 <p class="muted" style="margin:20px 0 0">Session with</p>
@@ -22,6 +24,18 @@
 <div class="panel" style="text-align:left;display:flex;gap:12px;margin-bottom:18px"><span style="color:var(--brand)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>If you haven't checked out by <b data-alert>4:02 pm</b>, we text <b>your trusted contact</b> your session details.</span></div>
 <button class="btn btn-block" type="button" data-checkout>Check out</button>
 <button class="btn btn-ghost btn-block" type="button" style="margin-top:10px" data-extend>Extend 30 min</button>
+<div class="chip-row" style="justify-content:center;margin-top:12px"><button class="chip" type="button" data-words-toggle aria-expanded="false" aria-controls="words">Check-in words</button><button class="chip" type="button" data-help style="color:var(--danger);border-color:var(--danger)">Need help now</button></div>
+<section id="words" class="panel" data-words hidden style="text-align:left;margin-top:12px;border:1px solid var(--line)" aria-label="Check-in words">
+<p class="small muted" style="margin:0">Say these any time. Nobody has to explain why.</p>
+<div class="words-card"><div><b>Pause</b><br><span class="small">Stay still for a moment</span></div><div><b>Change</b><br><span class="small">Try a different position</span></div><div class="stop"><b>Stop</b><br><span class="small">Let go and sit up. Always.</span></div><div><b>More / Less</b><br><span class="small">Pressure, closeness, talk</span></div></div>
+<p class="small" style="margin:0">"Is this okay?" · "Can I put my arm here?" · Wait for a clear yes. Two taps on the arm = pause.</p>
+</section>
+<section class="panel" data-help-box hidden style="text-align:left;margin-top:12px;border:2px solid var(--danger)" role="alertdialog" aria-labelledby="help-h">
+<h2 id="help-h" style="font-size:18px;margin:0 0 6px">Send an alert?</h2>
+<p class="small" style="margin:0 0 10px">We text your trusted contact and the ClearCuddle safety team that you need help, with your session details and location. <b>This is not an emergency service. In an emergency, call 911.</b></p>
+<div class="chip-row"><button class="btn btn-danger" type="button" data-help-send>Send alert</button><button class="btn btn-quiet" type="button" data-help-cancel>Cancel</button></div>
+<p class="feedback right small" data-help-sent hidden style="margin:10px 0 0">Alert sent to your trusted contact and the safety team (prototype: nothing was sent).</p>
+</section>
 <p class="small muted" style="margin-top:14px">Not an emergency service. In an emergency, call 911.</p>
 </div>
 <div data-review hidden style="text-align:left">
@@ -46,6 +60,13 @@
   var gs=document.querySelectorAll('[data-guide-step]');
   gs.forEach(function(c){c.addEventListener('change',function(){document.querySelector('[data-guide-count]').textContent=[].filter.call(gs,function(x){return x.checked;}).length;});});
   if(localStorage.getItem('tt_guide')==='1')showGuide(true);
+  var wt=document.querySelector('[data-words-toggle]'),wb=document.querySelector('[data-words]');wt.onclick=function(){wb.hidden=!wb.hidden;wt.setAttribute('aria-expanded',wb.hidden?'false':'true');};
+  var hb=document.querySelector('[data-help-box]');document.querySelector('[data-help]').onclick=function(){hb.hidden=false;hb.querySelector('[data-help-send]').focus();};
+  document.querySelector('[data-help-cancel]').onclick=function(){hb.hidden=true;};
+  document.querySelector('[data-help-send]').onclick=function(){document.querySelector('[data-help-sent]').hidden=false;this.disabled=true;};
+  var nOn=document.querySelector('[data-nudge-on]'),nPrev=document.querySelector('[data-nudge-preview]');
+  nOn.onchange=function(){nPrev.hidden=!nOn.checked;};
+  document.querySelector('[data-nudge-show]').onclick=function(){var t=document.createElement('div');t.className='nudge';t.setAttribute('role','status');t.innerHTML='<b>Still feel good?</b><br><span class="small">Just a quiet check. Tap to close.</span>';t.onclick=function(){t.remove();};document.body.appendChild(t);setTimeout(function(){t.remove();},6000);};
   TT.loadMembers().then(function(list){
     var pro=list.find(function(m){return b&&m.slug===b.slug;})||list.find(function(m){return m.slug==='maren-l';});
     var me=TT.me(list);if(me&&!(me.comfort||[]).length)me=null;var lv=function(m,s){var x=(m&&m.comfort||[]).find(function(c){return c.slug===s;});return x?x.level:null;};

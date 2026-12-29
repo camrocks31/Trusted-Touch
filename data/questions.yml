@@ -301,3 +301,33 @@
     - { text: "A clear exit, phone in reach, no locked doors", correct: true, why: "Your safety setup is part of the course." }
     - { text: "A locked door for privacy", correct: false, why: "Locked doors trap you as much as the client." }
     - { text: "Dim lights and no phone, to help clients relax", correct: false, why: "Keep your phone in reach and the room clearly lit." }
+
+- id: q-cuddle-01
+  module: cuddle
+  rule: cuddle-order
+  version: 1
+  prompt: You've just met someone for a first session and said hello. What comes before anyone touches?
+  options:
+    - { text: "Share what you each want from today, say your hard limits, agree where to start and how you'll say pause, change or stop", correct: true, why: "That's CUDDLE: Connect, Understand, Define limits, Decide where to start, Language, then Ease in." }
+    - { text: "Start side by side and talk about limits if something comes up", correct: false, why: "Limits are said out loud first, before any touch." }
+    - { text: "Follow whatever the more experienced person suggests", correct: false, why: "Both people say what they want and what's a Hard no, whoever has more experience." }
+
+- id: q-cuddle-02
+  module: cuddle
+  rule: cuddle-language
+  version: 1
+  prompt: Partway through, the other person says "pause". What do you do?
+  options:
+    - { text: "Stay still and wait until they say what they'd like next", correct: true, why: "Pause means stop moving. Nobody has to explain why." }
+    - { text: "Ask why, so you can fix it", correct: false, why: "Check-in words never need a reason." }
+    - { text: "Move to a different position", correct: false, why: "That's what \"change\" means. Pause means stay still." }
+
+- id: q-cuddle-03
+  module: cuddle
+  rule: cuddle-ease-in
+  version: 1
+  prompt: You both marked Side by side and The Burrito as Fine. Where do you start?
+  options:
+    - { text: "With the gentlest one, then check in after a few minutes before moving closer", correct: true, why: "Ease in: start gentle and move closer only with a yes." }
+    - { text: "With The Burrito, since you both said it's fine", correct: false, why: "Fine means allowed, not where to start. Start gentle." }
+    - { text: "Anywhere, as long as you checked the list", correct: false, why: "The list is the boundary. Easing in is how you start." }

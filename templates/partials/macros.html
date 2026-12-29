@@ -13,11 +13,11 @@
 </div>
 </a>{% endmacro %}
 
-{% macro peer_photo(p, cls="") %}{% if p.photo == "everyone" %}<img class="photo {{ cls }}" src="{{ p.avatar_url }}" alt="" loading="lazy">{% else %}<img class="photo si-only {{ cls }}" src="{{ p.avatar_url }}" alt="" loading="lazy"><div class="photo locked so-only {{ cls }}" style="background:{{ p.avatar.bg }}">{{ icon("lock") }}<span>Members only</span></div>{% endif %}{% endmacro %}
+{% macro peer_photo(p, cls="") %}{% if p.photo == "connected" %}<div class="photo locked {{ cls }}" style="background:{{ p.avatar.bg }}">{{ icon("lock") }}<span>Photo verified · shown after you connect</span></div>{% elif p.photo == "everyone" %}<img class="photo {{ cls }}" src="{{ p.avatar_url }}" alt="" loading="lazy">{% else %}<img class="photo si-only {{ cls }}" src="{{ p.avatar_url }}" alt="" loading="lazy"><div class="photo locked so-only {{ cls }}" style="background:{{ p.avatar.bg }}">{{ icon("lock") }}<span>Members only</span></div>{% endif %}{% endmacro %}
 
 {% macro peer_card(p) %}<a class="peer-card" href="{{ url('/peers/' ~ p.slug ~ '/') }}" data-city="{{ p.city }}">
 {{ peer_photo(p) }}
-<div class="info"><b>{{ p.username }}</b><div class="small">{{ p.bio }}</div><div class="small muted">{{ p.city_obj.name }} · {{ p.km }} km · {{ p.last_active_label }}</div><div class="small">Replies to {{ p.reply_rate }}%</div>{% if p.photo == "everyone" %}<span class="badge">Photo verified</span>{% else %}<span class="badge badge-plain">Photo: members only</span>{% endif %}</div>
+<div class="info"><b>{{ p.username }}</b><div class="small">{{ p.bio }}</div><div class="small muted">{{ p.city_obj.name }} · {{ p.km }} km · {{ p.last_active_label }}</div><div class="small">Replies to {{ p.reply_rate }}%</div>{% if p.photo == "everyone" %}<span class="badge">Photo verified</span>{% elif p.photo == "connected" %}<span class="badge">Photo verified · shown after you connect</span>{% else %}<span class="badge badge-plain">Photo: members only</span>{% endif %}</div>
 </a>{% endmacro %}
 
 {% macro rules_full(skip_peer=False) %}<div class="rules-list">

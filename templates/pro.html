@@ -19,6 +19,8 @@
 <p class="muted">{{ p.pronouns }} · {{ p.city_obj.name }}, {{ p.city_obj.province }}</p>
 <div class="respond">{% if p.slow %}<span class="badge slow-flag">Rarely replies</span>{% endif %}{% if p.is_new %}<span>New: no messages yet</span>{% else %}<span><b>{{ p.reply_rate }}%</b> of messages answered</span><span>{{ p.reply_label }}</span>{% endif %}<span>{{ p.last_active_label }}</span></div>
 <div class="badges"><span class="badge">ID verified</span><span class="badge">Consent-trained</span><span class="badge">Photo verified</span></div>
+{% if p.slow %}<p class="note small"><b>Hidden from search for now.</b> {{ p.first }} has answered fewer than half their requests lately. The profile comes back in search once they catch up.</p>{% endif %}
+{% set st = p.get("settings") or {} %}{% if st.get("video_first") or st.get("no_first_home") or st.get("req_reviewed") %}<div class="panel" style="border:1px solid var(--line);margin:12px 0"><b class="small">Before a first session</b><ul class="small" style="margin:6px 0 0;padding-left:18px">{% if st.get("video_first") %}<li>A free video call first, inside the app</li>{% endif %}{% if st.get("no_first_home") %}<li>First sessions aren't at {{ p.first }}'s home studio</li>{% endif %}{% if st.get("req_reviewed") %}<li>Clients need at least one reviewed session elsewhere</li>{% endif %}</ul></div>{% endif %}
 {% if p.reviews > 0 %}<div class="stats"><div class="stat"><b>{{ p.sessions }}</b><span>sessions</span></div><div class="stat"><b>{{ p.repeat }}%</b><span>come back</span></div><div class="stat"><b>★ {{ p.rating }}</b><span>{{ p.reviews }} reviews</span></div></div>
 {% else %}<p class="note">New on ClearCuddle. Verified and trained, no reviews yet.</p>{% endif %}
 <div class="community-line"><b class="small">Community</b> <span>{% if p.forum_posts %}{{ p.forum_posts }} posts · {{ p.forum_helpful }} Thanks and Helpful received{% else %}No forum posts yet{% endif %}</span><span class="small muted">Shows who takes part. It doesn't change search ranking or trust badges.</span></div>
@@ -31,7 +33,7 @@
 <p>{{ p.style }}</p>
 <dl class="facts">
 <div><dt>Where</dt><dd>{{ p.where | join(" · ") }}</dd></div>
-<div><dt>The space</dt><dd>{{ p.space }}</dd></div>
+<div><dt>The space</dt><dd>{{ p.space }}{% if p.get("space_photos") %}<br><span class="small muted">Photos of the space and the exact address are shared in the chat once {{ p.first }} confirms a booking.</span>{% endif %}</dd></div>
 <div><dt>Languages</dt><dd>{{ p.languages }}</dd></div>
 <div><dt>Cancellation</dt><dd>{{ p.cancellation }}</dd></div>
 </dl>

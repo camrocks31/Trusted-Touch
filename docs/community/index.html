@@ -43,7 +43,7 @@
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1 style="margin:0">Community</h1><button class="btn" type="button" disabled title="Opens after launch">New topic</button></div>
 <div class="form-row" style="margin-top:16px"><label for="fq">Search topics, including older ones</label><input class="field" id="fq" type="search" data-forum-q></div>
 <div class="chip-row" role="group" aria-label="Sort and filter" data-forum-filter>
-<button class="chip" type="button" aria-pressed="true" data-f="latest">Latest activity</button><button class="chip" type="button" aria-pressed="false" data-f="unanswered">Unanswered</button><button class="chip" type="button" aria-pressed="false" data-f="30">Last 30 days</button><button class="chip" type="button" aria-pressed="false" data-f="mine">Mine</button>
+<button class="chip" type="button" aria-pressed="true" data-f="latest">Latest activity</button><button class="chip" type="button" aria-pressed="false" data-f="unanswered">Unanswered</button><button class="chip" type="button" aria-pressed="false" data-f="7">Last 7 days</button><button class="chip" type="button" aria-pressed="false" data-f="30">Last 30 days</button><button class="chip" type="button" aria-pressed="false" data-f="90">Last 90 days</button><button class="chip" type="button" aria-pressed="false" data-f="mine">Mine</button>
 </div>
 <div class="chip-row" role="group" aria-label="Tags" style="margin-top:10px" data-forum-tags><button class="chip" type="button" aria-pressed="false" data-tag="First session">First session</button><button class="chip" type="button" aria-pressed="false" data-tag="Boundaries">Boundaries</button><button class="chip" type="button" aria-pressed="false" data-tag="For Pros">For Pros</button><button class="chip" type="button" aria-pressed="false" data-tag="Meetups">Meetups</button></div>
 <ul class="forum-list">
@@ -62,6 +62,9 @@
 </a></li><li><a class="forum-topic" href="/Trusted-Touch/community/topic/" data-replies="11" data-days="21" data-mine="0" data-tag="First session" data-title="tips for a nervous first-timer?">
 <h3>Tips for a nervous first-timer?</h3>
 <div class="forum-meta"><span class="badge">First session</span><span>Sam · Client</span><span>3 weeks ago</span><span>11 replies · 17 reactions</span></div>
+</a></li><li><a class="forum-topic" href="/Trusted-Touch/community/topic/" data-replies="0" data-days="230" data-mine="0" data-tag="Meetups" data-title="anyone in abbotsford?">
+<h3>Anyone in Abbotsford?</h3>
+<div class="forum-meta"><span class="badge">Meetups</span><span>Kai · Peer</span><span>8 months ago</span><span class="forum-none">No replies yet · be the first</span></div>
 </a></li></ul>
 <p class="small muted" data-forum-empty hidden>No topics match.</p>
 <p class="note small">Topics with no reply in 6 months drop out of this list. Search still finds them. No contact details or paid offers here: the code of conduct applies.</p>
@@ -74,16 +77,17 @@
 </div>
 <p class="footer-note">ClearCuddle is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
 </div>
-</footer><script>window.TT_BASE = "/Trusted-Touch"; window.TT_POLICY = {"checkup_months": 6, "cooling_off_days": 30, "dormant_days": 365, "dormant_months": 12, "intro_call_minutes": 15, "intro_video_seconds": 60, "max_photos": 6, "min_age": 19, "request_expiry_days": 7, "voice_intro_seconds": 60, "weekly_request_cap": 5};</script>
+</footer><script>window.TT_BASE = "/Trusted-Touch"; window.TT_POLICY = {"checkup_months": 6, "cooling_off_days": 30, "dormant_days": 365, "dormant_months": 12, "first_message_min_chars": 80, "intro_call_minutes": 15, "intro_video_seconds": 60, "max_photos": 6, "min_age": 19, "request_expiry_days": 7, "voice_intro_seconds": 60, "weekly_request_cap": 5};</script>
 <script src="/Trusted-Touch/assets/js/site.js"></script>
 <script>
 (function(){
   var f='latest',tag=null,q='';
   var items=document.querySelectorAll('.forum-topic');
-  function apply(){var n=0;items.forEach(function(a){var ok=(f==='latest')||(f==='unanswered'&&a.dataset.replies==='0')||(f==='30'&&+a.dataset.days<=30)||(f==='mine'&&a.dataset.mine==='1');if(tag&&a.dataset.tag!==tag)ok=false;if(q&&a.dataset.title.indexOf(q)<0)ok=false;a.hidden=!ok;if(ok)n++;});document.querySelector('[data-forum-empty]').hidden=n>0;}
+  function apply(){var n=0;items.forEach(function(a){var d=+a.dataset.days,ok=(f==='latest')||(f==='unanswered'&&a.dataset.replies==='0')||(/^\d+$/.test(f)&&d<=+f)||(f==='mine'&&a.dataset.mine==='1');if(d>180&&!q)ok=false;if(tag&&a.dataset.tag!==tag)ok=false;if(q&&a.dataset.title.indexOf(q)<0)ok=false;a.hidden=!ok;if(ok)n++;});document.querySelector('[data-forum-empty]').hidden=n>0;}
   document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});apply();});});
   document.querySelectorAll('[data-tag].chip').forEach(function(b){b.addEventListener('click',function(){tag=(tag===b.dataset.tag)?null:b.dataset.tag;document.querySelectorAll('[data-tag].chip').forEach(function(o){o.setAttribute('aria-pressed',o.dataset.tag===tag?'true':'false');});apply();});});
   document.querySelector('[data-forum-q]').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();apply();});
+  apply();
 })();
 </script></body>
 </html>

@@ -18,14 +18,31 @@
 <div data-pro-only hidden>
 <fieldset class="form-row" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Rates (CAD)</legend>
 <div class="grid-3" style="gap:8px">{% for m in [60,90,120] %}<div><label for="e-r{{ m }}">{{ m }} min</label><input class="field" id="e-r{{ m }}" type="number" min="0" step="5" inputmode="numeric"></div>{% endfor %}</div></fieldset>
+<fieldset class="form-row settings-list" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Before a first session</legend>
+<label><input type="checkbox" data-set="cuddle_guide"> Offer the CUDDLE guide to my clients <span class="muted">(on by default)</span></label>
+<label><input type="checkbox" data-set="video_first"> A video call is required before a first session</label>
+<label><input type="checkbox" data-set="no_first_home"> No first sessions at my home studio</label>
+<label><input type="checkbox" data-set="req_reviewed"> Clients need at least one reviewed session elsewhere</label>
+</fieldset>
+<fieldset class="form-row" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:4px">Where we'll cuddle</legend>
+<p class="small muted" style="margin:0 0 10px">Up to 3 photos of your entrance and the spaces you use (couch, bed). Shared in the chat with the exact address only after you confirm a booking. Never shown on your public profile.</p>
+<div class="space-edit" data-space-edit>{% for i in range(3) %}<div class="space-slot"><img alt="" data-space-img hidden><label class="btn btn-sm btn-ghost">Choose photo<input type="file" accept="image/*" data-space-file hidden></label><label class="skip" for="sp{{ i }}">Note for photo {{ i + 1 }}</label><input class="field" id="sp{{ i }}" maxlength="120" placeholder="e.g. We start on the couch" data-space-note></div>{% endfor %}</div>
+</fieldset>
 </div>
 <div data-peer-only hidden>
 <fieldset class="form-row" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Open to meeting</legend>
 <div class="chip-row" data-open>{% for o in ["Women","Men","Non-binary"] %}<button class="chip" type="button" aria-pressed="false" data-name="{{ o }}">{{ o }}</button>{% endfor %}</div></fieldset>
 <fieldset class="form-row role-pick" style="border:0;padding:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Who can see your photo</legend>
 <label><input type="radio" name="photo" value="members"><span><b>Members only</b><br><span class="muted">Visitors who aren't signed in see a lock</span></span></label>
-<label><input type="radio" name="photo" value="everyone"><span><b>Everyone</b><br><span class="muted">Shown to visitors too</span></span></label></fieldset>
+<label><input type="radio" name="photo" value="everyone"><span><b>Everyone</b><br><span class="muted">Shown to visitors too</span></span></label>
+<label><input type="radio" name="photo" value="connected"><span><b>After we connect</b><br><span class="muted">Your photo stays verified, and shows once you accept someone's request</span></span></label></fieldset>
 </div>
+<fieldset class="form-row settings-list" style="border:0;padding:0" data-req-box><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Who can send you a request</legend>
+<p class="small muted" style="margin:0 0 6px">Everyone is ID verified and has passed the course. You can also require:</p>
+<label><input type="checkbox" data-req="photo_verified"> A verified main photo</label>
+<label><input type="checkbox" data-req="established"> Members for at least 7 days</label>
+<p class="small muted" style="margin:6px 0 0">People who don't meet these are told before they write anything, and those requests never reach you or count toward your reply rate.</p>
+</fieldset>
 <button class="btn btn-block" type="submit">Save changes</button>
 <div class="feedback right" data-saved hidden style="margin-top:14px">Saved. <a data-view-link href="#">See your profile →</a> <span class="small muted">(Prototype: saved in this browser only.)</span></div>
 </form>
@@ -62,7 +79,14 @@
       q('[data-delete]').onclick=function(){q('[data-delete-confirm]').hidden=false;};
       q('[data-delete-no]').onclick=function(){q('[data-delete-confirm]').hidden=true;};
       q('[data-delete-yes]').onclick=function(){TT.deleteAccount(m.slug);location.href=TT.base+'/account-deleted/';};}
-    if(m.role==='pro'){$('[data-pro-only]').hidden=false;var r=m.rates||{};$('#e-r60').value=r.m60||'';$('#e-r90').value=r.m90||'';$('#e-r120').value=r.m120||'';}
+    if(m.role==='pro'){$('[data-pro-only]').hidden=false;var r=m.rates||{};$('#e-r60').value=r.m60||'';$('#e-r90').value=r.m90||'';$('#e-r120').value=r.m120||'';
+      var st=Object.assign({cuddle_guide:true},m.settings||{});f.querySelectorAll('[data-set]').forEach(function(c){c.checked=!!st[c.dataset.set];});
+      var sp=(m.space_photos||[]);f.querySelectorAll('.space-slot').forEach(function(slot,i){var it=sp[i]||{},img=slot.querySelector('[data-space-img]');
+        if(it.src||it.img){img.src=it.src||(TT.base+'/assets/img/space/'+it.img+'.svg');img.hidden=false;img.dataset.keep=it.img||'';if(it.src)img.dataset.src=it.src;}
+        slot.querySelector('[data-space-note]').value=it.note||'';
+        slot.querySelector('[data-space-file]').addEventListener('change',function(e){var file=e.target.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,480/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);var url=c.toDataURL('image/jpeg',0.7);img.src=url;img.dataset.src=url;img.dataset.keep='';img.hidden=false;};im.src=rd.result;};rd.readAsDataURL(file);});});}
+    (m.requirements||[]).forEach(function(k){var c=f.querySelector('[data-req="'+k+'"]');if(c)c.checked=true;});
+    if(m.role!=='pro'&&m.role!=='peer')f.querySelector('[data-req-box]').hidden=true;
     if(m.role==='peer'){$('[data-peer-only]').hidden=false;(m.open_to||[]).forEach(function(o){var b=f.querySelector('[data-open] [data-name="'+o+'"]');if(b)b.setAttribute('aria-pressed','true');});
       f.querySelectorAll('[data-open] .chip').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');};});
       var ph=f.querySelector('input[name=photo][value="'+(m.photo||'members')+'"]');if(ph)ph.checked=true;}
@@ -71,7 +95,10 @@
       if(!/^[A-Za-z0-9_]{3,20}$/.test(u))errs.push('Username: 3–20 letters, numbers or underscores.');
       if(/\d{3}[\s.-]?\d{3}[\s.-]?\d{4}|@[A-Za-z0-9_]{2,}|https?:\/\//.test(bio))errs.push('Keep phone numbers, handles and links out of your bio. Contact stays in the app.');
       var out={username:u,bio:bio,city:$('#e-city').value,comfort:PositionPicker.toList(picker.get(),POSITIONS)};
-      if(m.role==='pro'){out.rates={m60:+$('#e-r60').value,m90:+$('#e-r90').value,m120:+$('#e-r120').value};if(!(out.rates.m60>0&&out.rates.m90>0&&out.rates.m120>0))errs.push('Enter all three rates.');}
+      out.requirements=[].slice.call(f.querySelectorAll('[data-req]:checked')).map(function(c){return c.dataset.req;});
+      if(m.role==='pro'){out.settings={};f.querySelectorAll('[data-set]').forEach(function(c){out.settings[c.dataset.set]=c.checked;});
+        out.space_photos=[].slice.call(f.querySelectorAll('.space-slot')).map(function(slot){var img=slot.querySelector('[data-space-img]'),note=slot.querySelector('[data-space-note]').value.trim();if(img.hidden)return null;return img.dataset.src?{src:img.dataset.src,note:note}:{img:img.dataset.keep,note:note};}).filter(Boolean);
+        out.rates={m60:+$('#e-r60').value,m90:+$('#e-r90').value,m120:+$('#e-r120').value};if(!(out.rates.m60>0&&out.rates.m90>0&&out.rates.m120>0))errs.push('Enter all three rates.');}
       if(m.role==='peer'){out.open_to=[].slice.call(f.querySelectorAll('[data-open] [aria-pressed="true"]')).map(function(b){return b.dataset.name;});if(!out.open_to.length)errs.push('Pick at least one group you\'re open to meeting.');var ph=f.querySelector('input[name=photo]:checked');out.photo=ph?ph.value:'members';}
       var box=$('[data-errors]');if(errs.length){box.hidden=false;box.innerHTML='<b>Please fix:</b><ul>'+errs.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';return;}
       box.hidden=true;TT.saveProfile(m.slug,out);var s=$('[data-saved]');s.hidden=false;

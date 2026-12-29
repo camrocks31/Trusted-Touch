@@ -56,6 +56,7 @@
 <div class="summary-row"><span class="muted">Paid to <span data-pro-first>Maren</span> in person</span><b data-total>$130</b></div>
 <div class="summary-row"><span class="muted">Booking fee</span><b>[to be decided]</b></div>
 </div>
+<div data-first-notes></div>
 <button class="btn btn-block" type="submit">Send request</button>
 <p class="small muted" style="text-align:center;margin-top:10px">Nothing is charged until the Pro accepts.</p>
 </form>
@@ -66,8 +67,10 @@
 <h2 style="font-size:19px;margin:0 0 6px">Want some guidance for your first session?</h2>
 <p class="small" style="margin:0 0 12px">CUDDLE walks you both through the first five minutes: say hello, share what you want from today, your limits, where to start, check-in words, then ease in.</p>
 <div class="chip-row"><button class="chip" type="button" data-guide="1">Yes, turn on the guide</button><button class="chip" type="button" data-guide="0">Not this time</button></div>
-<p class="small muted" style="margin:10px 0 0" data-guide-note>The other person gets the same guide. You can open it any time from the session screen.</p>
+<p class="small muted" style="margin:10px 0 0" data-guide-note>It'll be ready once she accepts. The other person gets the same guide, and you can open it any time from the session screen.</p>
 </div>
+<p class="small muted" style="margin:12px 0 0">The exact address and photos of the space are shared in the chat once <span data-pro-first>Maren</span> confirms.</p>
+<p class="note small" data-guide-off hidden><span data-pro-first>Maren</span> runs her own opening. You can still open the CUDDLE guide from the session screen.</p>
 <a class="btn btn-block" style="margin-top:18px" href="/Trusted-Touch/session/">Preview session day (check-in)</a>
 </div>
 </div>
@@ -80,11 +83,21 @@
 </div>
 <p class="footer-note">ClearCuddle is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
 </div>
-</footer><script>window.TT_BASE = "/Trusted-Touch"; window.TT_POLICY = {"checkup_months": 6, "cooling_off_days": 30, "dormant_days": 365, "dormant_months": 12, "intro_call_minutes": 15, "intro_video_seconds": 60, "max_photos": 6, "min_age": 19, "request_expiry_days": 7, "voice_intro_seconds": 60, "weekly_request_cap": 5};</script>
+</footer><script>window.TT_BASE = "/Trusted-Touch"; window.TT_POLICY = {"checkup_months": 6, "cooling_off_days": 30, "dormant_days": 365, "dormant_months": 12, "first_message_min_chars": 80, "intro_call_minutes": 15, "intro_video_seconds": 60, "max_photos": 6, "min_age": 19, "request_expiry_days": 7, "voice_intro_seconds": 60, "weekly_request_cap": 5};</script>
 <script src="/Trusted-Touch/assets/js/site.js"></script>
 <script>
 (function(){
   var pros=JSON.parse(document.getElementById('pros-json').textContent);
+  TT.loadMembers().then(function(list){
+    var sl=new URLSearchParams(location.search).get('pro')||'maren-l',pm=list.find(function(x){return x.slug===sl;});if(!pm)return;
+    pm=Object.assign({},pm,TT.overrides()[sl]||{});var st=Object.assign({cuddle_guide:true},pm.settings||{}),me=TT.me(list)||{},box=document.querySelector('[data-first-notes]'),items=[];
+    if(st.video_first)items.push('A free video call first, inside the app. You\u2019ll set it up after she accepts.');
+    if(st.no_first_home)items.push('First sessions aren\u2019t at her home studio: pick your place or a neutral spot.');
+    var blocked=st.req_reviewed&&!(me.reviews>0);
+    if(items.length){var d=document.createElement('div');d.className='panel';d.style.cssText='border:1px solid var(--line);margin:0 0 14px';var b=document.createElement('b');b.className='small';b.textContent='Before a first session with '+(pm.first||pm.username);d.appendChild(b);var ul=document.createElement('ul');ul.className='small';ul.style.cssText='margin:6px 0 0;padding-left:18px';items.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});d.appendChild(ul);box.appendChild(d);}
+    if(blocked){var n=document.createElement('p');n.className='note small';n.textContent=(pm.first||pm.username)+' takes first sessions from clients with at least one reviewed session elsewhere.';box.appendChild(n);var btn=document.querySelector('[data-request] button[type=submit]');btn.disabled=true;}
+    if(st.cuddle_guide===false){var off=document.querySelector('[data-guide-offer]');if(off)off.hidden=true;document.querySelector('[data-guide-off]').hidden=false;}
+  });
   document.querySelectorAll('[data-guide]').forEach(function(b){b.addEventListener('click',function(){var on=b.dataset.guide==='1';try{localStorage.setItem('tt_guide',on?'1':'0');}catch(x){}document.querySelectorAll('[data-guide]').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});document.querySelector('[data-guide-note]').textContent=on?'Guide is on. On session day, tap Guidance and work through it together.':'No problem. The Guidance button is still on the session screen.';});});
   var slug=new URLSearchParams(location.search).get('pro')||'maren-l';
   var p=pros.find(function(x){return x.slug===slug;})||pros[0];

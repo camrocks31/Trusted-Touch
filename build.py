@@ -82,6 +82,7 @@ for m in data["members"]:
     m["comfort"] = [{"slug": c[0], "name": POS[c[0]]["name"], "level": c[1], "ok": c[1] == "fine"}
                     for c in sorted(m.get("comfort", []), key=lambda c: POS_ORDER[c[0]])]
     m["avatar_url"] = BASE + f"/assets/img/avatars/{m['slug']}.svg"
+    m["joined"] = m["account"].get("joined")
     # Demo-only community numbers (forum opens after launch); fixed per member so builds don't change.
     _h = int(hashlib.sha256(m["slug"].encode()).hexdigest(), 16)
     m["forum_posts"] = _h % 40
@@ -150,13 +151,24 @@ for m in data["members"]:
 (OUT / "assets" / "img" / "positions").mkdir(parents=True, exist_ok=True)
 for p in data["positions"]:
     (OUT / "assets" / "img" / "positions" / f"{p['slug']}.svg").write_text(positions_svg.svg(p["slug"], p["closeness"], p["name"]))
+# Placeholder "where we'll cuddle" photos (line drawings) for the demo Pro.
+SPACE = {
+    "entrance": '<rect x="90" y="40" width="140" height="160" rx="4" fill="#F7F5F2" stroke="#1F2A37" stroke-width="3"/><rect x="130" y="80" width="60" height="120" fill="#E6F2F0" stroke="#1F2A37" stroke-width="3"/><circle cx="178" cy="142" r="4" fill="#1F2A37"/><rect x="200" y="96" width="14" height="10" fill="#1D6F6A"/>',
+    "couch": '<rect x="50" y="110" width="220" height="60" rx="14" fill="#B5D8D2" stroke="#1F2A37" stroke-width="3"/><rect x="66" y="80" width="188" height="44" rx="12" fill="#CFE5E1" stroke="#1F2A37" stroke-width="3"/><rect x="40" y="100" width="26" height="70" rx="10" fill="#B5D8D2" stroke="#1F2A37" stroke-width="3"/><rect x="254" y="100" width="26" height="70" rx="10" fill="#B5D8D2" stroke="#1F2A37" stroke-width="3"/><line x1="70" y1="170" x2="70" y2="186" stroke="#1F2A37" stroke-width="3"/><line x1="250" y1="170" x2="250" y2="186" stroke="#1F2A37" stroke-width="3"/>',
+    "bed": '<rect x="40" y="70" width="30" height="110" rx="6" fill="#F4B860" stroke="#1F2A37" stroke-width="3"/><rect x="66" y="120" width="214" height="44" rx="8" fill="#FFFFFF" stroke="#1F2A37" stroke-width="3"/><rect x="66" y="132" width="214" height="32" rx="6" fill="#B5D8D2" stroke="#1F2A37" stroke-width="3"/><rect x="78" y="104" width="54" height="22" rx="8" fill="#F7F5F2" stroke="#1F2A37" stroke-width="3"/><line x1="76" y1="164" x2="76" y2="186" stroke="#1F2A37" stroke-width="3"/><line x1="272" y1="164" x2="272" y2="186" stroke="#1F2A37" stroke-width="3"/>',
+}
+(OUT / "assets" / "img" / "space").mkdir(parents=True, exist_ok=True)
+for k, body in SPACE.items():
+    (OUT / "assets" / "img" / "space" / f"{k}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220"><rect width="320" height="220" fill="#FFFFFF"/>{body}</svg>')
 (OUT / "assets" / "data").mkdir(exist_ok=True)
 (OUT / "assets" / "data" / "members.json").write_text(json.dumps(
     [{k: m.get(k) for k in ("slug", "username", "name", "first", "role", "avatar_url", "reply_rate", "reply_label",
-                          "last_active_label", "bio", "city", "comfort", "rates", "where", "open_to", "photo", "dormant")}
+                          "last_active_label", "bio", "city", "comfort", "rates", "where", "open_to", "photo", "dormant",
+                          "settings", "space_photos", "requirements", "joined", "reviews", "sessions", "slow")}
      | {"city_name": m["city_obj"]["name"], "status": m["account"]["status"],
         "verified_on": str(m["account"]["joined"]) if m["account"].get("verified") else None}
      for m in data["members"]], ensure_ascii=False))
+data["courses"]["modules"]["cuddle"]["cards"] = [{"title": f"{s['letter']} · {s['word']}: {s['lead']}", "rules": [{"text": i} for i in s["items"]]} for s in data["cuddle"]]
 for name in ("questions", "courses", "rules", "messages", "policy", "positions"):
     (OUT / "assets" / "data" / f"{name}.json").write_text(json.dumps(data[name], ensure_ascii=False))
 (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")

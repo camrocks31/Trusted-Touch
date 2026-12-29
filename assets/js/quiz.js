@@ -38,6 +38,7 @@
       var cards;
       if (step.module === "core") cards = rules.groups.filter(function (g) { return g.id !== "peers"; });
       else if (step.module === "peer") cards = rules.groups.filter(function (g) { return g.id === "peers"; });
+      else if (mod.cards) cards = mod.cards;
       else cards = [{ title: mod.title, rules: [], todo: true }];
       var k = 0;
       show();
