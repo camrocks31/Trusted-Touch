@@ -1,0 +1,26 @@
+# CUDDLE: what to talk through in the first five minutes, before anyone touches.
+# Used by /how-it-works/cuddle/, the session guide and the course.
+- letter: C
+  word: Connect
+  lead: Say hello and why you're here.
+  items: [Names and how your day is going, Why each of you does cuddling, "First time? Say so"]
+- letter: U
+  word: Understand
+  lead: What does each of you want from today?
+  items: ["Rest, comfort, or company", "Lots of talk, or mostly quiet", Anything going on you want to share]
+- letter: D
+  word: Define limits
+  lead: Hard limits out loud.
+  items: ["Your Fine, Ask first and Hard no list", Areas that are off limits, "Clothes stay on, always"]
+- letter: D
+  word: Decide where to start
+  lead: Where, how long, first position.
+  items: ["Couch, bed or floor", "How long, and when to wind down", "A position you both marked Fine"]
+- letter: L
+  word: Language
+  lead: How you'll each check in.
+  items: ["Pause, change, stop", "More, less", "\u201cIs this okay?\u201d and \u201cCan I\u2026?\u201d", "A no-words signal, like two taps for pause"]
+- letter: E
+  word: Ease in
+  lead: Start gentle, build from there.
+  items: [Begin with the gentlest position, Check in after the first few minutes, Move closer only with a yes]

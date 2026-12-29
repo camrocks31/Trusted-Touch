@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set th = data.forum.thread %}
+{% block title %}{{ th.title }} · Community (preview){% endblock %}
+{% block content %}
+<div class="narrow">
+<div class="forum-banner small"><b>Preview.</b> The community forum opens after launch.</div>
+<a class="small" href="{{ url('/community/') }}">← Community</a>
+<h1 style="margin:10px 0 4px">{{ th.title }}</h1>
+<div class="forum-meta"><span class="badge">{{ th.tag }}</span><span>{{ th.posts | length }} posts</span></div>
+{% for p in th.posts %}
+<article class="forum-post" id="post-{{ p.id }}">
+<div><b>{{ p.name }}</b> <span class="small" style="color:var(--brand);font-weight:600">{{ p.role }}</span> <span class="small muted">· {{ p.when }}</span></div>
+{% if p.get('quote') %}<div class="forum-quote"><b style="color:var(--ink)">Replying to {{ p.quote_name }}</b><br>“{{ p.quote }}”</div>{% endif %}
+<p style="margin:8px 0 0">{{ p.body }}</p>
+<div class="forum-actions">
+{% for label in ["Thanks", "Helpful", "Me too"] %}<button class="chip" type="button" aria-pressed="false" data-react data-n="{{ p.counts[loop.index0] }}">{{ label }} · <span>{{ p.counts[loop.index0] }}</span></button>{% endfor %}
+<button class="chip" type="button" data-reply="{{ p.name }}" data-text="{{ p.body }}">Reply</button>
+</div>
+</article>
+{% endfor %}
+<form class="panel" style="border:1px solid var(--line);margin-top:12px" data-reply-form onsubmit="event.preventDefault();this.querySelector('button').textContent='Posted (prototype)';this.querySelector('button').disabled=true;">
+<div class="forum-quote" data-reply-quote hidden></div>
+<div class="form-row"><label for="rb">Add to the topic</label><textarea class="field" id="rb"></textarea></div>
+<p class="small muted" style="margin:0 0 10px">No phone numbers, emails or social handles, and no offering paid sessions here.</p>
+<button class="btn" type="submit">Post</button>
+</form>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  document.querySelectorAll('[data-react]').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');b.querySelector('span').textContent=(+b.dataset.n)+(on?1:0);});});
+  var q=document.querySelector('[data-reply-quote]');
+  document.querySelectorAll('[data-reply]').forEach(function(b){b.addEventListener('click',function(){q.hidden=false;q.textContent='';var h=document.createElement('b');h.textContent='Replying to '+b.dataset.reply;h.style.color='var(--ink)';q.appendChild(h);q.appendChild(document.createElement('br'));q.appendChild(document.createTextNode('“'+b.dataset.text+'”'));document.getElementById('rb').focus();});});
+})();
+</script>{% endblock %}

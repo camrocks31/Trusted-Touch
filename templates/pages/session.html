@@ -4,7 +4,15 @@
 <div class="session-screen">
 <div class="app" style="text-align:center">
 <div data-live>
-<span class="status-pill">Checked in at 2:02 pm</span>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px"><span class="status-pill">Checked in at 2:02 pm</span><button class="chip" type="button" data-guide-toggle aria-expanded="false" aria-controls="guide">CUDDLE guide</button></div>
+<section id="guide" class="panel guide-panel" data-guide-panel hidden aria-label="CUDDLE guide">
+<h2 style="font-size:19px;margin:0 0 4px">Before you start</h2>
+<p class="small muted" style="margin:0 0 10px"><span data-guide-count>0</span> of 6 done · tick them off together</p>
+<ol class="guide-list">
+{% for s in data.cuddle %}<li><label class="guide-item"><input type="checkbox" data-guide-step><span class="guide-letter" aria-hidden="true">{{ s.letter }}</span><span><b>{{ s.word }}</b><span class="small muted">{{ s.lead }}</span>{% if loop.index == 4 %}<span class="guide-pos small" data-guide-pos></span>{% endif %}{% if loop.index == 5 %}<span class="guide-words small">Pause · Change · <b>Stop</b> (let go and sit up) · More · Less · "Is this okay?" · two taps on the arm = pause</span>{% endif %}</span></label></li>
+{% endfor %}</ol>
+<p class="small" style="margin:8px 0 0"><a href="{{ url('/how-it-works/cuddle/') }}">What CUDDLE means</a></p>
+</section>
 <p class="muted" style="margin:20px 0 0">Session with</p>
 <h1 style="font-size:30px" data-sess-pro>QuietCouchMaren</h1>
 <div class="ring">
@@ -32,6 +40,24 @@
 {% block scripts %}<script>
 (function(){
   var b=TT.readJSON('tt_last_request',null);if(b){document.querySelectorAll('[data-sess-pro]').forEach(function(e){e.textContent=b.pro;});}
+  var gp=document.querySelector('[data-guide-panel]'),gt=document.querySelector('[data-guide-toggle]');
+  function showGuide(on){gp.hidden=!on;gt.setAttribute('aria-expanded',on?'true':'false');gt.setAttribute('aria-pressed',on?'true':'false');}
+  gt.addEventListener('click',function(){showGuide(gp.hidden);});
+  var gs=document.querySelectorAll('[data-guide-step]');
+  gs.forEach(function(c){c.addEventListener('change',function(){document.querySelector('[data-guide-count]').textContent=[].filter.call(gs,function(x){return x.checked;}).length;});});
+  if(localStorage.getItem('tt_guide')==='1')showGuide(true);
+  TT.loadMembers().then(function(list){
+    var pro=list.find(function(m){return b&&m.slug===b.slug;})||list.find(function(m){return m.slug==='maren-l';});
+    var me=TT.me(list);if(me&&!(me.comfort||[]).length)me=null;var lv=function(m,s){var x=(m&&m.comfort||[]).find(function(c){return c.slug===s;});return x?x.level:null;};
+    var all=(pro&&pro.comfort||[]).map(function(c){return c.slug;});(me&&me.comfort||[]).forEach(function(c){if(all.indexOf(c.slug)<0)all.push(c.slug);});
+    var names={};(pro&&pro.comfort||[]).concat(me&&me.comfort||[]).forEach(function(c){names[c.slug]=c.name;});
+    var both=[],ask=[],hidden=0;all.forEach(function(s){var a=lv(pro,s),z=me?lv(me,s):'fine';if(a==='hard_no'||z==='hard_no'){hidden++;}else if(a==='fine'&&z==='fine'){both.push(names[s]);}else if(a&&z){ask.push(names[s]);}});
+    var el=document.querySelector('[data-guide-pos]');if(!el)return;el.textContent='';
+    var add=function(label,txt){var d=document.createElement('span');d.className='guide-pos-row';var bb=document.createElement('b');bb.textContent=label+' ';d.appendChild(bb);d.appendChild(document.createTextNode(txt));el.appendChild(d);};
+    if(both.length)add(me?'You both marked Fine:':((pro&&(pro.first||pro.username))||'They')+' marked Fine:',both.join(', '));else add('No overlap yet:','start side by side and ask before anything else.');
+    if(ask.length)add('Ask first:',ask.join(', '));
+    if(hidden)add('Hidden:',hidden+' marked Hard no by one of you');
+  });
   var left=36*60,total=90*60,ends=[15,32],alert=[16,2];
   var clock=document.querySelector('[data-clock]'),arc=document.querySelector('[data-arc]');
   function fmt(t){var h=t[0]>12?t[0]-12:t[0];return h+':'+String(t[1]).padStart(2,'0')+' pm';}

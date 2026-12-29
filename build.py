@@ -5,6 +5,7 @@ Content lives once in data/*.yml. Templates in templates/ read it.
 Usage:  python3 build.py            (links prefixed with /Trusted-Touch for GitHub Pages)
         python3 build.py --local    (links from /, for previewing with a local server)
 """
+import hashlib
 import json, re, shutil, sys
 from datetime import date
 from pathlib import Path
@@ -81,6 +82,10 @@ for m in data["members"]:
     m["comfort"] = [{"slug": c[0], "name": POS[c[0]]["name"], "level": c[1], "ok": c[1] == "fine"}
                     for c in sorted(m.get("comfort", []), key=lambda c: POS_ORDER[c[0]])]
     m["avatar_url"] = BASE + f"/assets/img/avatars/{m['slug']}.svg"
+    # Demo-only community numbers (forum opens after launch); fixed per member so builds don't change.
+    _h = int(hashlib.sha256(m["slug"].encode()).hexdigest(), 16)
+    m["forum_posts"] = _h % 40
+    m["forum_helpful"] = (m["forum_posts"] * (2 + _h % 3)) if m["forum_posts"] else 0
     m["listed"] = m["account"]["status"] == "active" and m["account"]["verified"]
 data["pros"] = sorted([m for m in data["members"] if m["role"] == "pro"], key=lambda m: (-(m["reply_rate"] if m.get("reply_time") is not None else 60), m["km"]))
 data["peers"] = sorted([m for m in data["members"] if m["role"] == "peer"], key=lambda m: (-(m["reply_rate"] if m.get("reply_time") is not None else 60), m["km"]))

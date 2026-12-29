@@ -28,6 +28,12 @@
 <div data-sent hidden>
 <div class="feedback right" style="margin:16px 0">Request sent. You'll get a message when <span data-pro-first>Maren</span> replies.</div>
 <div class="rule-group"><h2>Before you go</h2>{{ m.rules_confirm() }}<p class="small muted" style="margin:0">Agree boundaries in the first 5 minutes. Turn on check-in before you start.</p></div>
+<div class="panel cuddle-offer" style="margin-top:18px;border:1px solid var(--line)" data-guide-offer>
+<h2 style="font-size:19px;margin:0 0 6px">Want some guidance for your first session?</h2>
+<p class="small" style="margin:0 0 12px">CUDDLE walks you both through the first five minutes: say hello, share what you want from today, your limits, where to start, check-in words, then ease in.</p>
+<div class="chip-row"><button class="chip" type="button" data-guide="1">Yes, turn on the guide</button><button class="chip" type="button" data-guide="0">Not this time</button></div>
+<p class="small muted" style="margin:10px 0 0" data-guide-note>The other person gets the same guide. You can open it any time from the session screen.</p>
+</div>
 <a class="btn btn-block" style="margin-top:18px" href="{{ url('/session/') }}">Preview session day (check-in)</a>
 </div>
 </div>
@@ -36,6 +42,7 @@
 {% block scripts %}<script>
 (function(){
   var pros=JSON.parse(document.getElementById('pros-json').textContent);
+  document.querySelectorAll('[data-guide]').forEach(function(b){b.addEventListener('click',function(){var on=b.dataset.guide==='1';try{localStorage.setItem('tt_guide',on?'1':'0');}catch(x){}document.querySelectorAll('[data-guide]').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});document.querySelector('[data-guide-note]').textContent=on?'Guide is on. On session day, tap Guidance and work through it together.':'No problem. The Guidance button is still on the session screen.';});});
   var slug=new URLSearchParams(location.search).get('pro')||'maren-l';
   var p=pros.find(function(x){return x.slug===slug;})||pros[0];
   document.querySelectorAll('[data-pro-name],[data-pro-first]').forEach(function(e){e.textContent=p.username;});

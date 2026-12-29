@@ -13,6 +13,7 @@
 <p class="muted">{{ p.pronouns }} · {{ p.city_obj.name }}, {{ p.city_obj.province }}</p>
 <div class="respond">{% if p.slow %}<span class="badge slow-flag">Rarely replies</span>{% endif %}{% if p.is_new %}<span>New: no messages yet</span>{% else %}<span><b>{{ p.reply_rate }}%</b> of messages answered</span><span>{{ p.reply_label }}</span>{% endif %}<span>{{ p.last_active_label }}</span></div>
 <div class="badges"><span class="badge">ID verified</span><span class="badge">Consent-trained</span>{% if p.account.verified %}<span class="badge">Photo verified</span>{% endif %}</div>
+<div class="community-line"><b class="small">Community</b> <span>{% if p.forum_posts %}{{ p.forum_posts }} posts · {{ p.forum_helpful }} Thanks and Helpful received{% else %}No forum posts yet{% endif %}</span><span class="small muted">Shows who takes part. It doesn't change search ranking or trust badges.</span></div>
 <p style="font-size:17px;margin-top:18px" data-field="bio">{{ p.bio }}</p>
 <h2 style="font-size:20px">Comfortable with</h2>
 <div class="comfort">{% for lv, label, cls in [("fine","Fine","badge"),("ask_first","Ask first","badge badge-plain"),("hard_no","Hard no","badge badge-no")] %}{% set xs = p.comfort | selectattr("level","equalto",lv) | list %}{% if xs %}<div class="comfort-row"><b class="small">{{ label }}</b> {% for x in xs %}<a class="{{ cls }}" href="{{ url('/cuddle-positions/') }}#{{ x.slug }}">{{ x.name }}</a>{% endfor %}</div>{% endif %}{% endfor %}</div>

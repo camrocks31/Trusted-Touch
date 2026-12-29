@@ -20,7 +20,10 @@
     if (TT.impersonating()) { root.innerHTML = "<div class='note'><b>Messages are hidden while impersonating.</b> An admin can read a conversation only when a report about it is open.</div>"; return; }
     if (!me) { root.innerHTML = "<div class='note'>No profile found for this account.</div>"; return; }
     var who = function (slug) { return slug === "me" ? me : members.find(function (x) { return x.slug === slug; }); };
+    // Demo data can give times relative to today ("-2d 16:20") so open requests don't expire in the demo.
+    var rel = function (s) { var m = /^-(\d+)d (\d\d:\d\d)$/.exec(s || ""); if (!m) return s; var d = new Date(Date.now() - m[1] * 864e5), p = function (x) { return String(x).padStart(2, "0"); }; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + m[2]; };
     convos.forEach(function (c) {
+      c.messages.forEach(function (m) { m.at = rel(m.at); }); if (c.seen_at) c.seen_at = rel(c.seen_at);
       c.messages = c.messages.concat(local.added[c.id] || []);
       if (local.status[c.id]) c.status = local.status[c.id];
       if (local.seen[c.id] && !c.seen_at) c.seen_at = local.seen[c.id];

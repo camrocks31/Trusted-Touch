@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Community (preview){% endblock %}
+{% block content %}
+<div class="narrow">
+<div class="forum-banner small"><b>Preview.</b> The community forum opens after launch, once there are enough members for a new post to get a reply within a day.</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1 style="margin:0">Community</h1><button class="btn" type="button" disabled title="Opens after launch">New topic</button></div>
+<div class="form-row" style="margin-top:16px"><label for="fq">Search topics, including older ones</label><input class="field" id="fq" type="search" data-forum-q></div>
+<div class="chip-row" role="group" aria-label="Sort and filter" data-forum-filter>
+<button class="chip" type="button" aria-pressed="true" data-f="latest">Latest activity</button><button class="chip" type="button" aria-pressed="false" data-f="unanswered">Unanswered</button><button class="chip" type="button" aria-pressed="false" data-f="30">Last 30 days</button><button class="chip" type="button" aria-pressed="false" data-f="mine">Mine</button>
+</div>
+<div class="chip-row" role="group" aria-label="Tags" style="margin-top:10px" data-forum-tags>{% for t in data.forum.tags %}<button class="chip" type="button" aria-pressed="false" data-tag="{{ t }}">{{ t }}</button>{% endfor %}</div>
+<ul class="forum-list">
+{% for t in data.forum.topics %}<li><a class="forum-topic" href="{{ url('/community/topic/') }}" data-replies="{{ t.replies }}" data-days="{{ t.days }}" data-mine="{{ 1 if t.mine else 0 }}" data-tag="{{ t.tag }}" data-title="{{ t.title | lower }}">
+<h3>{{ t.title }}</h3>
+<div class="forum-meta"><span class="badge">{{ t.tag }}</span><span>{{ t.by }} · {{ t.role }}</span><span>{{ t.when }}</span>{% if t.replies %}<span>{{ t.replies }} replies · {{ t.reactions }} reactions</span>{% else %}<span class="forum-none">No replies yet · be the first</span>{% endif %}</div>
+</a></li>{% endfor %}
+</ul>
+<p class="small muted" data-forum-empty hidden>No topics match.</p>
+<p class="note small">Topics with no reply in 6 months drop out of this list. Search still finds them. No contact details or paid offers here: the code of conduct applies.</p>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  var f='latest',tag=null,q='';
+  var items=document.querySelectorAll('.forum-topic');
+  function apply(){var n=0;items.forEach(function(a){var ok=(f==='latest')||(f==='unanswered'&&a.dataset.replies==='0')||(f==='30'&&+a.dataset.days<=30)||(f==='mine'&&a.dataset.mine==='1');if(tag&&a.dataset.tag!==tag)ok=false;if(q&&a.dataset.title.indexOf(q)<0)ok=false;a.hidden=!ok;if(ok)n++;});document.querySelector('[data-forum-empty]').hidden=n>0;}
+  document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});apply();});});
+  document.querySelectorAll('[data-tag].chip').forEach(function(b){b.addEventListener('click',function(){tag=(tag===b.dataset.tag)?null:b.dataset.tag;document.querySelectorAll('[data-tag].chip').forEach(function(o){o.setAttribute('aria-pressed',o.dataset.tag===tag?'true':'false');});apply();});});
+  document.querySelector('[data-forum-q]').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();apply();});
+})();
+</script>{% endblock %}

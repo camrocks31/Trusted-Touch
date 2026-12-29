@@ -21,6 +21,7 @@
 <div class="badges"><span class="badge">ID verified</span><span class="badge">Consent-trained</span><span class="badge">Photo verified</span></div>
 {% if p.reviews > 0 %}<div class="stats"><div class="stat"><b>{{ p.sessions }}</b><span>sessions</span></div><div class="stat"><b>{{ p.repeat }}%</b><span>come back</span></div><div class="stat"><b>★ {{ p.rating }}</b><span>{{ p.reviews }} reviews</span></div></div>
 {% else %}<p class="note">New on ClearCuddle. Verified and trained, no reviews yet.</p>{% endif %}
+<div class="community-line"><b class="small">Community</b> <span>{% if p.forum_posts %}{{ p.forum_posts }} posts · {{ p.forum_helpful }} Thanks and Helpful received{% else %}No forum posts yet{% endif %}</span><span class="small muted">Shows who takes part. It doesn't change search ranking or trust badges.</span></div>
 <p style="font-size:17px" data-field="bio">{{ p.bio }}</p>
 <h2 style="font-size:20px">Rates</h2>
 <div class="rates"><div class="rate"><span>60 min</span><b>${{ p.rates.m60 }}</b></div><div class="rate"><span>90 min</span><b>${{ p.rates.m90 }}</b></div><div class="rate"><span>120 min</span><b>${{ p.rates.m120 }}</b></div></div>

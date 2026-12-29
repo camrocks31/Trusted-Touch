@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}CUDDLE: the first five minutes{% endblock %}
+{% block content %}
+<div class="eyebrow">Before anyone touches</div>
+<h1>Every first session starts with CUDDLE</h1>
+<p class="lead">Six things to talk through in the first five minutes, in this order. Pros and Peers learn it in the course, and the app walks you both through it at your first session.</p>
+
+<ol class="cuddle-grid" aria-label="The six steps">
+{% for s in data.cuddle %}
+<li class="cuddle-step">
+<div class="cuddle-tile"><span class="cuddle-letter" aria-hidden="true">{{ s.letter }}</span><b>{{ s.word }}</b></div>
+<p class="cuddle-lead">{{ s.lead }}</p>
+<ul class="cuddle-items">{% for i in s["items"] %}<li>{{ i }}</li>{% endfor %}</ul>
+</li>
+{% endfor %}
+</ol>
+
+<div class="note" style="margin-top:28px"><b>Check-in words.</b> Pause, change and stop work any time, and nobody has to explain why. "Stop" always means let go and sit up. Silence is never a yes.</div>
+
+<h2>After the session: check out together</h2>
+<p>A few minutes to sit, say how it felt, then check out in the app. <a href="{{ url('/how-it-works/first-session/') }}">What a first session looks like</a> · <a href="{{ url('/cuddle-positions/') }}">Cuddle positions guide</a></p>
+{% endblock %}
