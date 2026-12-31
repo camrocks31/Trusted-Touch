@@ -30,6 +30,14 @@ p{margin:0 0 1em}
 
 /* Prototype bar */
 .proto-bar{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+.proto-bar a{color:#fff;font-weight:700;text-decoration:underline;margin-left:4px;display:inline-block;padding:6px 0}
+/* Waitlist */
+.wl-roles{display:grid;gap:10px;margin:0;padding:0;border:0}
+.wl-roles label,.wl-consent{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:16px;border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;cursor:pointer;margin:0}
+.wl-roles small{display:block;color:var(--ink-muted);font-weight:400;font-size:14px}
+.wl-consent{border:0;padding:0;margin:18px 0}
+.wl-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.wl-err{color:#8A1C12;font-size:14px;margin-top:6px}
 
 /* Header */
 .site-header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}

@@ -33,6 +33,7 @@ footer:
     links:
       - { title: About, url: /about/ }
       - { title: Press, url: /press/ }
+      - { title: Join the waitlist, url: /waitlist/ }
       - { title: Contact, url: /contact/ }
       - { title: Terms, url: /terms/ }
       - { title: Privacy, url: /privacy/ }

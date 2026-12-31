@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Join the launch waitlist{% endblock %}
+{% block description %}ClearCuddle isn't open yet. Join the waitlist and we'll email you when it launches.{% endblock %}
+{% block content %}
+<div class="narrow">
+<h1>Join the launch waitlist</h1>
+<p class="lead">ClearCuddle isn't open yet. Everything on this site right now is a demo with sample people. Leave your email and we'll tell you when it launches in your city.</p>
+
+<form id="wl-form" novalidate>
+  <div class="form-row">
+    <label for="wl-name">First name <span style="font-weight:400;color:var(--ink-muted)">(optional)</span></label>
+    <input class="field" id="wl-name" name="name" autocomplete="given-name" maxlength="80">
+  </div>
+  <div class="form-row">
+    <label for="wl-email">Email</label>
+    <input class="field" id="wl-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="wl-email-err">
+    <div class="wl-err" id="wl-email-err" aria-live="polite"></div>
+  </div>
+  <div class="form-row">
+    <label for="wl-city">City</label>
+    <input class="field" id="wl-city" name="city" autocomplete="address-level2" maxlength="80" placeholder="e.g. Vancouver">
+  </div>
+  <div class="form-row">
+    <fieldset class="wl-roles">
+      <legend style="font-weight:600;font-size:14px;margin-bottom:6px">I'm interested as a…</legend>
+      <label><input type="radio" name="role" value="client" checked><span>Client<small>I'd like to book a trained Cuddle Pro.</small></span></label>
+      <label><input type="radio" name="role" value="peer"><span>Cuddle Peer<small>I'd like free, platonic cuddles with other verified members.</small></span></label>
+      <label><input type="radio" name="role" value="pro"><span>Cuddle Pro<small>I offer, or want to offer, professional cuddling.</small></span></label>
+    </fieldset>
+  </div>
+  <div class="wl-hp" aria-hidden="true"><label for="wl-website">Website</label><input id="wl-website" name="website" tabindex="-1" autocomplete="off"></div>
+  <label class="wl-consent"><input type="checkbox" id="wl-ok" name="consent" value="yes" aria-describedby="wl-ok-err"><span>Email me when ClearCuddle launches. I can unsubscribe any time.</span></label>
+  <div class="wl-err" id="wl-ok-err" aria-live="polite"></div>
+  <button class="btn" type="submit" id="wl-btn">Join the waitlist</button>
+  <div class="wl-err" id="wl-send-err" aria-live="polite"></div>
+</form>
+
+<div class="note" id="wl-done" hidden role="status">
+  <strong>You're on the list.</strong> We'll email you when ClearCuddle launches. Questions? <a href="mailto:info@clearcuddle.ca">info@clearcuddle.ca</a>
+</div>
+
+<p style="font-size:14px;color:var(--ink-muted);margin-top:28px">We only use this to tell you about the launch. Your details are stored on our server in Toronto, Canada, and never sold or shared. To be removed, email <a href="mailto:info@clearcuddle.ca">info@clearcuddle.ca</a>.</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var f=document.getElementById('wl-form'); if(!f) return;
+  var em=document.getElementById('wl-email'), ok=document.getElementById('wl-ok');
+  var eErr=document.getElementById('wl-email-err'), oErr=document.getElementById('wl-ok-err'), sErr=document.getElementById('wl-send-err');
+  em.addEventListener('input',function(){eErr.textContent='';});
+  ok.addEventListener('change',function(){oErr.textContent='';});
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault(); sErr.textContent='';
+    var bad=false;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){eErr.textContent='Enter a valid email address.';bad=true;}
+    if(!ok.checked){oErr.textContent='Tick the box so we can email you at launch.';bad=true;}
+    if(bad) return;
+    var btn=document.getElementById('wl-btn'); btn.disabled=true; btn.textContent='Sending…';
+    var body=new URLSearchParams(new FormData(f));
+    fetch('/api/waitlist',{method:'POST',body:body,headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){
+        if(x.ok && x.j && x.j.ok){f.hidden=true;document.getElementById('wl-done').hidden=false;}
+        else{throw new Error((x.j&&x.j.error)||'failed');}
+      })
+      .catch(function(e){
+        sErr.textContent=(e&&e.message&&e.message!=='failed'&&e.message.indexOf('JSON')<0)?e.message:'Something went wrong. Please email info@clearcuddle.ca and we\u2019ll add you.';
+        btn.disabled=false; btn.textContent='Join the waitlist';
+      });
+  });
+})();
+</script>
+{% endblock %}
