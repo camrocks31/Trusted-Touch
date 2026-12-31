@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · wes_h · ClearCuddle</title>
+<meta name="description" content="Find verified, consent-trained Cuddle Pros and Cuddle Peers. Always platonic.">
+<link rel="icon" href="/assets/img/mark.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1D6F6A">
+<meta property="og:title" content="Admin · wes_h · ClearCuddle">
+<meta property="og:description" content="Find verified, consent-trained Cuddle Pros and Cuddle Peers. Always platonic.">
+<meta property="og:image" content="https://camrocks31.github.io/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto-bar">Prototype · sample data · sign-in is pretend</div>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="/"><img src="/assets/img/mark.png" alt="" width="34" height="34"><span>ClearCuddle</span></a>
+<nav class="main-nav" aria-label="Main">
+<a href="/for-clients/">Book a Pro</a><a href="/peers/">Cuddle Peers</a><a href="/for-pros/">Become a Pro</a><a href="/how-it-works/">How it works</a></nav>
+<div class="header-actions">
+<span class="signed-out"><a class="link-plain" href="/signin/">Sign in</a><a class="btn btn-sm" href="/join/">Join free</a></span>
+<span class="signed-in" hidden><a class="link-plain" data-admin-only hidden href="/admin/"><span class="admin-badge">Admin</span></a><a class="link-plain" href="/messages/">Messages</a><a class="link-plain" data-home href="/dashboard/">My account</a><button class="btn btn-sm btn-ghost" type="button" data-signout>Sign out</button></span>
+</div>
+</div>
+</header>
+<nav class="tabbar" aria-label="App">
+<a href="/find/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</a>
+<a href="/peers/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M12 17c.8-1.6 2.3-2.5 4-2.5 2.5 0 5 1.5 6 4.5"/></svg>Peers</a>
+<a href="/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M8 10h8M8 14h5"/></svg>How it works</a>
+<a class="signed-out" href="/join/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Join free</a>
+<a class="signed-in" hidden href="/messages/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</a>
+<a class="signed-in" hidden data-home href="/dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
+</nav><main id="main"><div class="admin-wrap" style="max-width:900px">
+<div class="note" data-admin-gate>This area is for admins. <a href="/signin/">Sign in as the God admin</a> to see it. (Prototype: in the real product this page would not load at all for other accounts.)</div>
+<script>
+(function(){var ok=(window.localStorage&&localStorage.getItem('tt_demo_role')==='admin'&&!localStorage.getItem('tt_impersonating'));
+document.currentScript.previousElementSibling.hidden=ok;
+document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('[data-admin-body]');if(b)b.hidden=!ok;});})();
+</script><div data-admin-body hidden>
+<a class="small" href="/admin/">← All members</a>
+<div class="who" style="margin:16px 0 8px"><img src="/assets/img/avatars/wes-h.svg" alt="" width="72" height="72" style="border-radius:50%"><div><h1 style="font-size:30px;margin:0">wes_h</h1><span class="muted">Client · Vancouver</span> <span class="status status-pending">Pending</span></div></div>
+
+<div class="admin-actions" style="margin:18px 0 28px">
+<a class="btn btn-sm" href="#" data-impersonate="wes-h" data-landing="/dashboard/">Impersonate (read-only)</a><a class="btn btn-sm btn-quiet" href="/profile/edit/?member=wes-h">Edit profile</a>
+<button class="btn btn-sm btn-quiet" type="button" data-proto>Resend ID check</button>
+<button class="btn btn-sm btn-quiet" type="button" data-proto>Reset course attempts</button>
+<button class="btn btn-sm btn-quiet" type="button" data-proto>Send password reset</button>
+<button class="btn btn-sm btn-quiet" type="button" style="color:var(--danger);border-color:var(--danger)" data-proto>Suspend</button></div>
+<p class="small muted" data-proto-msg hidden>Prototype: no changes are saved. Each of these actions is written to the audit log in the real product.</p>
+
+<div class="grid-2">
+<div class="rule-group"><h2>Account</h2><dl class="kv">
+<dt>Real name</dt><dd>Wes H.</dd>
+<dt>Username</dt><dd>wes_h</dd>
+<dt>Email</dt><dd>wes.h@example.com</dd>
+<dt>Joined</dt><dd>2026-12-20</dd>
+<dt>Last active</dt><dd>2026-12-21 (10 days ago)</dd>
+</dl></div>
+<div class="rule-group"><h2>Trust and safety</h2><dl class="kv">
+<dt>ID check</dt><dd><b>Waiting</b></dd>
+<dt>Course</dt><dd><b>Not started</b></dd>
+<dt>Reports about them</dt><dd>0</dd>
+</dl></div>
+</div>
+
+<div class="rule-group" style="margin-top:16px"><h2>Recent admin activity on this account</h2>
+<ul><li>2026-12-19 16:40 · Impersonated (read-only) to check a stuck course</li><li>2026-12-18 11:05 · Reset course attempts</li></ul></div>
+<p class="small muted" style="margin-top:18px">Impersonation shows the site exactly as this member sees it. It is read-only, it hides private messages unless a report is open, and every session is logged with your name.</p>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div><h2>ClearCuddle</h2><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/for-clients/">Book a Cuddle Pro</a></li><li><a href="/safety/">Safety</a></li><li><a href="/code-of-conduct/">Code of conduct</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/help/">Help</a></li><li><a href="/community/">Community (preview)</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/how-it-works/platonic-touch/">What is platonic touch?</a></li><li><a href="/how-it-works/consent/">Consent, explained</a></li><li><a href="/cuddle-positions/">Cuddle positions guide</a></li><li><a href="/how-it-works/first-session/">Your first session</a></li><li><a href="/how-it-works/cuddle/">CUDDLE: the first five minutes</a></li><li><a href="/how-it-works/cuddle-therapy/">Cuddling vs cuddle therapy</a></li><li><a href="/how-it-works/feelings/">When feelings develop</a></li></ul></div><div><h2>For Pros</h2><ul><li><a href="/for-pros/">List yourself free</a></li><li><a href="/for-pros/switching/">Switching from another site</a></li><li><a href="/for-pros/pricing/">Pro pricing</a></li><li><a href="/for-pros/training/">Training standard</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/press/">Press</a></li><li><a href="/contact/">Contact</a></li><li><a href="/terms/">Terms</a></li><li><a href="/privacy/">Privacy</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/professional-cuddlers/vancouver-bc/">Vancouver, BC</a></li><li><a href="/professional-cuddlers/burnaby-bc/">Burnaby, BC</a></li><li><a href="/professional-cuddlers/coquitlam-bc/">Coquitlam, BC</a></li><li><a href="/professional-cuddlers/surrey-bc/">Surrey, BC</a></li><li><a href="/professional-cuddlers/langley-bc/">Langley, BC</a></li><li><a href="/professional-cuddlers/abbotsford-bc/">Abbotsford, BC</a></li></ul></div>
+</div>
+<p class="footer-note">ClearCuddle is a platonic service. It is not therapy, counselling or a medical service, and check-in is not an emergency service. In an emergency, call 911.</p>
+</div>
+</footer><script>window.TT_BASE = ""; window.TT_POLICY = {"checkup_months": 6, "cooling_off_days": 30, "dormant_days": 365, "dormant_months": 12, "first_message_min_chars": 80, "intro_call_minutes": 15, "intro_video_seconds": 60, "max_photos": 6, "min_age": 19, "request_expiry_days": 7, "voice_intro_seconds": 60, "weekly_request_cap": 5};</script>
+<script src="/assets/js/site.js"></script>
+<script>
+document.querySelectorAll('[data-proto]').forEach(function(b){b.addEventListener('click',function(){document.querySelector('[data-proto-msg]').hidden=false;});});
+</script></body>
+</html>
